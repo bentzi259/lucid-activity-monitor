@@ -1,0 +1,871 @@
+{
+ "schema_version": 1,
+ "verified_on": {
+  "macos": "26.5 (25F71)",
+  "date": "2026-12-15"
+ },
+ "note": "Own wording. See docs/KB.md for the schema, matching rules and sources policy.",
+ "sources": {
+  "S1": {
+   "title": "If kernel_task is using a large percentage of your Mac CPU",
+   "publisher": "Apple Support",
+   "url": "https://support.apple.com/en-nz/102172",
+   "license": "Apple copyright; link and paraphrase only"
+  },
+  "S2": {
+   "title": "Explainer: WindowServer",
+   "publisher": "eclecticlight.co (Howard Oakley)",
+   "url": "https://eclecticlight.co/2025/12/13/explainer-windowserver-2/",
+   "license": "author copyright, not verified; link and paraphrase only"
+  },
+  "S3": {
+   "title": "WindowServer is hungry for memory on M1 Macs",
+   "publisher": "eclecticlight.co",
+   "url": "https://eclecticlight.co/2022/02/22/windowserver-is-hungry-for-memory-on-m1-macs/",
+   "license": "author copyright, not verified"
+  },
+  "S4": {
+   "title": "kernel_task and summer heat",
+   "publisher": "eclecticlight.co",
+   "url": "https://eclecticlight.co/2025/07/22/kernel_task-and-summer-heat/",
+   "license": "author copyright, not verified"
+  },
+  "S5": {
+   "title": "A deeper dive into Spotlight indexes",
+   "publisher": "eclecticlight.co",
+   "url": "https://eclecticlight.co/2025/07/30/a-deeper-dive-into-spotlight-indexes/",
+   "license": "author copyright, not verified"
+  },
+  "S6": {
+   "title": "kernel_task is protective, not problematic",
+   "publisher": "TidBITS",
+   "url": "https://tidbits.com/2019/02/22/kernel_task-is-protective-not-problematic/",
+   "license": "copyright, not verified"
+  },
+  "S10": {
+   "title": "What Is cloudd on Mac?",
+   "publisher": "BundleHunt",
+   "url": "https://bundlehunt.com/blog/cloudd-high-cpu-fix",
+   "license": "copyright; low-authority, corroborating only"
+  }
+ },
+ "entries": [
+  {
+   "id": "windowserver",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+    "launchd_label": "com.apple.WindowServer"
+   },
+   "kind": "process",
+   "display_name": "WindowServer",
+   "category": "graphics",
+   "one_liner": "The part of macOS that draws every window on every screen and routes your mouse and keyboard to them.",
+   "what_it_does": "Every app draws into its own off-screen surface. WindowServer collects those surfaces, composites them (shadows, blur, transparency, animations) and sends the result to each display, and it delivers input events to the right window. It is a system daemon launched by launchd, not an app.",
+   "why_high": {
+    "ram": "Memory is mostly graphics buffers (window backing stores and shared GPU surfaces), not program code. It grows with: number of open windows (one Safari window cost about 50 MB on an M1 Pro in a 2022 test, versus 1.7 MB on an Intel iMac Pro), number of displays, pixel count (a 3024x1964 Retina panel is about 5.9 million pixels, and external 4K/5K screens add several times that), high refresh and HDR/XDR modes, Stage Manager and Mission Control spaces, and apps that keep many large or transparent windows alive. Minimising windows did not release the memory in that test. ps RSS can show far less than the real use because compressed memory is not counted; the app shows the footprint, the number Activity Monitor calls Memory.",
+    "cpu": "Spikes when something animates a lot of screen area: video or web pages that redraw constantly, translucent windows over moving content, screen sharing/recording, many windows in Stage Manager. Idle use is much lower.",
+    "energy": "Rises with CPU and GPU compositing work, more displays and higher refresh rate.",
+    "disk": "Negligible.",
+    "network": "None (unless screen sharing, which is attributed to other processes)."
+   },
+   "is_normal": "Yes. WindowServer is usually near the top of the Memory list. 0.5 to 2 GB is common on a Retina Mac with several windows or an external display. Growth that never comes back down after closing windows over days, or 5+ GB, is worth acting on.",
+   "if_stopped": "Force-quitting it ends your login session: every app and window closes, unsaved work in apps can be lost, and you return to the login screen.",
+   "what_to_do": [
+    "Close windows you no longer need (closing, not minimising, frees the buffers).",
+    "Quit apps that hold many windows or heavy web content (browsers are the usual culprit).",
+    "Turn off Stage Manager, reduce Mission Control spaces, or disconnect a high-resolution external display to see if the number drops.",
+    "System Settings > Accessibility > Display > Reduce transparency lowers compositing cost.",
+    "Log out and back in (or restart) to reset it if it stays high after you closed everything.",
+    "If it climbs steadily with nothing running, report it to Apple through Feedback Assistant."
+   ],
+   "related": [
+    "loginwindow",
+    "Dock",
+    "SkyLight framework",
+    "com.apple.WebKit.GPU",
+    "Google Chrome Helper (GPU)"
+   ],
+   "confidence": "high",
+   "confidence_note": "high for role and safety; medium for memory drivers (the display-count, resolution, ProMotion and transparency effects are standard graphics behaviour but only the window-count effect has a measured source here) | Snapshot on the research Mac (MacBook Pro M5 Max, macOS 26.5, 2026-12-15): footprint 1006 MB of which 328 MB compressed, ps RSS 48 MB; one ps CPU sample 17%.",
+   "sources": [
+    "S2",
+    "S3",
+    "man:WindowServer(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.WindowServer.plist",
+    "path:measured-2026-12-15"
+   ],
+   "evidence_basis": [
+    "man",
+    "measured",
+    "plist",
+    "web"
+   ]
+  },
+  {
+   "id": "kernel_task",
+   "match": {
+    "comm": "kernel_task"
+   },
+   "kind": "process",
+   "display_name": "kernel_task (the macOS kernel)",
+   "category": "kernel",
+   "one_liner": "The core of macOS itself; it shows up in the list as one process, and it also holds back the CPU when the Mac is too hot.",
+   "what_it_does": "kernel_task is how the kernel appears in process lists. Its CPU time includes real kernel work (drivers, memory management, network and disk I/O) and also deliberate idle time. When the chip or the case gets too hot, macOS makes kernel_task occupy CPU time so that other processes get less, which lowers heat. Apple describes it as managing CPU temperature this way.",
+   "why_high": {
+    "cpu": "A high kernel_task percentage usually means thermal management: something else is heating the Mac (a runaway process, heavy load, hot room, blocked vents, a hot external peripheral, rarely a faulty sensor). The percentage can reflect throttling cycles, not work for you. It can also be genuine heavy I/O such as a big copy or a network or virtual-machine workload.",
+    "ram": "Includes wired kernel memory (typically hundreds of MB to a few GB); mostly not user-reducible.",
+    "energy": "High when it is throttling, because it is a symptom of heat and heavy load.",
+    "disk": "Reflects drivers and file-system work done for others.",
+    "network": "Network stack work is counted here."
+   },
+   "is_normal": "Yes at low percentages. High values with a hot, fan-noisy Mac mean it is protecting the hardware. High values on a cool idle Mac are unusual.",
+   "if_stopped": "It cannot be quit; it is the kernel. The fix is to remove what is making the Mac hot.",
+   "what_to_do": [
+    "Sort Activity Monitor by CPU and quit the apps that are using the most, then wait: kernel_task backs off when the temperature drops.",
+    "Let the Mac cool, improve airflow, avoid soft surfaces, reduce room heat.",
+    "Unplug accessories one at a time, since some USB-C hubs and displays heat the machine.",
+    "If it stays high on a cool, idle Mac, restart; if it persists, run Apple Diagnostics and contact Apple Support (the cause can be a sensor fault)."
+   ],
+   "related": [
+    "thermalmonitord",
+    "powerd",
+    "WindowServer",
+    "mds_stores"
+   ],
+   "confidence": "high",
+   "confidence_note": "high",
+   "sources": [
+    "S1",
+    "S4",
+    "S6"
+   ],
+   "evidence_basis": [
+    "measured",
+    "web"
+   ]
+  },
+  {
+   "id": "spotlight-mds",
+   "match": {
+    "path_regex": "/Metadata\\.framework/Versions/A/Support/(mds|mds_stores|mdworker_shared)$",
+    "launchd_label": [
+     "com.apple.metadata.mds",
+     "com.apple.metadata.mds.index",
+     "com.apple.mdworker.shared"
+    ]
+   },
+   "kind": "process",
+   "display_name": "Spotlight (mds, mds_stores, mdworker_shared)",
+   "category": "search",
+   "one_liner": "The three processes that build and search the Spotlight index so Cmd-Space can find files, mail and apps instantly.",
+   "what_it_does": "mds is the metadata server: it answers every Spotlight query and coordinates indexing (its man page calls it the server for all clients of the metadata APIs). mds_stores owns the index stores on disk (the hidden .Spotlight-V100 folder on each volume). mdworker_shared are short-lived helper processes that open individual files, read their content and metadata, and hand it back to be indexed; there can be several at once. Nothing here needs configuring.",
+   "why_high": {
+    "cpu": "Heavy right after a macOS update or install, after restoring or migrating data, after connecting or adding a big drive, or when a project folder suddenly gets thousands of new files (node_modules, build output, git checkouts, VM images). Corrupt or repeatedly rebuilt indexes keep it busy for much longer.",
+    "ram": "mds_stores holds index structures in memory; mdworker_shared helpers are small each but there can be many at once, and they spike on large documents.",
+    "energy": "Indexing is background work; it is throttled on battery but still shows in Energy.",
+    "disk": "The main cost: heavy reads of the files being indexed and writes to the index.",
+    "network": "None normally; network volumes are indexed only if mounted and indexed."
+   },
+   "is_normal": "Yes. Short bursts are normal. Hours or days of high CPU on an idle Mac, or constant activity with no change in files, is not.",
+   "if_stopped": "launchd restarts them. Quitting stops the current indexing pass and Spotlight search may be incomplete or slow until it finishes; killing them repeatedly can cause re-indexing. Do not delete .Spotlight-V100 by hand.",
+   "what_to_do": [
+    "Wait: after an update or a big file change, indexing normally finishes within hours. Activity Monitor can show which mdworker is busy but not which file.",
+    "Exclude folders that change constantly (build output, node_modules, VM bundles, scratch disks) in System Settings > Spotlight > Search Privacy (macOS 26 wording not verified).",
+    "Find the index state with `mdutil -s /`; rebuild only as a last resort with `sudo mdutil -E /` (needs admin).",
+    "Check a third-party app is not writing and rewriting huge numbers of files."
+   ],
+   "related": [
+    "corespotlightd",
+    "mdflagwriter",
+    "Spotlight (app)",
+    "fseventsd"
+   ],
+   "confidence": "high",
+   "confidence_note": "high for roles; medium for the Settings path (macOS 26 UI wording not verified) | Snapshot on the research Mac (MacBook Pro M5 Max, macOS 26.5, 2026-12-15): mds_stores 79 MB; 10 mdworker_shared running at once.",
+   "sources": [
+    "S5",
+    "man:mds(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.metadata.mds.plist",
+    "path:measured-2026-12-15"
+   ],
+   "evidence_basis": [
+    "man",
+    "measured",
+    "plist",
+    "web"
+   ]
+  },
+  {
+   "id": "launchd",
+   "match": {
+    "path": "/sbin/launchd"
+   },
+   "kind": "process",
+   "display_name": "launchd",
+   "category": "system",
+   "one_liner": "The first process macOS starts; it starts, watches and restarts almost everything else.",
+   "what_it_does": "launchd is process number 1. It reads the launch daemon and launch agent property lists (hundreds on a normal Mac, split between system daemons and system agents), starts services at boot or login or on demand (a request on a named Mach/XPC service, a schedule, a file change), and restarts the ones marked KeepAlive. The per-user instance runs your login-session agents.",
+   "why_high": {
+    "cpu": "Rarely high. A crash-looping service that keeps being restarted, or a misbehaving third-party agent, can make launchd busy. Normally it uses almost no CPU.",
+    "ram": "Small. It grows slowly with the number of registered services.",
+    "energy": "Negligible unless a job is respawning.",
+    "disk": "Low.",
+    "network": "None."
+   },
+   "is_normal": "Yes, tiny and constant.",
+   "if_stopped": "Killing process 1 is blocked by the system; killing a user launchd would end your login session.",
+   "what_to_do": [
+    "If a service restarts in a loop, find it in the system log (`log show` filtered on launchd) and remove or fix the offending third-party agent in ~/Library/LaunchAgents, /Library/LaunchAgents or /Library/LaunchDaemons.",
+    "Use System Settings > General > Login Items & Extensions to disable background items you do not want."
+   ],
+   "related": [
+    "launchctl",
+    "loginwindow",
+    "xpcproxy",
+    "runningboardd"
+   ],
+   "confidence": "high",
+   "confidence_note": "high | Snapshot on the research Mac (MacBook Pro M5 Max, macOS 26.5, 2026-12-15): 422 system daemon and 465 system agent plists; 0.2% CPU, 19 MB.",
+   "sources": [
+    "man:launchd(8)",
+    "path:measured-2026-12-15"
+   ],
+   "evidence_basis": [
+    "man",
+    "measured"
+   ]
+  },
+  {
+   "id": "coreaudiod",
+   "match": {
+    "path": "/usr/sbin/coreaudiod",
+    "launchd_label": "com.apple.audio.coreaudiod"
+   },
+   "kind": "process",
+   "display_name": "coreaudiod (Core Audio)",
+   "category": "audio",
+   "one_liner": "The sound server: all your apps send audio through it to speakers, headphones, Bluetooth and virtual devices.",
+   "what_it_does": "Runs the Core Audio hardware abstraction layer. It mixes audio from every app, handles sample-rate conversion and routing, talks to audio drivers and HAL plug-ins (including third-party virtual devices), and handles Bluetooth audio accessories. It was introduced in Mac OS X 10.4 per its man page.",
+   "why_high": {
+    "cpu": "Busy when many apps play audio at once, a pro audio app runs at a tiny buffer size, a virtual audio device (call recorder, loopback) or an enhancement plug-in does DSP, or a buggy driver loops. Idle use is close to zero.",
+    "ram": "Small; grows with plug-ins.",
+    "energy": "Can keep the system from sleeping and hold the audio hardware awake while any app has an audio stream open, even silent.",
+    "disk": "None.",
+    "network": "Only for AirPlay/network audio (handled together with other daemons)."
+   },
+   "is_normal": "Yes.",
+   "if_stopped": "launchd restarts it within a second. Sound cuts out and apps playing audio may need to be restarted or may glitch.",
+   "what_to_do": [
+    "If sound is broken or crackling, restarting coreaudiod is the classic fix (admin rights are needed to signal it).",
+    "If CPU is high, quit apps that use audio, then remove third-party virtual audio drivers in /Library/Audio/Plug-Ins/HAL.",
+    "Check sample rates in Audio MIDI Setup if devices fight over formats."
+   ],
+   "related": [
+    "audioaccessoryd",
+    "bluetoothd",
+    "Audio MIDI Setup",
+    "avconferenced"
+   ],
+   "confidence": "high",
+   "confidence_note": "high for role; medium for the restart procedure (standard practice, not verified this session) | Snapshot on the research Mac (MacBook Pro M5 Max, macOS 26.5, 2026-12-15): 0% CPU, 19 MB idle; one third-party HAL plug-in running.",
+   "sources": [
+    "man:coreaudiod(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.audio.coreaudiod.plist",
+    "path:measured-2026-12-15"
+   ],
+   "evidence_basis": [
+    "man",
+    "measured",
+    "plist"
+   ]
+  },
+  {
+   "id": "icloud-bird-cloudd",
+   "match": {
+    "path_regex": "/(iCloudDriveCore\\.framework/.*/bird|CloudKitDaemon\\.framework/Support/cloudd)$",
+    "launchd_label": [
+     "com.apple.bird",
+     "com.apple.cloudd"
+    ]
+   },
+   "kind": "process",
+   "display_name": "iCloud sync (bird and cloudd)",
+   "category": "sync",
+   "one_liner": "The background helpers that keep iCloud Drive files and app data in step between this Mac and iCloud.",
+   "what_it_does": "bird manages iCloud Drive ('Documents in the Cloud' per its man page): it tracks which files are local or in the cloud, uploads changes, and downloads files when you open them. cloudd is the system daemon behind CloudKit, the database and sync service that many Apple and third-party apps (Notes, Photos, Reminders, Messages in iCloud, app containers) use. Both run per user, and cloudd also has a system-level instance.",
+   "why_high": {
+    "cpu": "Busy during first sync, after signing in, after a large folder lands in iCloud Drive, when a project folder with many small files sits in Desktop and Documents, or when an app writes many records.",
+    "ram": "Small normally; can grow with huge file trees.",
+    "energy": "Visible during big syncs.",
+    "disk": "Writes caches and downloads files; 'Optimise Mac Storage' may evict or re-download files.",
+    "network": "The main cost: uploads and downloads of your files."
+   },
+   "is_normal": "Yes. Sustained high CPU for days usually points to a stuck sync item, a very large or churning folder, or an iCloud account problem.",
+   "if_stopped": "launchd restarts them. Sync pauses and resumes; unsynced edits are not lost because the files stay on disk. Do not kill them mid-upload repeatedly.",
+   "what_to_do": [
+    "Check the iCloud Drive status in Finder (the cloud progress indicator) and System Settings > Apple Account > iCloud.",
+    "Move node_modules, build folders and other huge churny folders out of Desktop and Documents, or put .nosync on them.",
+    "`brctl status` shows what bird is doing (brctl is on device; output format not verified).",
+    "Make sure the Mac has free disk space and a stable connection; sign out and in as a last resort."
+   ],
+   "related": [
+    "fileproviderd",
+    "cloudphotod",
+    "photolibraryd",
+    "nsurlsessiond",
+    "itunescloudd"
+   ],
+   "confidence": "medium",
+   "confidence_note": "medium: roles from man pages and plists are solid; causes of high CPU come mainly from a low-authority source and need a stronger one | Snapshot on the research Mac (MacBook Pro M5 Max, macOS 26.5, 2026-12-15): bird 5 MB, cloudd 23 MB.",
+   "sources": [
+    "S10",
+    "man:bird(8)",
+    "man:cloudd(8)",
+    "path:measured-2026-12-15"
+   ],
+   "evidence_basis": [
+    "man",
+    "measured",
+    "web"
+   ]
+  },
+  {
+   "id": "photoanalysisd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/PhotoAnalysis.framework/Versions/A/Support/photoanalysisd"
+   },
+   "kind": "process",
+   "display_name": "photoanalysisd (Photos analysis)",
+   "category": "photos",
+   "one_liner": "Scans your photo library in the background to find faces, scenes and objects so Photos can search them and build Memories.",
+   "what_it_does": "Per its man page it is the photo library analysis agent that does background processing of photo libraries for Memories, People and scene- or object-based search. It runs after you add many photos, import a library, or after an OS update that changes the analysis models, and usually when the Mac is idle and plugged in. Related daemons do the machine-learning and media analysis.",
+   "why_high": {
+    "cpu": "Heavy for hours or days on a big library (tens of thousands of photos), and it uses the Neural Engine and GPU as well. When the library is already analysed it sits idle.",
+    "ram": "Can reach hundreds of MB to a few GB while working (not verified).",
+    "energy": "High while running; mostly paused on battery or when the Mac is busy.",
+    "disk": "Reads photos heavily and writes analysis databases.",
+    "network": "Little; iCloud Photos downloads are handled by other daemons."
+   },
+   "is_normal": "Yes after importing or updating; it should end on its own. Weeks of constant work is not normal.",
+   "if_stopped": "It restarts later and continues; no photos are harmed. Search and People results are simply less complete until analysis finishes.",
+   "what_to_do": [
+    "Leave the Mac plugged in and idle with the Photos app open (or at least the library present) overnight and it will finish.",
+    "Quit Photos if you need CPU right now; the analysis pauses.",
+    "If it never finishes, check free disk space and whether the library is on a slow or network drive."
+   ],
+   "related": [
+    "mediaanalysisd",
+    "photolibraryd",
+    "cloudphotod",
+    "Photos (app)",
+    "suggestd"
+   ],
+   "confidence": "high",
+   "confidence_note": "high for role (man page); medium for resource numbers | Snapshot on the research Mac (MacBook Pro M5 Max, macOS 26.5, 2026-12-15): 6 MB and 0% CPU on an already analysed library.",
+   "sources": [
+    "man:photoanalysisd(8)",
+    "path:measured-2026-12-15"
+   ],
+   "evidence_basis": [
+    "man",
+    "measured"
+   ]
+  },
+  {
+   "id": "trustd",
+   "match": {
+    "path": "/usr/libexec/trustd",
+    "launchd_label": [
+     "com.apple.trustd",
+     "com.apple.trustd.agent"
+    ]
+   },
+   "kind": "process",
+   "display_name": "trustd",
+   "category": "security",
+   "one_liner": "Decides whether the certificates your Mac sees (websites, apps, code signatures) can be trusted.",
+   "what_it_does": "Per its man page, trustd provides services for evaluating trust in certificates for all processes on the system. It checks certificate chains and revocation status, and keeps trust settings and certificate caches. It runs as a system daemon and per-user agent, so several instances are normal.",
+   "why_high": {
+    "cpu": "Spikes when an app makes a burst of TLS connections, verifies many code signatures, or retries because a certificate or the revocation check fails (a proxy, antivirus or broken VPN doing TLS inspection is a classic cause).",
+    "ram": "Small.",
+    "energy": "Low unless looping.",
+    "disk": "Writes small caches.",
+    "network": "Fetches revocation and trust-list updates."
+   },
+   "is_normal": "Yes. Constant high CPU is a sign that some app or a network device is causing endless trust failures.",
+   "if_stopped": "It restarts instantly. Apps may briefly fail to verify HTTPS connections.",
+   "what_to_do": [
+    "Find which app is hammering it with Activity Monitor's Sample Process or Console, then update or remove that app.",
+    "Remove broken custom root certificates in Keychain Access and check proxy/VPN/security software that intercepts TLS.",
+    "Check the date and time are correct; wrong time breaks certificate validation."
+   ],
+   "related": [
+    "securityd",
+    "syspolicyd",
+    "amfid",
+    "ocspd",
+    "nsurlsessiond"
+   ],
+   "confidence": "high",
+   "confidence_note": "high for role; medium for causes (common-knowledge, not source-cited) | Snapshot on the research Mac (MacBook Pro M5 Max, macOS 26.5, 2026-12-15): 4 instances at about 9 MB each.",
+   "sources": [
+    "man:trustd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.trustd.plist",
+    "path:measured-2026-12-15"
+   ],
+   "evidence_basis": [
+    "man",
+    "measured",
+    "plist"
+   ]
+  },
+  {
+   "id": "softwareupdated",
+   "match": {
+    "path": "/System/Library/CoreServices/Software Update.app/Contents/Resources/softwareupdated",
+    "launchd_label": "com.apple.softwareupdated"
+   },
+   "kind": "process",
+   "display_name": "softwareupdated (Software Update)",
+   "category": "updater",
+   "one_liner": "Checks for, downloads and prepares macOS and app updates in the background.",
+   "what_it_does": "The man page calls it the main daemon responsible for running software updates. Its launchd plist schedules a repeating check every 21,600 seconds (6 hours) at Maintenance priority, requiring network connectivity, and also wakes when a catalog-change notification arrives. It downloads update catalogs and update packages, and stages them.",
+   "why_high": {
+    "cpu": "Busy while verifying and preparing a large download or staging an update.",
+    "ram": "Small when idle; grows while processing packages.",
+    "energy": "Brief bursts.",
+    "disk": "Several GB of downloads and staged update data can appear under /System/Library/AssetsV2 and the Preboot volume.",
+    "network": "Downloads: macOS updates are several GB."
+   },
+   "is_normal": "Yes. Repeated, never-completing downloads suggest a stuck update.",
+   "if_stopped": "It restarts on schedule. An in-progress download restarts or resumes; nothing is harmed.",
+   "what_to_do": [
+    "Let it finish; you can pause automatic updates in System Settings > General > Software Update > (i).",
+    "If it is stuck, restart, then run Software Update again; make sure there is enough free disk space.",
+    "On metered or tethered connections turn off automatic downloads."
+   ],
+   "related": [
+    "mobileassetd",
+    "installd",
+    "suhelperd",
+    "com.apple.MobileSoftwareUpdate"
+   ],
+   "confidence": "high",
+   "confidence_note": "high | Snapshot on the research Mac (MacBook Pro M5 Max, macOS 26.5, 2026-12-15): 12 MB idle.",
+   "sources": [
+    "man:softwareupdated(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.softwareupdated.plist",
+    "path:measured-2026-12-15"
+   ],
+   "evidence_basis": [
+    "man",
+    "measured",
+    "plist"
+   ]
+  },
+  {
+   "id": "corespotlightd",
+   "match": {
+    "path_regex": "/Metadata\\.framework/Versions/A/Support/corespotlightd$",
+    "launchd_label": "com.apple.corespotlightd"
+   },
+   "kind": "process",
+   "display_name": "corespotlightd (Core Spotlight)",
+   "category": "search",
+   "one_liner": "Keeps the Spotlight search index for content that apps hand over themselves (Mail, Notes, Messages, Safari history, third-party apps).",
+   "what_it_does": "Spotlight indexes files by reading them (mds, mdworker). Core Spotlight is the second path: apps push searchable items (via the CoreSpotlight API) and corespotlightd stores them, keeps them in its own index, and answers queries for them. It lives in the same Metadata framework as mds. There is no man page for it on macOS 26.5.",
+   "why_high": {
+    "cpu": "Busy when an app donates a lot of items at once (first launch of Mail or Notes, a big mailbox sync), or when an index is rebuilt.",
+    "ram": "Can grow with a large index.",
+    "energy": "Moderate during rebuilds.",
+    "disk": "Writes index files under ~/Library/Metadata/CoreSpotlight.",
+    "network": "None."
+   },
+   "is_normal": "Yes.",
+   "if_stopped": "launchd restarts it. In-app search (Mail, Notes) may be incomplete until it re-indexes.",
+   "what_to_do": [
+    "Wait for the indexing after a big sync or after an update.",
+    "If Mail or Notes search stays broken, restart the Mac before rebuilding that app's index.",
+    "Remove a third-party app that keeps donating thousands of items."
+   ],
+   "related": [
+    "mds",
+    "mds_stores",
+    "mdworker_shared",
+    "suggestd",
+    "knowledge-agent"
+   ],
+   "confidence": "medium",
+   "confidence_note": "medium: role is inferred from the framework name, plist label and general knowledge of the CoreSpotlight API, not from an Apple page fetched here | Snapshot on the research Mac (MacBook Pro M5 Max, macOS 26.5, 2026-12-15): 50 MB.",
+   "sources": [
+    "S5",
+    "path:measured-2026-12-15"
+   ],
+   "evidence_basis": [
+    "measured",
+    "web"
+   ]
+  },
+  {
+   "id": "webkit-webcontent",
+   "match": {
+    "path_regex": "/WebKit\\.framework/.*/XPCServices/com\\.apple\\.WebKit\\.WebContent(\\.EnhancedSecurity)?\\.xpc/"
+   },
+   "kind": "family",
+   "display_name": "Web content (one web page or web view)",
+   "category": "browser",
+   "one_liner": "One tab or web view of Safari or of any app that shows web content; it runs the page's JavaScript and layout in a sandbox.",
+   "what_it_does": "WebKit runs each page in a separate sandboxed WebContent process. Safari tabs, Mail, Messages, App Store, Help, and any app that embeds WKWebView create these. The EnhancedSecurity variant is a stricter sandbox used by Safari for some sites. These processes have launchd (pid 1) as their parent in ps, so the process tree cannot say which app owns them.",
+   "why_high": {
+    "cpu": "A page with heavy JavaScript, video, ads, a runaway script, a page you left open that polls constantly, or a web app (chat, dashboards).",
+    "ram": "A tab with a big web app or many images and media.",
+    "energy": "Pages with animation, video and timers; Activity Monitor's Energy column shows it.",
+    "disk": "Cache writes.",
+    "network": "Page traffic is attributed to a separate networking process."
+   },
+   "is_normal": "Yes. One per open page is normal; the app that owns it decides how many.",
+   "if_stopped": "The tab or view shows 'a problem repeatedly occurred' or reloads; unsaved form data on that page can be lost. Other tabs are unaffected.",
+   "what_to_do": [
+    "Map it to its tab: in Safari, Window > Task Manager (or Develop menu items; Task Manager not verified on macOS 26) lists tabs with their process; in Activity Monitor, newer macOS versions show the page title in the process name for Safari web content (not verified).",
+    "ps and the process tree will not help: the parent is launchd. The owning app is found through the responsible-process relationship (what Activity Monitor uses) or by checking the process's launching app in Instruments or `launchctl` (needs root). Our app should use the responsibility API and test it (not verified).",
+    "Close or reload the tab; suspend heavy tabs; use a content blocker."
+   ],
+   "related": [
+    "com.apple.WebKit.Networking",
+    "com.apple.WebKit.GPU",
+    "Safari",
+    "SafariBookmarksSyncAgent"
+   ],
+   "confidence": "medium",
+   "confidence_note": "medium: role solid; mapping method is the open item | Snapshot on the research Mac (MacBook Pro M5 Max, macOS 26.5, 2026-12-15): 3 WebContent processes at 3 to 61 MB.",
+   "sources": [
+    "path:measured-2026-12-15"
+   ],
+   "evidence_basis": [
+    "measured"
+   ]
+  },
+  {
+   "id": "chrome-helper-renderer",
+   "match": {
+    "path_regex": "/Google Chrome Helper \\((?:[A-Za-z]+ )?Renderer\\)\\.app/Contents/MacOS/"
+   },
+   "kind": "family",
+   "display_name": "Chrome tab renderer (Google Chrome Helper (Renderer))",
+   "category": "browser",
+   "one_liner": "One browser page (or a group of same-site frames) running in its own process inside Chrome.",
+   "what_it_does": "Chrome splits itself into processes: a browser process, a GPU process, a network service, extension and utility processes, and one or more renderers for page content. Renderers run the page's JavaScript and layout in a sandbox. Process names are not stable: recent Chrome versions name them 'Google Chrome Helper (Aperitif Renderer)' and the others 'Google Chrome Helper (Aperitif)' (run with --type=gpu-process or --type=utility), while older versions used '(Renderer)'. Match on the command-line --type= flag and the bundle ID, not on the display name. All have the browser process as their parent.",
+   "why_high": {
+    "cpu": "A tab running scripts, video, ads, a web app (mail, chat, dashboards) or an extension. Background tabs should be nearly idle.",
+    "ram": "Web apps with large JS heaps and many images. ps RSS can show far less than the real use because compressed memory is not counted; the app shows the footprint.",
+    "energy": "Heavy video and animations, and tabs that poll.",
+    "disk": "Cache writes.",
+    "network": "Counted in the network-service utility process, not the renderer."
+   },
+   "is_normal": "Yes. 50+ renderers for ~50 tabs and extensions is typical for Chrome.",
+   "if_stopped": "That tab shows 'Aw, Snap!' (crashed) and can be reloaded; other tabs keep working. Killing the browser process or GPU process affects every tab.",
+   "what_to_do": [
+    "Find the tab: in Chrome open the menu > More Tools > Task Manager (Shift+Esc on Windows/Linux; the macOS shortcut was not verified); it lists every tab and extension with its own CPU and memory and an End process button.",
+    "Close the heavy tab, or use Memory Saver, which discards inactive tabs.",
+    "Disable extensions that show up in the task manager.",
+    "The --renderer-client-id and other flags can distinguish renderers, but only Chrome's task manager maps a PID to a page title."
+   ],
+   "related": [
+    "Google Chrome (browser process)",
+    "Google Chrome Helper (GPU)",
+    "Google Chrome Helper (Aperitif)",
+    "chrome_crashpad_handler"
+   ],
+   "confidence": "medium",
+   "confidence_note": "medium: the Chrome Task Manager menu path is not verified this session and Chromium docs were not fetched (license BSD, not verified) | Snapshot on the research Mac (MacBook Pro M5 Max, macOS 26.5, 2026-12-15): Chrome 158.0.8127.108: 51 Aperitif Renderer processes at 0 to 160 MB RSS; one renderer 159 MB RSS vs 596 MB footprint (538 MB compressed).",
+   "sources": [
+    "path:measured-2026-12-15"
+   ],
+   "evidence_basis": [
+    "measured"
+   ]
+  },
+  {
+   "id": "webkit-gpu",
+   "match": {
+    "path_regex": "/WebKit\\.framework/.*/XPCServices/com\\.apple\\.WebKit\\.GPU\\.xpc/"
+   },
+   "kind": "family",
+   "display_name": "Web content graphics (WebKit GPU process)",
+   "category": "browser",
+   "one_liner": "The graphics process that draws web pages for Safari and for apps that show web content.",
+   "what_it_does": "WebKit moves drawing, video and canvas work out of the page process into this separate XPC service so a graphics problem cannot take the page process or its app down.",
+   "why_high": {
+    "cpu": "Video, animation, WebGL or canvas-heavy pages.",
+    "energy": "Playing video or running animations."
+   },
+   "related": [
+    "webkit-webcontent",
+    "webkit-networking"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "path:WebKit.framework/XPCServices"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "webkit-networking",
+   "match": {
+    "path_regex": "/WebKit\\.framework/.*/XPCServices/com\\.apple\\.WebKit\\.Networking\\.xpc/"
+   },
+   "kind": "family",
+   "display_name": "Web networking (WebKit Networking process)",
+   "category": "browser",
+   "one_liner": "Does the network requests (page loads, downloads) for Safari and apps that show web content.",
+   "what_it_does": "WebKit keeps networking in its own XPC service, separate from the page processes, so that the page code never touches the network directly.",
+   "why_high": {
+    "network": "Every page, image and script loaded by pages in the app that owns it passes through here.",
+    "cpu": "Busy during many parallel downloads or streaming."
+   },
+   "related": [
+    "webkit-webcontent"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "path:WebKit.framework/XPCServices"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "safari-platform-support-helper",
+   "match": {
+    "path_regex": "/SafariPlatformSupport\\.framework/.*/com\\.apple\\.SafariPlatformSupport\\.Helper\\.xpc/"
+   },
+   "kind": "process",
+   "display_name": "Safari platform support helper",
+   "category": "browser",
+   "one_liner": "Helper that Safari and other apps use for Safari-related features.",
+   "what_it_does": "An XPC service inside SafariPlatformSupport.framework; role from its framework name.",
+   "confidence": "low",
+   "sources": [
+    "path:SafariPlatformSupport.framework"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "widgetkit-extension",
+   "match": {
+    "path_regex": "^/System/(?:.*/)?(?![^/]*Intents)[^/]*Widget[^/]*\\.appex/Contents/MacOS/(?![^/]*Intents)[^/]*Widget[^/]*$"
+   },
+   "kind": "family",
+   "display_name": "Widget (WidgetKit extension)",
+   "category": "ui",
+   "one_liner": "The code behind one desktop or Notification Center widget.",
+   "what_it_does": "Widgets are small app extensions that WidgetKit loads to render a snapshot of an app's data for the desktop and Notification Center. Each widget app ships one or more.",
+   "why_high": {
+    "cpu": "Short bursts when a widget refreshes."
+   },
+   "related": [
+    "chronod"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://developer.apple.com/documentation/widgetkit"
+   ],
+   "evidence_basis": [
+    "apple_doc"
+   ]
+  },
+  {
+   "id": "system-settings-extension",
+   "match": {
+    "path_regex": "^/System/Library/ExtensionKit/Extensions/[^/]+\\.appex/|^/System/Applications/System Settings\\.app/Contents/PlugIns/[^/]+\\.appex/"
+   },
+   "kind": "family",
+   "display_name": "System Settings pane or system service extension",
+   "category": "ui",
+   "one_liner": "One pane of System Settings, or a small system extension that Apple's apps load from the ExtensionKit folder.",
+   "what_it_does": "System Settings loads each settings pane as a separate extension. The same folder also holds a few system service extensions. They run only while a pane or feature is open.",
+   "related": [
+    "System Settings"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "https://developer.apple.com/documentation/extensionkit"
+   ],
+   "evidence_basis": [
+    "apple_doc"
+   ]
+  },
+  {
+   "id": "tg-on-device-inference",
+   "match": {
+    "path_regex": "/TGOnDeviceInferenceProviderService\\.appex/"
+   },
+   "kind": "process",
+   "display_name": "On-device inference provider (Apple Intelligence)",
+   "category": "ai",
+   "one_liner": "Runs on-device model requests for system features.",
+   "what_it_does": "An ExtensionKit extension that provides on-device generative inference to the system; role from its bundle name.",
+   "related": [
+    "modelmanagerd"
+   ],
+   "confidence": "low",
+   "sources": [
+    "path:ExtensionKit/Extensions"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "wallpaper-aerials-extension",
+   "match": {
+    "path_regex": "/WallpaperAerialsExtension\\.appex/"
+   },
+   "kind": "process",
+   "display_name": "Aerial wallpaper extension",
+   "category": "ui",
+   "one_liner": "Provides the moving aerial wallpapers.",
+   "what_it_does": "A system extension that supplies aerial video wallpapers to the Wallpaper system.",
+   "why_high": {
+    "energy": "Video wallpapers cost power while they play."
+   },
+   "related": [
+    "WallpaperAgent"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "path:ExtensionKit/Extensions"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "driverkit-dext",
+   "match": {
+    "path_regex": "/DriverExtensions/[^/]+\\.dext/[^/]+$|\\.dext/[^/]+$"
+   },
+   "kind": "generic",
+   "display_name": "DriverKit driver extension",
+   "category": "drivers",
+   "one_liner": "A hardware driver that runs as a normal process instead of inside the kernel.",
+   "what_it_does": "DriverKit lets drivers (USB, HID, audio, serial and more) run in user space. Each driver extension (.dext) runs as a process, started when its hardware is present.",
+   "why_high": {
+    "cpu": "Busy while its device moves data."
+   },
+   "confidence": "high",
+   "sources": [
+    "https://developer.apple.com/documentation/driverkit"
+   ],
+   "evidence_basis": [
+    "apple_doc"
+   ]
+  },
+  {
+   "id": "system-extension-process",
+   "match": {
+    "path_regex": "\\.systemextension/Contents/MacOS/[^/]+$"
+   },
+   "kind": "generic",
+   "display_name": "System extension",
+   "category": "system",
+   "one_liner": "A background extension an app or macOS installed (network, camera, security) that runs outside the kernel.",
+   "what_it_does": "System extensions replace old kernel extensions. They are installed with the user's approval and run as their own process while enabled.",
+   "related": [
+    "sysextd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://developer.apple.com/documentation/systemextensions"
+   ],
+   "evidence_basis": [
+    "apple_doc"
+   ]
+  },
+  {
+   "id": "spotlight-index-extension",
+   "match": {
+    "path_regex": "SpotlightIndexExtension\\.appex/Contents/MacOS/"
+   },
+   "kind": "family",
+   "display_name": "Spotlight index extension",
+   "category": "search",
+   "one_liner": "Lets an app hand its content to Spotlight so it can be searched.",
+   "what_it_does": "An app extension of the Spotlight index type; Spotlight loads it to read the app's data.",
+   "related": [
+    "mdworker_shared"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "path:SpotlightIndexExtension.appex"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "xpc-service-generic",
+   "match": {
+    "path_regex": "\\.xpc/Contents/MacOS/[^/]+$"
+   },
+   "kind": "generic",
+   "display_name": "XPC service (helper inside an app or framework)",
+   "category": "system",
+   "one_liner": "A helper program that its app or framework starts on demand and ends when it is no longer needed.",
+   "what_it_does": "XPC services are small programs bundled inside an app or framework. macOS starts them when something asks and stops them when idle. Their name and the app or framework that contains them show what feature they serve.",
+   "related": [
+    "launchd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://developer.apple.com/documentation/xpc"
+   ],
+   "evidence_basis": [
+    "apple_doc"
+   ]
+  },
+  {
+   "id": "app-extension-generic",
+   "match": {
+    "path_regex": "\\.appex/Contents/MacOS/[^/]+$"
+   },
+   "kind": "generic",
+   "display_name": "App extension",
+   "category": "apps",
+   "one_liner": "A plug-in that an app provides to the system, such as a widget, a share action or a file provider.",
+   "what_it_does": "App extensions run in their own process, loaded by whichever app or system feature uses them. Their name and containing app show what they do.",
+   "confidence": "high",
+   "sources": [
+    "https://developer.apple.com/documentation/foundation/app_extension_support"
+   ],
+   "evidence_basis": [
+    "apple_doc"
+   ]
+  },
+  {
+   "id": "mdworker-all",
+   "match": {
+    "path_regex": "/Metadata\\.framework/Versions/A/Support/mdworker[^/]*$"
+   },
+   "kind": "family",
+   "display_name": "Spotlight importer (mdworker)",
+   "category": "search",
+   "one_liner": "Short-lived Spotlight helper that reads files to index them.",
+   "what_it_does": "Spotlight starts these helpers to read individual files and hand their content to the index.",
+   "related": [
+    "spotlight-mds"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "man:mds(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  }
+ ]
+}

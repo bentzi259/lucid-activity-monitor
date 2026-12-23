@@ -1,0 +1,1602 @@
+{
+ "schema_version": 1,
+ "verified_on": {
+  "macos": "26.5 (25F71)",
+  "date": "2026-12-15"
+ },
+ "note": "Own wording. See docs/KB.md for the schema, matching rules and sources policy.",
+ "entries": [
+  {
+   "id": "distnoted",
+   "match": {
+    "path": "/usr/sbin/distnoted",
+    "launchd_label": [
+     "com.apple.distnoted.xpc.daemon",
+     "com.apple.distnoted.xpc.agent"
+    ]
+   },
+   "kind": "process",
+   "display_name": "distnoted",
+   "category": "system",
+   "one_liner": "Delivers small broadcast messages between apps and system services (distributed notifications).",
+   "what_it_does": "Its man page calls it the distributed notification server. Apps post a named notification and distnoted hands it to every process that signed up for that name. There is one per user plus system ones, so several copies at once is normal.",
+   "related": [
+    "notifyd",
+    "cfprefsd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:distnoted(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.distnoted.xpc.daemon.plist",
+    "plist:/System/Library/LaunchAgents/com.apple.distnoted.xpc.agent.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "cfprefsd",
+   "match": {
+    "path": "/usr/sbin/cfprefsd",
+    "launchd_label": [
+     "com.apple.cfprefsd.xpc.daemon",
+     "com.apple.cfprefsd.xpc.agent"
+    ]
+   },
+   "kind": "process",
+   "display_name": "cfprefsd",
+   "category": "system",
+   "one_liner": "Serves app and system preferences (the 'defaults' system) so every process reads and writes settings through one place.",
+   "what_it_does": "Its man page calls it the defaults server. Apps ask it for preference values instead of reading the preference files themselves, and it writes changes back to the files in the Preferences folders. Several instances run: one for the system and one for each logged-in user.",
+   "why_high": {
+    "cpu": "Rarely busy. An app that rewrites a preference many times a second can keep it active."
+   },
+   "related": [
+    "distnoted"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:cfprefsd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.cfprefsd.xpc.daemon.plist",
+    "plist:/System/Library/LaunchAgents/com.apple.cfprefsd.xpc.agent.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "notifyd",
+   "match": {
+    "path": "/usr/sbin/notifyd",
+    "launchd_label": "com.apple.notifyd"
+   },
+   "kind": "process",
+   "display_name": "notifyd",
+   "category": "system",
+   "one_liner": "Fast system-wide notification switchboard: processes post and listen for named events.",
+   "what_it_does": "Per its man page it is the notification server behind the notify API (a lighter mechanism than distnoted) that apps and daemons use to tell each other that something changed.",
+   "related": [
+    "distnoted"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:notifyd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.notifyd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "logd",
+   "match": {
+    "path": "/usr/libexec/logd",
+    "launchd_label": "com.apple.logd"
+   },
+   "kind": "process",
+   "display_name": "logd",
+   "category": "system",
+   "one_liner": "Collects and stores the system log (the unified logging system).",
+   "what_it_does": "Its man page calls it the unified logging system daemon. Apps and daemons send log messages to it; it keeps them in memory and on disk so tools like Console and the log command can read them.",
+   "why_high": {
+    "cpu": "Rises when some process writes huge numbers of log lines.",
+    "disk": "Writes the log archives."
+   },
+   "confidence": "high",
+   "sources": [
+    "man:logd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.logd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "syslogd",
+   "match": {
+    "path": "/usr/sbin/syslogd",
+    "launchd_label": "com.apple.syslogd"
+   },
+   "kind": "process",
+   "display_name": "syslogd",
+   "category": "system",
+   "one_liner": "Older Apple System Log server that still receives classic syslog messages.",
+   "what_it_does": "Its man page calls it the Apple System Log server. Modern logging goes through logd; syslogd remains for compatibility with older logging calls.",
+   "related": [
+    "logd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:syslogd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.syslogd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "usereventagent",
+   "match": {
+    "path": "/usr/libexec/UserEventAgent",
+    "launchd_label": [
+     "com.apple.UserEventAgent-System",
+     "com.apple.UserEventAgent-Aqua",
+     "com.apple.UserEventAgent-LoginWindow"
+    ]
+   },
+   "kind": "process",
+   "display_name": "UserEventAgent",
+   "category": "system",
+   "one_liner": "Watches for system events and starts the plug-ins that react to them.",
+   "what_it_does": "Its man page calls it the high-level system event handler. It runs in several contexts (system, your login session, login window), each with its own copy.",
+   "confidence": "high",
+   "sources": [
+    "man:UserEventAgent(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.UserEventAgent-System.plist",
+    "plist:/System/Library/LaunchAgents/com.apple.UserEventAgent-Aqua.plist",
+    "plist:/System/Library/LaunchAgents/com.apple.UserEventAgent-LoginWindow.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "configd",
+   "match": {
+    "path": "/usr/libexec/configd",
+    "launchd_label": "com.apple.configd"
+   },
+   "kind": "process",
+   "display_name": "configd",
+   "category": "network",
+   "one_liner": "Keeps the Mac's network configuration and tells apps when it changes.",
+   "what_it_does": "Its man page calls it the System Configuration daemon. It holds the live state of network interfaces, addresses, DNS and proxies and notifies apps when they change, for example when you switch Wi-Fi networks.",
+   "related": [
+    "mDNSResponder",
+    "airportd",
+    "symptomsd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:configd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.configd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "powerd",
+   "match": {
+    "path": "/System/Library/CoreServices/powerd.bundle/powerd",
+    "launchd_label": "com.apple.powerd"
+   },
+   "kind": "process",
+   "display_name": "powerd",
+   "category": "power",
+   "one_liner": "Manages power and sleep settings and tracks what keeps the Mac awake.",
+   "what_it_does": "Its man page says it manages Energy settings. It handles sleep and wake, power assertions that apps take to keep the Mac awake, and battery and power-source events.",
+   "what_to_do": [
+    "To see which app is stopping sleep, run `pmset -g assertions` in Terminal."
+   ],
+   "related": [
+    "thermalmonitord",
+    "caffeinate"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:powerd(1)",
+    "plist:/System/Library/LaunchDaemons/com.apple.powerd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "thermalmonitord",
+   "match": {
+    "path": "/usr/libexec/thermalmonitord",
+    "launchd_label": "com.apple.thermalmonitord"
+   },
+   "kind": "process",
+   "display_name": "thermalmonitord",
+   "category": "power",
+   "one_liner": "Watches the Mac's temperature sensors and takes part in thermal management.",
+   "what_it_does": "The name and its always-on launchd job point to a temperature-monitoring daemon that works together with the kernel's thermal management. No man page or Apple page describes it, so treat the detail as unconfirmed.",
+   "related": [
+    "kernel_task",
+    "powerd"
+   ],
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.thermalmonitord.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "watchdogd",
+   "match": {
+    "path": "/usr/libexec/watchdogd",
+    "launchd_label": "com.apple.watchdogd"
+   },
+   "kind": "process",
+   "display_name": "watchdogd",
+   "category": "system",
+   "one_liner": "Hardware watchdog helper that checks the system keeps responding.",
+   "what_it_does": "Its man page calls it the watchdog daemon.",
+   "confidence": "medium",
+   "sources": [
+    "man:watchdogd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.watchdogd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "sysmond",
+   "match": {
+    "path": "/usr/libexec/sysmond",
+    "launchd_label": "com.apple.sysmond"
+   },
+   "kind": "process",
+   "display_name": "sysmond",
+   "category": "system",
+   "one_liner": "Supplies system-monitoring data (process and resource statistics) to other tools.",
+   "what_it_does": "Its man page calls it the system monitor daemon. Monitoring tools ask it for process statistics instead of gathering everything themselves.",
+   "confidence": "medium",
+   "sources": [
+    "man:sysmond(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.sysmond.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "systemstats",
+   "match": {
+    "path": "/usr/sbin/systemstats",
+    "launchd_label": [
+     "com.apple.systemstats.daily",
+     "com.apple.systemstats.analysis"
+    ]
+   },
+   "kind": "process",
+   "display_name": "systemstats",
+   "category": "system",
+   "one_liner": "Records and summarizes system statistics over time.",
+   "what_it_does": "Its man page says it summarizes system stats. It has a daily job and an analysis job in launchd.",
+   "confidence": "high",
+   "sources": [
+    "man:systemstats(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.systemstats.daily.plist",
+    "plist:/System/Library/LaunchDaemons/com.apple.systemstats.analysis.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "timed",
+   "match": {
+    "path": "/usr/libexec/timed",
+    "launchd_label": "com.apple.timed"
+   },
+   "kind": "process",
+   "display_name": "timed",
+   "category": "system",
+   "one_liner": "Keeps the Mac's clock in sync with network time servers.",
+   "what_it_does": "Its man page calls it the time synchronization daemon.",
+   "confidence": "high",
+   "sources": [
+    "man:timed(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.timed.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "diskarbitrationd",
+   "match": {
+    "path": "/usr/libexec/diskarbitrationd",
+    "launchd_label": "com.apple.diskarbitrationd"
+   },
+   "kind": "process",
+   "display_name": "diskarbitrationd",
+   "category": "storage",
+   "one_liner": "Mounts and unmounts disks and tells apps when a volume appears or goes away.",
+   "what_it_does": "Its man page calls it the disk arbitration daemon: the one place that decides how disks and disk images get mounted.",
+   "related": [
+    "apfsd",
+    "diskimagesiod"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:diskarbitrationd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.diskarbitrationd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "apfsd",
+   "match": {
+    "path": "/usr/libexec/apfsd",
+    "launchd_label": "com.apple.apfsd"
+   },
+   "kind": "process",
+   "display_name": "apfsd",
+   "category": "storage",
+   "one_liner": "Manages APFS volumes (the file system on the Mac's internal disk).",
+   "what_it_does": "Its man page calls it the APFS volume manager.",
+   "confidence": "high",
+   "sources": [
+    "man:apfsd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.apfsd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "fseventsd",
+   "match": {
+    "path": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd",
+    "launchd_label": "com.apple.fseventsd"
+   },
+   "kind": "process",
+   "display_name": "fseventsd",
+   "category": "storage",
+   "one_liner": "Records which folders changed so Spotlight, Time Machine and apps do not have to rescan the disk.",
+   "what_it_does": "It is the file system events daemon: the kernel reports every file change to it and it keeps a log of changed folders that other programs can read. Its launchd job is marked keep-alive.",
+   "why_high": {
+    "cpu": "Busy when a program creates or deletes thousands of files, for example installs, builds or checkouts.",
+    "disk": "Writes its change logs."
+   },
+   "related": [
+    "mds",
+    "backupd"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.fseventsd.plist"
+   ],
+   "evidence_basis": [
+    "path",
+    "plist"
+   ]
+  },
+  {
+   "id": "kerneleventagent",
+   "match": {
+    "path": "/usr/sbin/KernelEventAgent",
+    "launchd_label": "com.apple.KernelEventAgent"
+   },
+   "kind": "process",
+   "display_name": "KernelEventAgent",
+   "category": "system",
+   "one_liner": "Shows messages on behalf of the kernel, for example when a disk is not ejected cleanly.",
+   "what_it_does": "Its man page says it provides a user interface on behalf of the kernel.",
+   "confidence": "high",
+   "sources": [
+    "man:KernelEventAgent(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.KernelEventAgent.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "kernelmanagerd",
+   "match": {
+    "path": "/usr/libexec/kernelmanagerd",
+    "launchd_label": "com.apple.kernelmanagerd"
+   },
+   "kind": "process",
+   "display_name": "kernelmanagerd",
+   "category": "system",
+   "one_liner": "Manages kernel extensions and the system extensions that replace them.",
+   "what_it_does": "Part of the kernel-extension and system-extension machinery. No man page; the role comes from its name and its launchd job, so it is not fully confirmed.",
+   "related": [
+    "sysextd"
+   ],
+   "confidence": "low",
+   "sources": [
+    "man:kernelmanagerd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.kernelmanagerd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "sysextd",
+   "match": {
+    "path": "/System/Library/Frameworks/SystemExtensions.framework/Versions/A/Helpers/sysextd",
+    "launchd_label": "com.apple.sysextd"
+   },
+   "kind": "process",
+   "display_name": "sysextd",
+   "category": "security",
+   "one_liner": "Manages system extensions (drivers, network and security add-ons that run outside the kernel).",
+   "what_it_does": "Its man page calls it the system extension manager. Apps such as VPNs, endpoint security tools and virtual cameras install their extensions through it.",
+   "related": [
+    "kernelmanagerd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:sysextd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.sysextd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "opendirectoryd",
+   "match": {
+    "path": "/usr/libexec/opendirectoryd",
+    "launchd_label": "com.apple.opendirectoryd"
+   },
+   "kind": "process",
+   "display_name": "opendirectoryd",
+   "category": "security",
+   "one_liner": "Looks up users, groups and passwords for local accounts and any directory server.",
+   "what_it_does": "Its man page describes it as the job that gives clients access to local or remote directory systems. It answers questions like 'who is this user and which groups are they in'.",
+   "confidence": "high",
+   "sources": [
+    "man:opendirectoryd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.opendirectoryd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "securityd",
+   "match": {
+    "path": "/usr/sbin/securityd",
+    "launchd_label": "com.apple.securityd"
+   },
+   "kind": "process",
+   "display_name": "securityd",
+   "category": "security",
+   "one_liner": "The keychain and cryptography service for the Mac (older, lower-level part).",
+   "what_it_does": "Its man page calls it the security context daemon for keychain and cryptographic operations.",
+   "related": [
+    "secd",
+    "trustd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:securityd(1)",
+    "plist:/System/Library/LaunchDaemons/com.apple.securityd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "securityd-system",
+   "match": {
+    "path": "/usr/libexec/securityd_system",
+    "launchd_label": "com.apple.securityd.system"
+   },
+   "kind": "process",
+   "display_name": "securityd_system",
+   "category": "security",
+   "one_liner": "System-level keychain agent.",
+   "what_it_does": "Its man page calls it the system keychain agent.",
+   "related": [
+    "securityd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:securityd_system(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.securityd.system.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "secd",
+   "match": {
+    "path": "/usr/libexec/secd",
+    "launchd_label": "com.apple.secd"
+   },
+   "kind": "process",
+   "display_name": "secd",
+   "category": "security",
+   "one_liner": "Per-user keychain agent that also syncs iCloud Keychain.",
+   "what_it_does": "Its man page calls it the centralised keychain agent.",
+   "related": [
+    "securityd",
+    "keybagd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:secd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.secd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "secinitd",
+   "match": {
+    "path": "/usr/libexec/secinitd",
+    "launchd_label": "com.apple.secinitd"
+   },
+   "kind": "process",
+   "display_name": "secinitd",
+   "category": "security",
+   "one_liner": "Sets up the sandbox and security policy for a process when it starts.",
+   "what_it_does": "Its man page calls it the security policy initialization daemon.",
+   "confidence": "high",
+   "sources": [
+    "man:secinitd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.secinitd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "syspolicyd",
+   "match": {
+    "path": "/usr/libexec/syspolicyd",
+    "launchd_label": "com.apple.security.syspolicy"
+   },
+   "kind": "process",
+   "display_name": "syspolicyd",
+   "category": "security",
+   "one_liner": "Gatekeeper: decides whether an app is allowed to open (signature, notarization, quarantine).",
+   "what_it_does": "Its man page calls it the System Policy daemon. It checks downloaded apps and other code against the Mac's security policy when they are first opened.",
+   "why_high": {
+    "cpu": "Short spikes when a big app or many files are opened for the first time after download."
+   },
+   "related": [
+    "xprotectd",
+    "amfid",
+    "trustd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:syspolicyd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.security.syspolicy.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "amfid",
+   "match": {
+    "path": "/usr/libexec/amfid",
+    "launchd_label": "com.apple.MobileFileIntegrity"
+   },
+   "kind": "process",
+   "display_name": "amfid",
+   "category": "security",
+   "one_liner": "Checks code signatures when programs are launched (Apple Mobile File Integrity).",
+   "what_it_does": "Its man page calls it the mobile file integrity daemon. The kernel asks it to validate a program's signature before it runs.",
+   "related": [
+    "syspolicyd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:amfid(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.MobileFileIntegrity.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "xprotectd",
+   "match": {
+    "path": "/usr/libexec/xprotectd",
+    "launchd_label": "com.apple.security.xprotectd"
+   },
+   "kind": "process",
+   "display_name": "xprotectd",
+   "category": "security",
+   "one_liner": "XProtect: Apple's built-in malware scanner daemon.",
+   "what_it_does": "Its man page calls it the XProtect daemon. It scans apps and files against Apple's malware definitions.",
+   "why_high": {
+    "cpu": "Can run for a while after an update of the XProtect definitions or when many new files appear."
+   },
+   "related": [
+    "syspolicyd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:xprotectd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.security.xprotectd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "xprotectbridgeservice",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/XprotectFramework.framework/Versions/A/XPCServices/XProtectBridgeService.xpc/Contents/MacOS/XProtectBridgeService"
+   },
+   "kind": "process",
+   "display_name": "XProtectBridgeService",
+   "category": "security",
+   "one_liner": "Helper service used by XProtect for scanning.",
+   "what_it_does": "An XPC service whose name ties it to XProtect; no man page, so details are unconfirmed.",
+   "related": [
+    "xprotectd"
+   ],
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/XprotectFramework.framework/Versions/A/XPCServices/XProtectBridgeService.xpc/Contents/MacOS/XProtectBridgeService"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "socketfilterfw",
+   "match": {
+    "path": "/usr/libexec/ApplicationFirewall/socketfilterfw",
+    "launchd_label": "com.apple.alf"
+   },
+   "kind": "process",
+   "display_name": "socketfilterfw",
+   "category": "security",
+   "one_liner": "The macOS application firewall.",
+   "what_it_does": "Its man page calls it the Application Firewall daemon. It applies the per-app incoming-connection rules from System Settings.",
+   "confidence": "high",
+   "sources": [
+    "man:socketfilterfw(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.alf.agent.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "taskgated",
+   "match": {
+    "path": "/usr/libexec/taskgated",
+    "launchd_label": "com.apple.taskgated"
+   },
+   "kind": "process",
+   "display_name": "taskgated",
+   "category": "security",
+   "one_liner": "Controls which processes may inspect or control other processes (task_for_pid).",
+   "what_it_does": "Its man page calls it the task_for_pid access control daemon: a system daemon that implements the policy for that call, which debuggers use.",
+   "confidence": "high",
+   "sources": [
+    "man:taskgated(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.taskgated.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "tccd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+    "launchd_label": [
+     "com.apple.tccd.system",
+     "com.apple.tccd"
+    ]
+   },
+   "kind": "process",
+   "display_name": "tccd",
+   "category": "security",
+   "one_liner": "Privacy permissions: remembers which apps may use the camera, microphone, files, screen recording and more.",
+   "what_it_does": "TCC is the Transparency, Consent and Control database behind the privacy prompts in System Settings. It answers 'is this app allowed' and records your choices. It runs once for the system and once per user.",
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.tccd.system.plist",
+    "plist:/System/Library/LaunchAgents/com.apple.tccd.plist"
+   ],
+   "evidence_basis": [
+    "path",
+    "plist"
+   ]
+  },
+  {
+   "id": "coreauthd",
+   "match": {
+    "path": "/System/Library/Frameworks/LocalAuthentication.framework/Support/coreauthd",
+    "launchd_label": [
+     "com.apple.CoreAuthentication.daemon",
+     "com.apple.CoreAuthentication.agent"
+    ]
+   },
+   "kind": "process",
+   "display_name": "coreauthd",
+   "category": "security",
+   "one_liner": "Handles Touch ID, Apple Watch and password prompts for apps (LocalAuthentication).",
+   "what_it_does": "Its man page calls it the LocalAuthentication daemon and agent.",
+   "related": [
+    "biometrickitd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:coreauthd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.CoreAuthentication.daemon.plist",
+    "plist:/System/Library/LaunchAgents/com.apple.CoreAuthentication.agent.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "biometrickitd",
+   "match": {
+    "path": "/usr/libexec/biometrickitd",
+    "launchd_label": "com.apple.biometrickitd"
+   },
+   "kind": "process",
+   "display_name": "biometrickitd",
+   "category": "security",
+   "one_liner": "Works with the Touch ID sensor.",
+   "what_it_does": "Its man page calls it the biometric daemon.",
+   "related": [
+    "coreauthd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:biometrickitd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.biometrickitd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "keybagd",
+   "match": {
+    "path": "/usr/libexec/keybagd",
+    "launchd_label": "com.apple.mobile.keybagd"
+   },
+   "kind": "process",
+   "display_name": "keybagd",
+   "category": "security",
+   "one_liner": "Manages the keybag that protects data encryption keys.",
+   "what_it_does": "Handles the keybag (the store of data-protection keys). Role inferred from the label com.apple.mobile.keybagd and the Platform Security Guide's use of the word keybag; no man page.",
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.mobile.keybagd.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "trustdfilehelper",
+   "match": {
+    "path": "/usr/libexec/trustdFileHelper",
+    "launchd_label": "com.apple.trustdFileHelper"
+   },
+   "kind": "process",
+   "display_name": "trustdFileHelper",
+   "category": "security",
+   "one_liner": "Helper that lets trustd read and write certificate files.",
+   "what_it_does": "Its man page calls it the daemon that helps trustd with files.",
+   "related": [
+    "trustd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:trustdFileHelper(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.trustdFileHelper.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "swcd",
+   "match": {
+    "path": "/usr/libexec/swcd",
+    "launchd_label": "com.apple.swcd"
+   },
+   "kind": "process",
+   "display_name": "swcd",
+   "category": "security",
+   "one_liner": "Shared Web Credentials: connects apps to the websites they share logins with.",
+   "what_it_does": "Its man page calls it the Shared Web Credentials daemon. It checks the associated-domains links between apps and websites that make password autofill and universal links work.",
+   "confidence": "high",
+   "sources": [
+    "man:swcd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.swcd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "authd",
+   "match": {
+    "path": "/System/Library/Frameworks/Security.framework/Versions/A/XPCServices/authd.xpc/Contents/MacOS/authd"
+   },
+   "kind": "process",
+   "display_name": "authd",
+   "category": "security",
+   "one_liner": "Authorization service: shows the 'enter your password to continue' prompts and decides who may do what.",
+   "what_it_does": "The authorization daemon in the Security framework. Role from its name and its framework; no man page.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/Frameworks/Security.framework/Versions/A/XPCServices/authd.xpc/Contents/MacOS/authd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "com-apple-codesigninghelper",
+   "match": {
+    "path": "/System/Library/Frameworks/Security.framework/Versions/A/XPCServices/com.apple.CodeSigningHelper.xpc/Contents/MacOS/com.apple.CodeSigningHelper"
+   },
+   "kind": "process",
+   "display_name": "com.apple.CodeSigningHelper",
+   "category": "security",
+   "one_liner": "Reads and checks code signatures for other processes.",
+   "what_it_does": "XPC service inside Security.framework that helps with code-signing checks. Role from the name and its framework.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/Frameworks/Security.framework/Versions/A/XPCServices/com.apple.CodeSigningHelper.xpc/Contents/MacOS/com.apple.CodeSigningHelper"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "sandboxd",
+   "match": {
+    "path": "/usr/libexec/sandboxd",
+    "launchd_label": "com.apple.sandboxd"
+   },
+   "kind": "process",
+   "display_name": "sandboxd",
+   "category": "security",
+   "one_liner": "Reports and handles app sandbox events.",
+   "what_it_does": "Its man page calls it the sandbox daemon.",
+   "confidence": "high",
+   "sources": [
+    "man:sandboxd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.sandboxd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "diskunmountwatcher",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/KerberosHelper/Helpers/DiskUnmountWatcher",
+    "launchd_label": "com.apple.security.DiskUnmountWatcher"
+   },
+   "kind": "process",
+   "display_name": "DiskUnmountWatcher",
+   "category": "security",
+   "one_liner": "Forgets cached credentials when a disk is unmounted.",
+   "what_it_does": "Its man page says it watches for disk unmount and removes cached credentials.",
+   "confidence": "high",
+   "sources": [
+    "man:DiskUnmountWatcher(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.security.DiskUnmountWatcher.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "ctkd",
+   "match": {
+    "path": "/System/Library/Frameworks/CryptoTokenKit.framework/ctkd",
+    "launchd_label": "com.apple.ctkd"
+   },
+   "kind": "process",
+   "display_name": "ctkd",
+   "category": "security",
+   "one_liner": "Smart card and security token support (CryptoTokenKit).",
+   "what_it_does": "Its man page calls it the SmartCard daemon/agent.",
+   "related": [
+    "ctkahp"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:ctkd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.ctkd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "ctkahp",
+   "match": {
+    "path": "/System/Library/Frameworks/CryptoTokenKit.framework/ctkahp.bundle/Contents/MacOS/ctkahp",
+    "launchd_label": [
+     "com.apple.CryptoTokenKit.ahp",
+     "com.apple.CryptoTokenKit.ahp.agent"
+    ]
+   },
+   "kind": "process",
+   "display_name": "ctkahp",
+   "category": "security",
+   "one_liner": "Smart card agent that works with ctkd.",
+   "what_it_does": "Its man page calls it the SmartCard agent.",
+   "related": [
+    "ctkd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:ctkahp(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.CryptoTokenKit.ahp.plist",
+    "plist:/System/Library/LaunchAgents/com.apple.CryptoTokenKit.ahp.agent.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "eligibilityd",
+   "match": {
+    "path": "/usr/libexec/eligibilityd",
+    "launchd_label": "com.apple.eligibilityd"
+   },
+   "kind": "process",
+   "display_name": "eligibilityd",
+   "category": "system",
+   "one_liner": "Works out which features are available on this Mac (region, hardware, settings).",
+   "what_it_does": "Its man page says it computes feature availability.",
+   "confidence": "high",
+   "sources": [
+    "man:eligibilityd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.eligibilityd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "lsd",
+   "match": {
+    "path": "/usr/libexec/lsd",
+    "launchd_label": "com.apple.lsd"
+   },
+   "kind": "process",
+   "display_name": "lsd",
+   "category": "apps",
+   "one_liner": "Launch Services: the database of which app opens which file type or link.",
+   "what_it_does": "Per its man page this is the Launch Services daemon. It keeps the registry of installed apps and the file types and URL schemes they handle.",
+   "related": [
+    "launchservicesd",
+    "coreservicesd"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "man:lsd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.lsd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "launchservicesd",
+   "match": {
+    "path": "/System/Library/CoreServices/launchservicesd",
+    "launchd_label": "com.apple.coreservices.launchservicesd"
+   },
+   "kind": "process",
+   "display_name": "launchservicesd",
+   "category": "apps",
+   "one_liner": "Launch Services core: starts apps and knows which app is open.",
+   "what_it_does": "Part of Launch Services, the system that launches apps and tracks the running ones.",
+   "related": [
+    "lsd",
+    "coreservicesd"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "man:launchservicesd(1)",
+    "plist:/System/Library/LaunchDaemons/com.apple.coreservices.launchservicesd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "coreservicesd",
+   "match": {
+    "path": [
+     "/System/Library/CoreServices/coreservicesd",
+     "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Versions/A/Support/coreservicesd"
+    ],
+    "launchd_label": "com.apple.coreservicesd"
+   },
+   "kind": "process",
+   "display_name": "coreservicesd",
+   "category": "apps",
+   "one_liner": "Core Services daemon: shared services under Launch Services and app launching.",
+   "what_it_does": "A system daemon of the CoreServices framework; its man page is only a placeholder, so the detail is unconfirmed.",
+   "related": [
+    "launchservicesd"
+   ],
+   "confidence": "low",
+   "sources": [
+    "man:coreservicesd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.coreservicesd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "appleeventsd",
+   "match": {
+    "path": "/System/Library/CoreServices/appleeventsd",
+    "launchd_label": "com.apple.coreservices.appleevents"
+   },
+   "kind": "process",
+   "display_name": "appleeventsd",
+   "category": "apps",
+   "one_liner": "Carries Apple events, the messages one app sends another to control it (AppleScript).",
+   "what_it_does": "The Apple Events daemon in CoreServices. Scripting and automation messages between apps go through it.",
+   "confidence": "medium",
+   "sources": [
+    "man:appleeventsd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.coreservices.appleevents.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "runningboardd",
+   "match": {
+    "path": "/usr/libexec/runningboardd",
+    "launchd_label": "com.apple.runningboardd"
+   },
+   "kind": "process",
+   "display_name": "runningboardd",
+   "category": "system",
+   "one_liner": "Decides which apps and processes may keep running, and with what priority, in the background.",
+   "what_it_does": "Its man page calls it the assertion services daemon: processes hold 'assertions' that say they need to run, and runningboardd uses them to manage app lifecycles.",
+   "related": [
+    "dasd",
+    "launchd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:runningboardd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.runningboardd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "dasd",
+   "match": {
+    "path": "/usr/libexec/dasd",
+    "launchd_label": "com.apple.dasd"
+   },
+   "kind": "process",
+   "display_name": "dasd",
+   "category": "system",
+   "one_liner": "Schedules background work (updates, indexing, backups) for good times when the Mac is idle, cool or charging.",
+   "what_it_does": "The Duet Activity Scheduler. Background jobs register with it and it picks when they may run, weighing battery, temperature and what you are doing. No man page; the role is from Apple's naming in its launchd job.",
+   "related": [
+    "runningboardd",
+    "powerd"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.dasd-OSX.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "coreduetd",
+   "match": {
+    "path": "/usr/libexec/coreduetd",
+    "launchd_label": "com.apple.coreduetd"
+   },
+   "kind": "process",
+   "display_name": "coreduetd",
+   "category": "system",
+   "one_liner": "Learns usage patterns (CoreDuet) to predict what you will use and schedule work.",
+   "what_it_does": "A CoreDuet knowledge-and-prediction daemon. Its man page does not exist; this is based on its name and the CoreDuet framework it belongs to.",
+   "related": [
+    "dasd",
+    "contextstored"
+   ],
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.coreduetd.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "contextstored",
+   "match": {
+    "path": [
+     "/System/Library/PrivateFrameworks/CoreDuetContext.framework/Resources/contextstored",
+     "/System/Library/PrivateFrameworks/CoreDuetContext.framework/Versions/A/Resources/contextstored"
+    ],
+    "launchd_label": "com.apple.contextstored"
+   },
+   "kind": "process",
+   "display_name": "contextstored",
+   "category": "system",
+   "one_liner": "Stores context signals (what you are doing, where) for the prediction features.",
+   "what_it_does": "Part of the CoreDuetContext framework; no man page, so the detail is unconfirmed.",
+   "related": [
+    "ContextStoreAgent"
+   ],
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.contextstored.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "contextstoreagent",
+   "match": {
+    "path": [
+     "/System/Library/PrivateFrameworks/CoreDuetContext.framework/Resources/ContextStoreAgent",
+     "/System/Library/PrivateFrameworks/CoreDuetContext.framework/Versions/A/Resources/ContextStoreAgent"
+    ],
+    "launchd_label": "com.apple.ContextStoreAgent"
+   },
+   "kind": "process",
+   "display_name": "ContextStoreAgent",
+   "category": "system",
+   "one_liner": "Per-user part of the context store used by prediction features.",
+   "what_it_does": "Part of the CoreDuetContext framework; no man page.",
+   "related": [
+    "contextstored"
+   ],
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.ContextStoreAgent.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "duetexpertd",
+   "match": {
+    "path": "/usr/libexec/duetexpertd",
+    "launchd_label": "com.apple.duetexpertd"
+   },
+   "kind": "process",
+   "display_name": "duetexpertd",
+   "category": "system",
+   "one_liner": "Prediction helper in the CoreDuet family.",
+   "what_it_does": "Name and launchd job tie it to CoreDuet; no man page, so the role is unconfirmed.",
+   "confidence": "low",
+   "sources": [
+    "man:duetexpertd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.duetexpertd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "proactived",
+   "match": {
+    "path": "/usr/libexec/proactived",
+    "launchd_label": "com.apple.proactived"
+   },
+   "kind": "process",
+   "display_name": "proactived",
+   "category": "system",
+   "one_liner": "Proactive suggestions (Siri Suggestions) engine.",
+   "what_it_does": "The name ties it to the Proactive features that make suggestions; no man page.",
+   "confidence": "low",
+   "sources": [
+    "man:proactived(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.proactived.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "ospredictiond",
+   "match": {
+    "path": "/usr/libexec/ospredictiond",
+    "launchd_label": "com.apple.ospredictiond"
+   },
+   "kind": "process",
+   "display_name": "ospredictiond",
+   "category": "system",
+   "one_liner": "Predicts operating system conditions to prepare ahead.",
+   "what_it_does": "Its man page says it predicts OS conditions.",
+   "confidence": "high",
+   "sources": [
+    "man:ospredictiond(1)",
+    "plist:/System/Library/LaunchDaemons/com.apple.ospredictiond.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "intelligentroutingd",
+   "match": {
+    "path": "/usr/libexec/intelligentroutingd",
+    "launchd_label": "com.apple.intelligentroutingd"
+   },
+   "kind": "process",
+   "display_name": "intelligentroutingd",
+   "category": "system",
+   "one_liner": "Recommends choices based on history patterns (for example which device to route to).",
+   "what_it_does": "Its man page says it provides recommendations based on history patterns.",
+   "confidence": "high",
+   "sources": [
+    "man:intelligentroutingd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.intelligentroutingd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "powerexperienced",
+   "match": {
+    "path": "/usr/libexec/powerexperienced",
+    "launchd_label": "com.apple.powerexperienced"
+   },
+   "kind": "process",
+   "display_name": "powerexperienced",
+   "category": "power",
+   "one_liner": "Power-experience helper for energy-related features.",
+   "what_it_does": "Name and launchd job suggest a power-feature daemon; no man page.",
+   "related": [
+    "powerd"
+   ],
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.powerexperienced.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "poweruiagent",
+   "match": {
+    "path": "/usr/libexec/PowerUIAgent",
+    "launchd_label": "com.apple.PowerUIAgent"
+   },
+   "kind": "process",
+   "display_name": "PowerUIAgent",
+   "category": "power",
+   "one_liner": "Shows power-related user interface such as low-battery prompts.",
+   "what_it_does": "Name suggests the interface part of power management; no man page.",
+   "related": [
+    "powerd"
+   ],
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.PowerUIAgent.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "powerchime",
+   "match": {
+    "path": "/System/Library/CoreServices/PowerChime.app/Contents/MacOS/PowerChime",
+    "launchd_label": "com.apple.powerchime"
+   },
+   "kind": "process",
+   "display_name": "PowerChime",
+   "category": "power",
+   "one_liner": "Plays the chime when a charger is connected.",
+   "what_it_does": "The label and name point to the charger chime; no man page.",
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.powerchime.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "perfpowerservices",
+   "match": {
+    "path": "/usr/libexec/PerfPowerServices",
+    "launchd_label": "com.apple.PerfPowerServices"
+   },
+   "kind": "process",
+   "display_name": "PerfPowerServices",
+   "category": "system",
+   "one_liner": "Manages the archives that let the system retrieve power and performance data.",
+   "what_it_does": "Its man page says it manages structured log archives that enable retrieval of system power and performance data.",
+   "confidence": "high",
+   "sources": [
+    "man:PerfPowerServices(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.PerfPowerServices.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "iomfb-bics-daemon",
+   "match": {
+    "path": "/usr/libexec/IOMFB_bics_daemon",
+    "launchd_label": "com.apple.iomfb_bics_daemon"
+   },
+   "kind": "process",
+   "display_name": "IOMFB_bics_daemon",
+   "category": "graphics",
+   "one_liner": "Background daemon of the display (framebuffer) driver stack.",
+   "what_it_does": "Part of Apple's display driver stack (IOMFB is its framebuffer). Its launchd job is marked background priority. Purpose beyond that is not documented.",
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.iomfb_bics_daemon.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "corebrightnessd",
+   "match": {
+    "path": "/usr/libexec/corebrightnessd",
+    "launchd_label": "com.apple.corebrightnessd"
+   },
+   "kind": "process",
+   "display_name": "corebrightnessd",
+   "category": "graphics",
+   "one_liner": "Adjusts screen brightness automatically and applies True Tone and Night Shift.",
+   "what_it_does": "Its man page names it simply corebrightnessd; the CoreBrightness name is the display brightness and colour framework.",
+   "related": [
+    "WindowServer"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "man:corebrightnessd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.corebrightnessd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "corerepaird",
+   "match": {
+    "path": "/usr/libexec/corerepaird",
+    "launchd_label": "com.apple.corerepaird"
+   },
+   "kind": "process",
+   "display_name": "corerepaird",
+   "category": "system",
+   "one_liner": "Part of Apple's repair-support services.",
+   "what_it_does": "The name ties it to CoreRepair; no man page, so the detail is unconfirmed.",
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.corerepaird.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "mediaremoted",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/MediaRemote.framework/Support/mediaremoted",
+    "launchd_label": "com.apple.mediaremoted"
+   },
+   "kind": "process",
+   "display_name": "mediaremoted",
+   "category": "media",
+   "one_liner": "Coordinates Now Playing and media keys between apps and devices.",
+   "what_it_does": "The MediaRemote framework daemon: which app is 'playing' and who receives play/pause keys. No man page.",
+   "related": [
+    "mediaremoteagent"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.mediaremoted.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "mediaremoteagent",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/MediaRemote.framework/Support/mediaremoteagent",
+    "launchd_label": "com.apple.mediaremoteagent"
+   },
+   "kind": "process",
+   "display_name": "mediaremoteagent",
+   "category": "media",
+   "one_liner": "Per-user part of media remote control (Now Playing).",
+   "what_it_does": "User-session agent of the MediaRemote service; no man page.",
+   "related": [
+    "mediaremoted"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.mediaremoteagent.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "remoted",
+   "match": {
+    "path": "/usr/libexec/remoted",
+    "launchd_label": "com.apple.remoted"
+   },
+   "kind": "process",
+   "display_name": "remoted",
+   "category": "network",
+   "one_liner": "Remote service discovery used to talk to connected devices.",
+   "what_it_does": "Its man page calls it the Remote Service Discovery daemon.",
+   "confidence": "high",
+   "sources": [
+    "man:remoted(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.remoted.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "usbmuxd",
+   "match": {
+    "path": [
+     "/Library/Apple/System/Library/PrivateFrameworks/MobileDevice.framework/Versions/A/Resources/usbmuxd",
+     "/System/Library/PrivateFrameworks/MobileDevice.framework/Versions/A/Resources/usbmuxd"
+    ]
+   },
+   "kind": "process",
+   "display_name": "usbmuxd",
+   "category": "devices",
+   "one_liner": "Talks to iPhones and iPads over USB.",
+   "what_it_does": "Its man page calls it the iOS communications daemon. It multiplexes connections to connected iOS devices.",
+   "related": [
+    "AMPDeviceDiscoveryAgent"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:usbmuxd(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "autofsd",
+   "match": {
+    "path": "/usr/libexec/autofsd"
+   },
+   "kind": "process",
+   "display_name": "autofsd",
+   "category": "storage",
+   "one_liner": "Updates automatic network mounts when the network changes.",
+   "what_it_does": "Its man page says it updates autofs mounts on network changes.",
+   "confidence": "high",
+   "sources": [
+    "man:autofsd(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "automountd",
+   "match": {
+    "path": "/usr/libexec/automountd"
+   },
+   "kind": "process",
+   "display_name": "automountd",
+   "category": "storage",
+   "one_liner": "Mounts network shares on demand for autofs.",
+   "what_it_does": "Its man page calls it the automatic mount/unmount daemon for autofs.",
+   "confidence": "high",
+   "sources": [
+    "man:automountd(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  }
+ ]
+}

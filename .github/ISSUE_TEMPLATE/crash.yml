@@ -1,0 +1,40 @@
+name: Crash or hang
+description: Lucid quit unexpectedly or froze
+labels: ["crash"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If automatic problem reports are on, Lucid may already have reported this as an `auto-report` issue. Search first, and add details there if you find it.
+  - type: textarea
+    id: what
+    attributes:
+      label: What were you doing when it crashed or froze?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Lucid version
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Mac model and chip
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Crash report (optional)
+      description: |
+        Open Console.app › Crash Reports, find the newest "Lucid" report, and paste the "Exception Type" and "Thread ... Crashed" sections only.
+        Remove any lines that contain your user name or paths first.
+      render: text

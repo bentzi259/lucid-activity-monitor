@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/bentzi259/lucid-activity-monitor/security/advisories/new
+    about: Please report security problems privately, not in a public issue.
+  - name: Question or idea (Discussions)
+    url: https://github.com/bentzi259/lucid-activity-monitor/discussions
+    about: Ask how something works or float an idea before opening an issue.

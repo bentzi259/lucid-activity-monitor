@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    name: Secret and personal-data scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Fails if a path from the author's machine is in the tree.
+      # This workflow file is excluded because it has to contain the patterns it searches for.
+      - name: Grep for personal data
+        run: |
+          set -u
+          patterns='/Users/bentzi|local\.bentzi'
+          hits=$(grep -rniE "$patterns" . \
+            --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=.build --exclude-dir=builds.noindex \
+            --exclude=ci.yml --exclude=package-lock.json -I || true)
+          if [ -n "$hits" ]; then
+            echo "::error::Personal data or banned strings found:"
+            echo "$hits"
+            exit 1
+          fi
+          echo "clean"
+      - name: Grep for secrets
+        run: |
+          set -u
+          hits=$(grep -rnE -I \
+            -e '-----BEGIN [A-Z ]*PRIVATE KEY-----' \
+            -e 'AKIA[0-9A-Z]{16}' \
+            -e 'gh[pousr]_[A-Za-z0-9]{36,}' \
+            -e 'github_pat_[A-Za-z0-9_]{50,}' \
+            -e 'sk-[A-Za-z0-9]{32,}' \
+            -e 'xox[abp]-[A-Za-z0-9-]{20,}' \
+            . --exclude-dir=.git --exclude-dir=node_modules --exclude=ci.yml --exclude=package-lock.json || true)
+          if [ -n "$hits" ]; then
+            echo "::error::Possible secret found (values hidden):"
+            echo "$hits" | cut -d: -f1,2 | sort -u
+            exit 1
+          fi
+          echo "clean"
+
+  build-and-test:
+    name: Build and unit tests (macOS 26, Apple silicon)
+    # `macos-26` is the GitHub-hosted Apple-silicon (arm64) macOS 26 image. If a fork cannot get it, change this label.
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          sw_vers
+          swift --version
+
+      - name: Build the app
+        run: swift build -c release --product Lucid
+
+      # HOW PERFORMANCE AND RENDER-BUDGET TESTS ARE EXCLUDED
+      # The tests under Tests/ are Swift Testing suites (`struct XyzTests`); there are no tags. Suites that measure frame
+      # time, CPU cost or GPU rendering, or that write screenshots, depend on the real machine and are flaky on a shared
+      # virtual runner, so they run locally only (scripts/test.sh runs everything). `swift test --skip <regex>` skips any
+      # test whose id (Module.Suite/test) matches the regex. The pattern below matches suite names containing:
+      #   Cost        PageCostTests, PageLoadCostTests, GPUCostTests   (CPU/GPU cost budgets)
+      #   PerfPolicy  PerfPolicyTests                                   (frame-rate budget)
+      #   Render      GPURenderTests, FitRenderTests, ...               (Metal/offscreen render checks)
+      #   Shot        *ShotTests                                        (screenshot generators)
+      #   LivePath, Relayout                                            (timing-sensitive live-update checks)
+      # When you add a performance or render-budget suite, put one of those words in its name (or extend this list).
+      - name: Unit tests (without performance and render-budget suites)
+        run: swift test --skip 'Cost|PerfPolicy|Render|Shot|LivePath|Relayout'

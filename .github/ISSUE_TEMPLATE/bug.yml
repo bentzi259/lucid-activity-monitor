@@ -1,0 +1,57 @@
+name: Bug report
+description: Something in Lucid does not work as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please do not paste process names, file paths or anything private. For a wrong or missing sensor reading use "Sensor wrong or missing"; for a crash use "Crash or hang".
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, what happened instead? Screenshots welcome (hide anything private).
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open Lucid\n2. Click ...\n3. ..."
+  - type: input
+    id: version
+    attributes:
+      label: Lucid version
+      description: Lucid menu › About Lucid
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: "26.1"
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Mac model and chip
+      placeholder: "MacBook Air, M2"
+    validations:
+      required: true
+  - type: input
+    id: sensors
+    attributes:
+      label: Sensors this Mac does not report
+      description: Filled in by Help › Report a Problem. Leave as is.
+      placeholder: "fans, power"
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install Lucid?
+      options: ["Built from source", "Downloaded the release zip", "Other"]
+  - type: dropdown
+    id: helper
+    attributes:
+      label: Is the privileged helper enabled?
+      options: ["Yes", "No", "Not sure"]

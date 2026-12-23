@@ -1,0 +1,22 @@
+name = "lucid-relay"
+main = "src/index.ts"
+compatibility_date = "2025-09-01"
+
+[vars]
+# The one repository the GitHub App is installed on.
+GITHUB_REPO = "bentzi259/lucid-activity-monitor"
+# Set to "1" (dashboard or `wrangler deploy --var DISABLED:1`) to answer 410 to everything.
+DISABLED = "0"
+
+# Secrets (never in this file): GITHUB_APP_ID, GITHUB_APP_PRIVATE_KEY, IP_SALT
+#   npx wrangler secret put GITHUB_APP_ID
+#   npx wrangler secret put GITHUB_APP_PRIVATE_KEY
+
+[[durable_objects.bindings]]
+name = "REPORT_STORE"
+class_name = "ReportStore"
+
+# SQLite-backed Durable Objects are the ones available on the free plan.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ReportStore"]

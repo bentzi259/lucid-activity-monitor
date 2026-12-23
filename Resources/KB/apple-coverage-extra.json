@@ -1,0 +1,2098 @@
+{
+ "schema_version": 1,
+ "verified_on": {
+  "macos": "26.5 (25F71)",
+  "date": "2026-12-18"
+ },
+ "note": "Own wording. Name and path based; see docs/KB.md.",
+ "entries": [
+  {
+   "id": "cov-xprotect",
+   "match": {
+    "path": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtect"
+   },
+   "kind": "process",
+   "display_name": "XProtect",
+   "category": "security",
+   "one_liner": "Apple's built-in malware scanner.",
+   "what_it_does": "Checks apps and files against Apple's list of known malware and can block or remove them. Safe and part of macOS; it can use CPU briefly while scanning after an update.",
+   "confidence": "medium",
+   "sources": [
+    "path:/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtect"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-dprivacyd",
+   "match": {
+    "path": "/usr/libexec/dprivacyd"
+   },
+   "kind": "process",
+   "display_name": "dprivacyd",
+   "category": "analytics",
+   "one_liner": "Handles privacy settings for diagnostic and analytics data sent to Apple.",
+   "what_it_does": "A background service tied to differential privacy, which adds noise to usage statistics so they cannot identify you. Safe; normally idle.",
+   "confidence": "low",
+   "sources": [
+    "path:/usr/libexec/dprivacyd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-apfsuseragent",
+   "match": {
+    "path": "/System/Library/CoreServices/APFSUserAgent"
+   },
+   "kind": "process",
+   "display_name": "APFSUserAgent",
+   "category": "storage",
+   "one_liner": "Background helper for the Apple file system (APFS).",
+   "what_it_does": "Runs per user for APFS housekeeping tasks. Safe and normally idle.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/CoreServices/APFSUserAgent"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-accessibilityvisualsagent",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/AccessibilitySupport.framework/Versions/A/Resources/AccessibilityVisualsAgent.app/Contents/MacOS/AccessibilityVisualsAgent"
+   },
+   "kind": "process",
+   "display_name": "AccessibilityVisualsAgent",
+   "category": "accessibility",
+   "one_liner": "Applies visual accessibility settings such as contrast, motion reduction and color filters.",
+   "what_it_does": "Part of macOS accessibility. Safe; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/AccessibilitySupport.framework/Versions/A/Resources/AccessibilityVisualsAgent.app/Contents/MacOS/AccessibilityVisualsAgent"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-appssoagent",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/AppSSO.framework/Support/AppSSOAgent.app/Contents/MacOS/AppSSOAgent"
+   },
+   "kind": "process",
+   "display_name": "AppSSOAgent",
+   "category": "accounts",
+   "one_liner": "Single sign-on helper that lets work or school accounts sign you in to apps.",
+   "what_it_does": "Used with company-managed Macs (enterprise single sign-on). Safe; idle unless a sign-in is happening.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/AppSSO.framework/Support/AppSSOAgent.app/Contents/MacOS/AppSSOAgent"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-appssodaemon",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/AppSSO.framework/Support/AppSSODaemon"
+   },
+   "kind": "process",
+   "display_name": "AppSSODaemon",
+   "category": "accounts",
+   "one_liner": "System side of single sign-on for work or school accounts.",
+   "what_it_does": "Works with AppSSOAgent to handle enterprise sign-in. Safe; idle unless a sign-in is happening.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/AppSSO.framework/Support/AppSSODaemon"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-applespell",
+   "match": {
+    "path": "/System/Library/Services/AppleSpell.service/Contents/MacOS/AppleSpell"
+   },
+   "kind": "process",
+   "display_name": "AppleSpell",
+   "category": "ui",
+   "one_liner": "The spell checker used by apps for text fields.",
+   "what_it_does": "Checks spelling and suggests corrections for apps that use the system spell checker. Safe; it starts when you type and may stay running afterwards.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/Services/AppleSpell.service/Contents/MacOS/AppleSpell"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-authenticationservicesagent",
+   "match": {
+    "path": "/System/Volumes/Preboot/Cryptexes/App/usr/libexec/AuthenticationServicesAgent"
+   },
+   "kind": "process",
+   "display_name": "AuthenticationServicesAgent",
+   "category": "accounts",
+   "one_liner": "Helps apps and Safari with sign-in, passkeys and saved passwords.",
+   "what_it_does": "Part of the system that offers AutoFill passwords and passkeys. Safe; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Volumes/Preboot/Cryptexes/App/usr/libexec/AuthenticationServicesAgent"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-backgroundtaskmanagementagent",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Support/BackgroundTaskManagementAgent.app/Contents/MacOS/BackgroundTaskManagementAgent"
+   },
+   "kind": "process",
+   "display_name": "BackgroundTaskManagementAgent",
+   "category": "management",
+   "one_liner": "Tracks the login items and background tasks apps have added.",
+   "what_it_does": "It powers the list in System Settings, General, Login Items, and the notices about new background items. Safe; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Support/BackgroundTaskManagementAgent.app/Contents/MacOS/BackgroundTaskManagementAgent"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-callhistorypluginhelper",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/CallHistory.framework/Support/CallHistoryPluginHelper"
+   },
+   "kind": "process",
+   "display_name": "CallHistoryPluginHelper",
+   "category": "sync",
+   "one_liner": "Helper for call history in Phone, FaceTime and related apps.",
+   "what_it_does": "Lets other apps read the call history stored by macOS. Safe; normally idle.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/CallHistory.framework/Support/CallHistoryPluginHelper"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-corethreadcommissionerserviced",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/CoreThreadCommissionerService.framework/CoreThreadCommissionerServiced"
+   },
+   "kind": "process",
+   "display_name": "CoreThreadCommissionerServiced",
+   "category": "home",
+   "one_liner": "Helps set up Thread smart-home devices.",
+   "what_it_does": "Thread is a low-power network used by smart-home accessories. This service helps join them to your home. Safe; normally idle.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/CoreThreadCommissionerService.framework/CoreThreadCommissionerServiced"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-familycontrolsagent",
+   "match": {
+    "path": "/System/Library/Frameworks/FamilyControls.framework/Versions/A/FamilyControlsAgent"
+   },
+   "kind": "process",
+   "display_name": "FamilyControlsAgent",
+   "category": "management",
+   "one_liner": "Enforces Screen Time and family restrictions.",
+   "what_it_does": "Part of the Screen Time and parental-controls system. Safe; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/Frameworks/FamilyControls.framework/Versions/A/FamilyControlsAgent"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-featureaccessagent",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/CloudSubscriptionFeatures.framework/FeatureAccessAgent"
+   },
+   "kind": "process",
+   "display_name": "FeatureAccessAgent",
+   "category": "accounts",
+   "one_liner": "Checks which iCloud+ or subscription features your account can use.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/CloudSubscriptionFeatures.framework/FeatureAccessAgent"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-findmymacd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/FindMyMac.framework/Versions/A/Resources/FindMyMacd"
+   },
+   "kind": "process",
+   "display_name": "FindMyMacd",
+   "category": "location",
+   "one_liner": "Part of Find My Mac.",
+   "what_it_does": "Lets you locate, lock or erase this Mac from another Apple device if it is lost. Safe and useful; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/FindMyMac.framework/Versions/A/Resources/FindMyMacd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-gsscred",
+   "match": {
+    "path": "/System/Library/Frameworks/GSS.framework/Helpers/GSSCred"
+   },
+   "kind": "process",
+   "display_name": "GSSCred",
+   "category": "accounts",
+   "one_liner": "Stores Kerberos sign-in tickets for work or university networks.",
+   "what_it_does": "Used by networks that use Kerberos single sign-on. Safe; idle on most home Macs.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/Frameworks/GSS.framework/Helpers/GSSCred"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-imtransferagent",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/IMTransferServices.framework/IMTransferAgent.app/Contents/MacOS/IMTransferAgent"
+   },
+   "kind": "process",
+   "display_name": "IMTransferAgent",
+   "category": "sync",
+   "one_liner": "Moves message attachments for iMessage.",
+   "what_it_does": "Uploads and downloads photos and files sent through Messages. Safe; it can use network briefly while you send or receive attachments.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/IMTransferServices.framework/IMTransferAgent.app/Contents/MacOS/IMTransferAgent"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-menotificationagent",
+   "match": {
+    "path": "/System/Library/Frameworks/MediaExtension.framework/Versions/A/Helpers/MENotificationAgent"
+   },
+   "kind": "process",
+   "display_name": "MENotificationAgent",
+   "category": "media",
+   "one_liner": "Notifies you about media extensions (extra video or audio formats) in apps.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/Frameworks/MediaExtension.framework/Versions/A/Helpers/MENotificationAgent"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-mtlassetupgraderd",
+   "match": {
+    "path": "/usr/libexec/MTLAssetUpgraderD"
+   },
+   "kind": "process",
+   "display_name": "MTLAssetUpgraderD",
+   "category": "graphics",
+   "one_liner": "Updates cached Metal graphics shaders after a macOS or app update.",
+   "what_it_does": "It recompiles graphics resources so apps and games run correctly on the new system. Safe; CPU can be high for a few minutes after an update, then it stops.",
+   "confidence": "medium",
+   "sources": [
+    "path:/usr/libexec/MTLAssetUpgraderD"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-modelcatalogagent",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/ModelCatalogRuntime.framework/Versions/A/ModelCatalogAgent"
+   },
+   "kind": "process",
+   "display_name": "ModelCatalogAgent",
+   "category": "ai",
+   "one_liner": "Keeps the list of on-device AI models available to Apple Intelligence.",
+   "what_it_does": "Safe; it may download or check model information briefly.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/ModelCatalogRuntime.framework/Versions/A/ModelCatalogAgent"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-passwordbreachagent",
+   "match": {
+    "path": "/System/Volumes/Preboot/Cryptexes/App/usr/libexec/PasswordBreachAgent"
+   },
+   "kind": "process",
+   "display_name": "PasswordBreachAgent",
+   "category": "security",
+   "one_liner": "Checks whether your saved passwords have appeared in known data breaches.",
+   "what_it_does": "Powers the compromised-password warnings in Passwords and Safari. Safe; it checks without sending your passwords in readable form.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Volumes/Preboot/Cryptexes/App/usr/libexec/PasswordBreachAgent"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-protectedcloudkeysyncing",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/ProtectedCloudStorage.framework/Helpers/ProtectedCloudKeySyncing"
+   },
+   "kind": "process",
+   "display_name": "ProtectedCloudKeySyncing",
+   "category": "sync",
+   "one_liner": "Syncs encryption keys that protect your iCloud data.",
+   "what_it_does": "Safe; normally idle apart from short bursts of network.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/ProtectedCloudStorage.framework/Helpers/ProtectedCloudKeySyncing"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-reportsystemmemory",
+   "match": {
+    "path": "/System/Library/CoreServices/ReportSystemMemory"
+   },
+   "kind": "process",
+   "display_name": "ReportSystemMemory",
+   "category": "system",
+   "one_liner": "Records a report when the Mac runs low on memory.",
+   "what_it_does": "Used for diagnostics. Safe; it runs briefly.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/CoreServices/ReportSystemMemory"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-safaribookmarkssyncagent",
+   "match": {
+    "path": "/System/Volumes/Preboot/Cryptexes/App/usr/libexec/SafariBookmarksSyncAgent"
+   },
+   "kind": "process",
+   "display_name": "SafariBookmarksSyncAgent",
+   "category": "sync",
+   "one_liner": "Syncs Safari bookmarks and reading list through iCloud.",
+   "what_it_does": "Safe; it uses network for short bursts when you change bookmarks.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Volumes/Preboot/Cryptexes/App/usr/libexec/SafariBookmarksSyncAgent"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-safarilaunchagent",
+   "match": {
+    "path": "/System/Volumes/Preboot/Cryptexes/App/usr/libexec/SafariLaunchAgent"
+   },
+   "kind": "process",
+   "display_name": "SafariLaunchAgent",
+   "category": "apps",
+   "one_liner": "Safari's background helper that starts with your login.",
+   "what_it_does": "Lets Safari features such as notifications and extensions work when Safari is closed. Safe; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Volumes/Preboot/Cryptexes/App/usr/libexec/SafariLaunchAgent"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-softwareupdatenotificationmanager",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/SoftwareUpdate.framework/Versions/A/Resources/SoftwareUpdateNotificationManager.app/Contents/MacOS/SoftwareUpdateNotificationManager"
+   },
+   "kind": "process",
+   "display_name": "SoftwareUpdateNotificationManager",
+   "category": "updater",
+   "one_liner": "Shows macOS update notifications.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/SoftwareUpdate.framework/Versions/A/Resources/SoftwareUpdateNotificationManager.app/Contents/MacOS/SoftwareUpdateNotificationManager"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-textinputswitcher",
+   "match": {
+    "path": "/System/Library/CoreServices/TextInputSwitcher.app/Contents/MacOS/TextInputSwitcher"
+   },
+   "kind": "process",
+   "display_name": "TextInputSwitcher",
+   "category": "ui",
+   "one_liner": "Handles switching between keyboard languages and input methods.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/CoreServices/TextInputSwitcher.app/Contents/MacOS/TextInputSwitcher"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-accessoryd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/CoreAccessories.framework/Support/accessoryd"
+   },
+   "kind": "process",
+   "display_name": "accessoryd",
+   "category": "devices",
+   "one_liner": "Manages accessories plugged into or paired with the Mac.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/CoreAccessories.framework/Support/accessoryd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-accessoryupdaterd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/MobileAccessoryUpdater.framework/Support/accessoryupdaterd"
+   },
+   "kind": "process",
+   "display_name": "accessoryupdaterd",
+   "category": "updater",
+   "one_liner": "Updates firmware on connected accessories.",
+   "what_it_does": "For example AirPods or other Apple accessories. Safe; active only while an update runs.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/MobileAccessoryUpdater.framework/Support/accessoryupdaterd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-amsondevicestoraged",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/OnDeviceStorage.framework/Support/amsondevicestoraged"
+   },
+   "kind": "process",
+   "display_name": "amsondevicestoraged",
+   "category": "storage",
+   "one_liner": "Stores small on-device data for the App Store and media services.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/OnDeviceStorage.framework/Support/amsondevicestoraged"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-aneuserd",
+   "match": {
+    "path": "/usr/libexec/aneuserd"
+   },
+   "kind": "process",
+   "display_name": "aneuserd",
+   "category": "ai",
+   "one_liner": "Gives apps access to the Apple Neural Engine, the chip part for machine learning.",
+   "what_it_does": "Safe; busy only while an app runs machine-learning work.",
+   "confidence": "medium",
+   "sources": [
+    "path:/usr/libexec/aneuserd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-appleaccountd",
+   "match": {
+    "path": "/usr/libexec/appleaccountd"
+   },
+   "kind": "process",
+   "display_name": "appleaccountd",
+   "category": "accounts",
+   "one_liner": "Manages your Apple Account sign-in on this Mac.",
+   "what_it_does": "Keeps you signed in to iCloud, the App Store and other Apple services. Safe; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/usr/libexec/appleaccountd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-applekeystored",
+   "match": {
+    "path": "/usr/libexec/applekeystored"
+   },
+   "kind": "process",
+   "display_name": "applekeystored",
+   "category": "security",
+   "one_liner": "Stores keys used by Apple services, such as for iCloud Keychain.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "low",
+   "sources": [
+    "path:/usr/libexec/applekeystored"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-askpermissiond",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/AskPermission.framework/Versions/A/Resources/askpermissiond"
+   },
+   "kind": "process",
+   "display_name": "askpermissiond",
+   "category": "management",
+   "one_liner": "Handles Ask to Buy and family permission requests.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/AskPermission.framework/Versions/A/Resources/askpermissiond"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-aslmanager",
+   "match": {
+    "path": "/usr/sbin/aslmanager"
+   },
+   "kind": "process",
+   "display_name": "aslmanager",
+   "category": "system",
+   "one_liner": "Cleans up old Apple System Log files.",
+   "what_it_does": "An older logging system; this tool removes old log files to save disk space. Safe; runs briefly.",
+   "confidence": "medium",
+   "sources": [
+    "path:/usr/sbin/aslmanager"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-avatarsd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/AvatarPersistence.framework/Support/avatarsd"
+   },
+   "kind": "process",
+   "display_name": "avatarsd",
+   "category": "ui",
+   "one_liner": "Stores your Memoji and avatar data.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/AvatarPersistence.framework/Support/avatarsd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-backgroundassets-user",
+   "match": {
+    "path": "/usr/libexec/backgroundassets.user"
+   },
+   "kind": "process",
+   "display_name": "backgroundassets.user",
+   "category": "apps",
+   "one_liner": "Downloads large app content in the background.",
+   "what_it_does": "Used by apps that ask the system to fetch extra data, such as game levels, before you open them. Safe; it may use network and disk while downloading.",
+   "confidence": "medium",
+   "sources": [
+    "path:/usr/libexec/backgroundassets.user"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-betaenrollmentagent",
+   "match": {
+    "path": "/usr/libexec/betaenrollmentagent"
+   },
+   "kind": "process",
+   "display_name": "betaenrollmentagent",
+   "category": "updater",
+   "one_liner": "Handles enrollment in Apple beta software programs.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/usr/libexec/betaenrollmentagent"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-betaenrollmentd",
+   "match": {
+    "path": "/usr/libexec/betaenrollmentd"
+   },
+   "kind": "process",
+   "display_name": "betaenrollmentd",
+   "category": "updater",
+   "one_liner": "Handles enrollment in Apple beta software programs.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/usr/libexec/betaenrollmentd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-biomesyncd",
+   "match": {
+    "path": "/usr/libexec/biomesyncd"
+   },
+   "kind": "process",
+   "display_name": "biomesyncd",
+   "category": "sync",
+   "one_liner": "Syncs usage patterns between your Apple devices.",
+   "what_it_does": "Biome stores on-device usage events (for example app use) that power suggestions. Safe; short bursts of activity.",
+   "confidence": "low",
+   "sources": [
+    "path:/usr/libexec/biomesyncd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-bluetoothuserd",
+   "match": {
+    "path": "/usr/libexec/bluetoothuserd"
+   },
+   "kind": "process",
+   "display_name": "bluetoothuserd",
+   "category": "bluetooth",
+   "one_liner": "Bluetooth helper that runs for your user account.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/usr/libexec/bluetoothuserd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-bootinstalld",
+   "match": {
+    "path": "/usr/libexec/bootinstalld"
+   },
+   "kind": "process",
+   "display_name": "bootinstalld",
+   "category": "updater",
+   "one_liner": "Installs boot-related files during macOS updates.",
+   "what_it_does": "Safe; active only while an update installs.",
+   "confidence": "low",
+   "sources": [
+    "path:/usr/libexec/bootinstalld"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-businessservicesd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/BusinessChatService.framework/businessservicesd"
+   },
+   "kind": "process",
+   "display_name": "businessservicesd",
+   "category": "apps",
+   "one_liner": "Supports Messages for Business chats.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/BusinessChatService.framework/businessservicesd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-captiveagent",
+   "match": {
+    "path": "/usr/libexec/captiveagent"
+   },
+   "kind": "process",
+   "display_name": "captiveagent",
+   "category": "network",
+   "one_liner": "Detects Wi-Fi sign-in pages at hotels, cafes and airports.",
+   "what_it_does": "When a network needs a login page, it opens one for you. Safe; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/usr/libexec/captiveagent"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-cdpd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/CoreCDP.framework/Versions/A/Resources/cdpd"
+   },
+   "kind": "process",
+   "display_name": "cdpd",
+   "category": "accounts",
+   "one_liner": "Circle of Trust helper for your Apple Account.",
+   "what_it_does": "It handles the keys that let your trusted devices share iCloud Keychain data. Safe; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/CoreCDP.framework/Versions/A/Resources/cdpd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-colorsync-displayservices",
+   "match": {
+    "path": "/usr/libexec/colorsync.displayservices"
+   },
+   "kind": "process",
+   "display_name": "colorsync.displayservices",
+   "category": "graphics",
+   "one_liner": "Applies your display's color profile.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/usr/libexec/colorsync.displayservices"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-colorsync-useragent",
+   "match": {
+    "path": "/System/Library/Frameworks/ColorSync.framework/Support/colorsync.useragent"
+   },
+   "kind": "process",
+   "display_name": "colorsync.useragent",
+   "category": "graphics",
+   "one_liner": "Applies and manages color profiles for your account.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/Frameworks/ColorSync.framework/Support/colorsync.useragent"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-colorsyncd",
+   "match": {
+    "path": "/usr/libexec/colorsyncd"
+   },
+   "kind": "process",
+   "display_name": "colorsyncd",
+   "category": "graphics",
+   "one_liner": "Color management service for displays and printers.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/usr/libexec/colorsyncd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-com-apple-safari-safebrowsing-service",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/SafariSafeBrowsing.framework/Versions/A/com.apple.Safari.SafeBrowsing.Service"
+   },
+   "kind": "process",
+   "display_name": "com.apple.Safari.SafeBrowsing.Service",
+   "category": "security",
+   "one_liner": "Safari's check for dangerous websites.",
+   "what_it_does": "Compares sites you visit with a list of known phishing and malware sites. Safe; short bursts of network.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/SafariSafeBrowsing.framework/Versions/A/com.apple.Safari.SafeBrowsing.Service"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-com-apple-sbd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/CloudServices.framework/Helpers/com.apple.sbd"
+   },
+   "kind": "process",
+   "display_name": "com.apple.sbd",
+   "category": "sync",
+   "one_liner": "Secure backup service for iCloud Keychain.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/CloudServices.framework/Helpers/com.apple.sbd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-communicationtrustd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/CommunicationTrust.framework/Support/communicationtrustd"
+   },
+   "kind": "process",
+   "display_name": "communicationtrustd",
+   "category": "security",
+   "one_liner": "Part of Communication Safety and trusted contact features.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/CommunicationTrust.framework/Support/communicationtrustd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-contactsdonationagent",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/ContactsDonation.framework/Versions/A/Support/contactsdonationagent"
+   },
+   "kind": "process",
+   "display_name": "contactsdonationagent",
+   "category": "apps",
+   "one_liner": "Shares contact suggestions with the system, for example from mail and messages.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/ContactsDonation.framework/Versions/A/Support/contactsdonationagent"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-coreautha",
+   "match": {
+    "path": "/System/Library/Frameworks/LocalAuthentication.framework/Support/coreautha.bundle/Contents/MacOS/coreautha"
+   },
+   "kind": "process",
+   "display_name": "coreautha",
+   "category": "security",
+   "one_liner": "Helper for Touch ID and password prompts.",
+   "what_it_does": "Part of the LocalAuthentication system that confirms who you are. Safe; active only during a prompt.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/Frameworks/LocalAuthentication.framework/Support/coreautha.bundle/Contents/MacOS/coreautha"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-cryptexd",
+   "match": {
+    "path": "/usr/libexec/cryptexd"
+   },
+   "kind": "process",
+   "display_name": "cryptexd",
+   "category": "system",
+   "one_liner": "Manages cryptexes, the signed add-on packages macOS uses for pieces such as Safari.",
+   "what_it_does": "This lets Apple update some components without a full system update. Safe; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/usr/libexec/cryptexd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-devicecheckd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/DeviceCheckInternal.framework/devicecheckd"
+   },
+   "kind": "process",
+   "display_name": "devicecheckd",
+   "category": "security",
+   "one_liner": "Lets apps confirm they run on a genuine Apple device.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/DeviceCheckInternal.framework/devicecheckd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-deviceinterfaced",
+   "match": {
+    "path": "/Library/Apple/System/Library/PrivateFrameworks/DeviceInterface.framework/Support/deviceinterfaced"
+   },
+   "kind": "process",
+   "display_name": "deviceinterfaced",
+   "category": "devices",
+   "one_liner": "Provides device interface services for the system.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "low",
+   "sources": [
+    "path:/Library/Apple/System/Library/PrivateFrameworks/DeviceInterface.framework/Support/deviceinterfaced"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-diagnosticextensionsd",
+   "match": {
+    "path": "/usr/libexec/diagnosticextensionsd"
+   },
+   "kind": "process",
+   "display_name": "diagnosticextensionsd",
+   "category": "analytics",
+   "one_liner": "Collects diagnostic information when a bug report is made.",
+   "what_it_does": "Safe; runs briefly.",
+   "confidence": "medium",
+   "sources": [
+    "path:/usr/libexec/diagnosticextensionsd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-dirhelper",
+   "match": {
+    "path": "/usr/libexec/dirhelper"
+   },
+   "kind": "process",
+   "display_name": "dirhelper",
+   "category": "system",
+   "one_liner": "Creates temporary and cache folders for each user at login.",
+   "what_it_does": "Safe; runs briefly.",
+   "confidence": "medium",
+   "sources": [
+    "path:/usr/libexec/dirhelper"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-endpointsecurityd",
+   "match": {
+    "path": "/usr/libexec/endpointsecurityd"
+   },
+   "kind": "process",
+   "display_name": "endpointsecurityd",
+   "category": "security",
+   "one_liner": "Lets security apps watch system events such as file and process activity.",
+   "what_it_does": "Antivirus and monitoring tools use it. Safe and part of macOS; CPU rises only if a security tool is very busy.",
+   "confidence": "medium",
+   "sources": [
+    "path:/usr/libexec/endpointsecurityd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-fairplaydeviceidentityd",
+   "match": {
+    "path": "/usr/libexec/fairplaydeviceidentityd"
+   },
+   "kind": "process",
+   "display_name": "fairplaydeviceidentityd",
+   "category": "security",
+   "one_liner": "Identifies this Mac for protected media such as purchased or rented videos.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/usr/libexec/fairplaydeviceidentityd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-financed",
+   "match": {
+    "path": "/System/Library/Frameworks/FinanceKit.framework/financed"
+   },
+   "kind": "process",
+   "display_name": "financed",
+   "category": "wallet",
+   "one_liner": "Supports Apple Wallet financial data in apps.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/Frameworks/FinanceKit.framework/financed"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-followupd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/CoreFollowUp.framework/Versions/A/Support/followupd"
+   },
+   "kind": "process",
+   "display_name": "followupd",
+   "category": "accounts",
+   "one_liner": "Shows follow-up reminders such as finish setting up iCloud.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/CoreFollowUp.framework/Versions/A/Support/followupd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-frauddefensed",
+   "match": {
+    "path": "/usr/libexec/frauddefensed"
+   },
+   "kind": "process",
+   "display_name": "frauddefensed",
+   "category": "security",
+   "one_liner": "Helps detect fraudulent app or purchase activity.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "low",
+   "sources": [
+    "path:/usr/libexec/frauddefensed"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-fudhelperagent",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/MobileAccessoryUpdater.framework/Support/fudHelperAgent"
+   },
+   "kind": "process",
+   "display_name": "fudHelperAgent",
+   "category": "updater",
+   "one_liner": "Helps update accessory firmware.",
+   "what_it_does": "Safe; active only during an update.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/MobileAccessoryUpdater.framework/Support/fudHelperAgent"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-helpd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/HelpData.framework/Versions/A/Resources/helpd"
+   },
+   "kind": "process",
+   "display_name": "helpd",
+   "category": "apps",
+   "one_liner": "Serves the macOS Help and tips content.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/HelpData.framework/Versions/A/Resources/helpd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-hidd",
+   "match": {
+    "path": "/usr/libexec/hidd"
+   },
+   "kind": "process",
+   "display_name": "hidd",
+   "category": "devices",
+   "one_liner": "Handles keyboard, mouse, trackpad and other input device events.",
+   "what_it_does": "Safe and essential. Low CPU use is normal.",
+   "confidence": "medium",
+   "sources": [
+    "path:/usr/libexec/hidd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-homeenergyd",
+   "match": {
+    "path": "/System/iOSSupport/System/Library/PrivateFrameworks/HomeEnergyDaemon.framework/Support/homeenergyd"
+   },
+   "kind": "process",
+   "display_name": "homeenergyd",
+   "category": "home",
+   "one_liner": "Home energy data for the Home app.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/iOSSupport/System/Library/PrivateFrameworks/HomeEnergyDaemon.framework/Support/homeenergyd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-homeeventsd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/HomeKitEvents.framework/Support/homeeventsd"
+   },
+   "kind": "process",
+   "display_name": "homeeventsd",
+   "category": "home",
+   "one_liner": "Runs smart-home automations such as event triggers.",
+   "what_it_does": "Part of HomeKit. Safe; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/HomeKitEvents.framework/Support/homeeventsd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-icloudnotificationagent",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/iCloudNotification.framework/iCloudNotificationAgent"
+   },
+   "kind": "process",
+   "display_name": "iCloudNotificationAgent",
+   "category": "sync",
+   "one_liner": "Shows iCloud alerts and notifications.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/iCloudNotification.framework/iCloudNotificationAgent"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-icloudmailagent",
+   "match": {
+    "path": "/usr/libexec/icloudmailagent"
+   },
+   "kind": "process",
+   "display_name": "icloudmailagent",
+   "category": "sync",
+   "one_liner": "Handles iCloud Mail on this Mac.",
+   "what_it_does": "Safe; short bursts of network when mail arrives.",
+   "confidence": "medium",
+   "sources": [
+    "path:/usr/libexec/icloudmailagent"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-installcoordinationd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/InstallCoordination.framework/Support/installcoordinationd"
+   },
+   "kind": "process",
+   "display_name": "installcoordinationd",
+   "category": "updater",
+   "one_liner": "Coordinates app and system installs and updates.",
+   "what_it_does": "Safe; active only while something installs.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/InstallCoordination.framework/Support/installcoordinationd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-itunescloudd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/iTunesCloud.framework/Support/itunescloudd"
+   },
+   "kind": "process",
+   "display_name": "itunescloudd",
+   "category": "media",
+   "one_liner": "Syncs your Music and TV library with iCloud.",
+   "what_it_does": "Safe; may use network and disk while syncing a large library.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/iTunesCloud.framework/Support/itunescloudd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-jetpackassetd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/JetCore.framework/Support/jetpackassetd"
+   },
+   "kind": "process",
+   "display_name": "jetpackassetd",
+   "category": "apps",
+   "one_liner": "Downloads content assets for App Store and Apple apps.",
+   "what_it_does": "Safe; may use network briefly.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/JetCore.framework/Support/jetpackassetd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-kernelmanager-helper",
+   "match": {
+    "path": "/usr/libexec/kernelmanager_helper"
+   },
+   "kind": "process",
+   "display_name": "kernelmanager_helper",
+   "category": "system",
+   "one_liner": "Helper for loading kernel and system extensions.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "low",
+   "sources": [
+    "path:/usr/libexec/kernelmanager_helper"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-keyboardservicesd",
+   "match": {
+    "path": "/usr/libexec/keyboardservicesd"
+   },
+   "kind": "process",
+   "display_name": "keyboardservicesd",
+   "category": "ui",
+   "one_liner": "Provides keyboard services such as text replacement and predictions.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/usr/libexec/keyboardservicesd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-keychainsharingmessagingd",
+   "match": {
+    "path": "/usr/libexec/keychainsharingmessagingd"
+   },
+   "kind": "process",
+   "display_name": "keychainsharingmessagingd",
+   "category": "sync",
+   "one_liner": "Supports sharing passwords with family or contacts.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "low",
+   "sources": [
+    "path:/usr/libexec/keychainsharingmessagingd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-knowledgeconstructiond",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/IntelligencePlatformCore.framework/Versions/A/knowledgeconstructiond"
+   },
+   "kind": "process",
+   "display_name": "knowledgeconstructiond",
+   "category": "ai",
+   "one_liner": "Builds on-device knowledge used for Siri and suggestions.",
+   "what_it_does": "It organizes activity such as contacts and places locally. Safe; may use CPU for a while after an update or when idle at night.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/IntelligencePlatformCore.framework/Versions/A/knowledgeconstructiond"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-localizationswitcherd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/IntlPreferences.framework/Support/localizationswitcherd"
+   },
+   "kind": "process",
+   "display_name": "localizationswitcherd",
+   "category": "ui",
+   "one_liner": "Switches language and region settings.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/IntlPreferences.framework/Support/localizationswitcherd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-lockdownmoded",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/LockdownMode.framework/Versions/A/XPCServices/lockdownmoded"
+   },
+   "kind": "process",
+   "display_name": "lockdownmoded",
+   "category": "security",
+   "one_liner": "Runs Lockdown Mode, the extreme protection setting.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/LockdownMode.framework/Versions/A/XPCServices/lockdownmoded"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-logind",
+   "match": {
+    "path": "/System/Library/CoreServices/logind"
+   },
+   "kind": "process",
+   "display_name": "logind",
+   "category": "system",
+   "one_liner": "Part of the macOS login and user session system.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/CoreServices/logind"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-loginitemregisterd",
+   "match": {
+    "path": "/usr/libexec/loginitemregisterd"
+   },
+   "kind": "process",
+   "display_name": "loginitemregisterd",
+   "category": "management",
+   "one_liner": "Registers apps that start at login.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/usr/libexec/loginitemregisterd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-maild",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/EmailDaemon.framework/Versions/A/maild"
+   },
+   "kind": "process",
+   "display_name": "maild",
+   "category": "apps",
+   "one_liner": "Background service for the Mail app.",
+   "what_it_does": "Safe; may use CPU and network while mail is synced.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/EmailDaemon.framework/Versions/A/maild"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-managedappdistributionagent",
+   "match": {
+    "path": "/System/Library/Frameworks/ManagedAppDistribution.framework/Support/managedappdistributionagent"
+   },
+   "kind": "process",
+   "display_name": "managedappdistributionagent",
+   "category": "management",
+   "one_liner": "Installs apps pushed by an employer or school device manager.",
+   "what_it_does": "Safe; idle on personal Macs.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/Frameworks/ManagedAppDistribution.framework/Support/managedappdistributionagent"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-managedappdistributiond",
+   "match": {
+    "path": "/System/Library/Frameworks/ManagedAppDistribution.framework/Support/managedappdistributiond"
+   },
+   "kind": "process",
+   "display_name": "managedappdistributiond",
+   "category": "management",
+   "one_liner": "Installs apps pushed by an employer or school device manager.",
+   "what_it_does": "Safe; idle on personal Macs.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/Frameworks/ManagedAppDistribution.framework/Support/managedappdistributiond"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-metrickitd",
+   "match": {
+    "path": "/usr/libexec/metrickitd"
+   },
+   "kind": "process",
+   "display_name": "metrickitd",
+   "category": "analytics",
+   "one_liner": "Collects app performance and battery statistics for developers.",
+   "what_it_does": "Safe; short bursts.",
+   "confidence": "medium",
+   "sources": [
+    "path:/usr/libexec/metrickitd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-microstackshot",
+   "match": {
+    "path": "/usr/libexec/microstackshot"
+   },
+   "kind": "process",
+   "display_name": "microstackshot",
+   "category": "analytics",
+   "one_liner": "Collects very small performance samples for diagnostics.",
+   "what_it_does": "Safe; low use.",
+   "confidence": "low",
+   "sources": [
+    "path:/usr/libexec/microstackshot"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-mmaintenanced",
+   "match": {
+    "path": "/usr/libexec/mmaintenanced"
+   },
+   "kind": "process",
+   "display_name": "mmaintenanced",
+   "category": "system",
+   "one_liner": "Runs periodic maintenance tasks for system data.",
+   "what_it_does": "Safe; busy only briefly.",
+   "confidence": "low",
+   "sources": [
+    "path:/usr/libexec/mmaintenanced"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-mobilerepaird",
+   "match": {
+    "path": "/usr/libexec/mobilerepaird"
+   },
+   "kind": "process",
+   "display_name": "mobilerepaird",
+   "category": "system",
+   "one_liner": "Supports Apple repair and diagnostics tools.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "low",
+   "sources": [
+    "path:/usr/libexec/mobilerepaird"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-naturallanguaged",
+   "match": {
+    "path": "/usr/libexec/naturallanguaged"
+   },
+   "kind": "process",
+   "display_name": "naturallanguaged",
+   "category": "ai",
+   "one_liner": "Language analysis for apps, such as spelling and text suggestions.",
+   "what_it_does": "Safe; busy only while an app analyzes text.",
+   "confidence": "medium",
+   "sources": [
+    "path:/usr/libexec/naturallanguaged"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-ndoagent",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/NewDeviceOutreach.framework/ndoagent"
+   },
+   "kind": "process",
+   "display_name": "ndoagent",
+   "category": "management",
+   "one_liner": "New Device Outreach: tips shown on a newly set up device.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/NewDeviceOutreach.framework/ndoagent"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-parsec-fbf",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/CoreParsec.framework/parsec-fbf"
+   },
+   "kind": "process",
+   "display_name": "parsec-fbf",
+   "category": "search",
+   "one_liner": "Supports Spotlight and Siri suggestions that use Apple's search service.",
+   "what_it_does": "Safe; short bursts of network.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/CoreParsec.framework/parsec-fbf"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-peakpowermanagerd",
+   "match": {
+    "path": "/usr/libexec/peakpowermanagerd"
+   },
+   "kind": "process",
+   "display_name": "peakpowermanagerd",
+   "category": "power",
+   "one_liner": "Smooths battery power use to avoid sudden shutdowns.",
+   "what_it_does": "Safe and part of power management.",
+   "confidence": "medium",
+   "sources": [
+    "path:/usr/libexec/peakpowermanagerd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-progressd",
+   "match": {
+    "path": "/System/Library/Frameworks/ClassKit.framework/Versions/A/progressd"
+   },
+   "kind": "process",
+   "display_name": "progressd",
+   "category": "management",
+   "one_liner": "Part of Apple's ClassKit schoolwork progress tracking.",
+   "what_it_does": "Safe; idle unless you use classroom apps.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/Frameworks/ClassKit.framework/Versions/A/progressd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-promotedcontentd",
+   "match": {
+    "path": "/usr/libexec/promotedcontentd"
+   },
+   "kind": "process",
+   "display_name": "promotedcontentd",
+   "category": "analytics",
+   "one_liner": "Supports Apple's ads in apps such as the App Store and News.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "low",
+   "sources": [
+    "path:/usr/libexec/promotedcontentd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-remotemanagementd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/RemoteManagement.framework/remotemanagementd"
+   },
+   "kind": "process",
+   "display_name": "remotemanagementd",
+   "category": "management",
+   "one_liner": "Receives device management settings from an employer or school.",
+   "what_it_does": "Safe; idle on personal Macs.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/RemoteManagement.framework/remotemanagementd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-reversetemplated",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/reversetemplated"
+   },
+   "kind": "process",
+   "display_name": "reversetemplated",
+   "category": "ai",
+   "one_liner": "Helps system features turn text into structured suggestions.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/reversetemplated"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-sed",
+   "match": {
+    "path": "/usr/bin/sed"
+   },
+   "kind": "process",
+   "display_name": "sed",
+   "category": "dev",
+   "one_liner": "Command-line tool that edits text streams.",
+   "what_it_does": "Scripts use it to find and replace text. Safe; any long-running one is a script's work.",
+   "confidence": "medium",
+   "sources": [
+    "path:/usr/bin/sed"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-siriinferenced",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/SiriInference.framework/Versions/A/siriinferenced"
+   },
+   "kind": "process",
+   "display_name": "siriinferenced",
+   "category": "ai",
+   "one_liner": "On-device Siri and machine-learning inference.",
+   "what_it_does": "Safe; busy only while Siri runs a request.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/SiriInference.framework/Versions/A/siriinferenced"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-sirittsd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/SiriTTSService.framework/sirittsd"
+   },
+   "kind": "process",
+   "display_name": "sirittsd",
+   "category": "audio",
+   "one_liner": "Siri's text-to-speech voice service.",
+   "what_it_does": "Safe; busy only while speaking.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/SiriTTSService.framework/sirittsd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-sociallayerd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/SocialLayer.framework/sociallayerd.app/Contents/MacOS/sociallayerd"
+   },
+   "kind": "process",
+   "display_name": "sociallayerd",
+   "category": "sync",
+   "one_liner": "Shows content shared with you in Messages inside other apps.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/SocialLayer.framework/sociallayerd.app/Contents/MacOS/sociallayerd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-softwareupdated",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/MobileSoftwareUpdate.framework/Support/softwareupdated"
+   },
+   "kind": "process",
+   "display_name": "softwareupdated",
+   "category": "updater",
+   "one_liner": "Checks for and downloads macOS updates.",
+   "what_it_does": "Safe; may use network, disk and CPU while preparing an update.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/MobileSoftwareUpdate.framework/Support/softwareupdated"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-spindump",
+   "match": {
+    "path": "/usr/sbin/spindump"
+   },
+   "kind": "process",
+   "display_name": "spindump",
+   "category": "analytics",
+   "one_liner": "Records what the Mac was doing when an app hangs.",
+   "what_it_does": "Used in diagnostic reports. Safe; busy briefly while sampling.",
+   "confidence": "medium",
+   "sources": [
+    "path:/usr/sbin/spindump"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-spindump-agent",
+   "match": {
+    "path": "/usr/libexec/spindump_agent"
+   },
+   "kind": "process",
+   "display_name": "spindump_agent",
+   "category": "analytics",
+   "one_liner": "Records what the Mac was doing when an app hangs.",
+   "what_it_does": "Used in diagnostic reports. Safe; busy briefly.",
+   "confidence": "medium",
+   "sources": [
+    "path:/usr/libexec/spindump_agent"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-storekitagent",
+   "match": {
+    "path": "/System/Library/Frameworks/StoreKit.framework/Support/storekitagent"
+   },
+   "kind": "process",
+   "display_name": "storekitagent",
+   "category": "apps",
+   "one_liner": "Handles in-app purchases and subscriptions.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/Frameworks/StoreKit.framework/Support/storekitagent"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-swtransparencyd",
+   "match": {
+    "path": "/usr/libexec/swtransparencyd"
+   },
+   "kind": "process",
+   "display_name": "swtransparencyd",
+   "category": "security",
+   "one_liner": "Verifies Apple's software transparency log for updates.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "low",
+   "sources": [
+    "path:/usr/libexec/swtransparencyd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-symptomsd-diag",
+   "match": {
+    "path": "/usr/libexec/symptomsd-diag"
+   },
+   "kind": "process",
+   "display_name": "symptomsd-diag",
+   "category": "network",
+   "one_liner": "Collects network quality diagnostics.",
+   "what_it_does": "Safe; runs briefly.",
+   "confidence": "low",
+   "sources": [
+    "path:/usr/libexec/symptomsd-diag"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-systemmigrationd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/SystemMigration.framework/Versions/A/Resources/systemmigrationd"
+   },
+   "kind": "process",
+   "display_name": "systemmigrationd",
+   "category": "system",
+   "one_liner": "Migrates data from an older Mac or macOS version.",
+   "what_it_does": "Safe; busy only during migration.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/SystemMigration.framework/Versions/A/Resources/systemmigrationd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-tailspind",
+   "match": {
+    "path": "/usr/libexec/tailspind"
+   },
+   "kind": "process",
+   "display_name": "tailspind",
+   "category": "analytics",
+   "one_liner": "Saves recent system activity so a report can show what happened before a problem.",
+   "what_it_does": "Safe; low use.",
+   "confidence": "low",
+   "sources": [
+    "path:/usr/libexec/tailspind"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-textunderstandingd",
+   "match": {
+    "path": "/usr/libexec/textunderstandingd"
+   },
+   "kind": "process",
+   "display_name": "textunderstandingd",
+   "category": "ai",
+   "one_liner": "Finds names, dates and places in text for apps.",
+   "what_it_does": "Safe; busy only briefly.",
+   "confidence": "low",
+   "sources": [
+    "path:/usr/libexec/textunderstandingd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-tipsd",
+   "match": {
+    "path": "/usr/libexec/tipsd"
+   },
+   "kind": "process",
+   "display_name": "tipsd",
+   "category": "apps",
+   "one_liner": "Supplies the Tips app content.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/usr/libexec/tipsd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-transparencyd",
+   "match": {
+    "path": "/usr/libexec/transparencyd"
+   },
+   "kind": "process",
+   "display_name": "transparencyd",
+   "category": "security",
+   "one_liner": "Verifies key transparency for iMessage and FaceTime contacts.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "low",
+   "sources": [
+    "path:/usr/libexec/transparencyd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-uarpassetmanagerd",
+   "match": {
+    "path": "/usr/libexec/uarpassetmanagerd"
+   },
+   "kind": "process",
+   "display_name": "uarpassetmanagerd",
+   "category": "updater",
+   "one_liner": "Manages firmware files for accessories.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "low",
+   "sources": [
+    "path:/usr/libexec/uarpassetmanagerd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-uarpd",
+   "match": {
+    "path": "/usr/libexec/uarpd"
+   },
+   "kind": "process",
+   "display_name": "uarpd",
+   "category": "updater",
+   "one_liner": "Delivers firmware updates to accessories.",
+   "what_it_does": "Safe; active only during updates.",
+   "confidence": "low",
+   "sources": [
+    "path:/usr/libexec/uarpd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-wallpaperexportd",
+   "match": {
+    "path": "/usr/libexec/wallpaperexportd"
+   },
+   "kind": "process",
+   "display_name": "wallpaperexportd",
+   "category": "ui",
+   "one_liner": "Prepares wallpaper images for the desktop and lock screen.",
+   "what_it_does": "Safe; busy briefly after a change.",
+   "confidence": "low",
+   "sources": [
+    "path:/usr/libexec/wallpaperexportd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-weatherd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/WeatherDaemon.framework/weatherd"
+   },
+   "kind": "process",
+   "display_name": "weatherd",
+   "category": "apps",
+   "one_liner": "Fetches weather for the Weather app and widgets.",
+   "what_it_does": "Safe; short bursts of network.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/WeatherDaemon.framework/weatherd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-webprivacyd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/WebPrivacy.framework/Versions/A/webprivacyd"
+   },
+   "kind": "process",
+   "display_name": "webprivacyd",
+   "category": "security",
+   "one_liner": "Supports Safari privacy features such as tracking protection.",
+   "what_it_does": "Safe; normally idle.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/WebPrivacy.framework/Versions/A/webprivacyd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cov-wifianalyticsd",
+   "match": {
+    "path": "/usr/libexec/wifianalyticsd"
+   },
+   "kind": "process",
+   "display_name": "wifianalyticsd",
+   "category": "network",
+   "one_liner": "Collects Wi-Fi quality diagnostics.",
+   "what_it_does": "Safe; low use.",
+   "confidence": "low",
+   "sources": [
+    "path:/usr/libexec/wifianalyticsd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  }
+ ]
+}

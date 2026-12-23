@@ -1,0 +1,4412 @@
+{
+ "schema_version": 1,
+ "verified_on": {
+  "macos": "26.5 (25F71)",
+  "date": "2026-12-15"
+ },
+ "note": "Own wording. See docs/KB.md for the schema, matching rules and sources policy.",
+ "entries": [
+  {
+   "id": "mdnsresponder",
+   "match": {
+    "path": "/usr/sbin/mDNSResponder",
+    "launchd_label": "com.apple.mDNSResponder.reloaded"
+   },
+   "kind": "process",
+   "display_name": "mDNSResponder",
+   "category": "network",
+   "one_liner": "Looks up names on the network: DNS requests and Bonjour discovery of printers, AirPlay devices and shared Macs.",
+   "what_it_does": "Its man page calls it the multicast and unicast DNS daemon. Almost every app's hostname lookup goes through it.",
+   "why_high": {
+    "cpu": "Busy when a network misbehaves, a device floods the local network with Bonjour announcements, or an app makes a burst of lookups."
+   },
+   "related": [
+    "mDNSResponderHelper",
+    "configd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:mDNSResponder(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.mDNSResponder.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "mdnsresponderhelper",
+   "match": {
+    "path": "/usr/sbin/mDNSResponderHelper",
+    "launchd_label": "com.apple.mDNSResponderHelper.reloaded"
+   },
+   "kind": "process",
+   "display_name": "mDNSResponderHelper",
+   "category": "network",
+   "one_liner": "Privilege-separated helper of mDNSResponder.",
+   "what_it_does": "Its man page calls it the mDNS privilege separation helper.",
+   "related": [
+    "mDNSResponder"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:mDNSResponderHelper(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.mDNSResponderHelper.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "airportd",
+   "match": {
+    "path": "/usr/libexec/airportd",
+    "launchd_label": "com.apple.airportd"
+   },
+   "kind": "process",
+   "display_name": "airportd",
+   "category": "network",
+   "one_liner": "Controls the Wi-Fi hardware: scanning, joining networks, roaming.",
+   "what_it_does": "Its man page calls it the airport (Wi-Fi) daemon.",
+   "related": [
+    "WiFiAgent",
+    "wifip2pd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:airportd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.airportd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "wifiagent",
+   "match": {
+    "path": "/System/Library/CoreServices/WiFiAgent.app/Contents/MacOS/WiFiAgent",
+    "launchd_label": "com.apple.wifi.WiFiAgent"
+   },
+   "kind": "process",
+   "display_name": "WiFiAgent",
+   "category": "network",
+   "one_liner": "Per-user Wi-Fi agent: shows Wi-Fi prompts and keeps your session's Wi-Fi state.",
+   "what_it_does": "Its man page calls it the Wi-Fi user agent.",
+   "related": [
+    "airportd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:WiFiAgent(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.wifi.WiFiAgent.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "wifip2pd",
+   "match": {
+    "path": "/usr/libexec/wifip2pd",
+    "launchd_label": "com.apple.wifip2pd"
+   },
+   "kind": "process",
+   "display_name": "wifip2pd",
+   "category": "network",
+   "one_liner": "Handles peer-to-peer Wi-Fi links with nearby devices (AirDrop, AirPlay, Sidecar).",
+   "what_it_does": "Its man page says it manages peer-to-peer Wi-Fi discovery and data links.",
+   "related": [
+    "airportd",
+    "sharingd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:wifip2pd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.wifip2pd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "wifivelocityd",
+   "match": {
+    "path": "/usr/libexec/wifivelocityd",
+    "launchd_label": "com.apple.wifivelocityd"
+   },
+   "kind": "process",
+   "display_name": "wifivelocityd",
+   "category": "network",
+   "one_liner": "Wi-Fi diagnostics and tooling service (WiFiVelocity framework).",
+   "what_it_does": "Its man page calls it the launchd daemon for the WiFiVelocity framework.",
+   "confidence": "medium",
+   "sources": [
+    "man:wifivelocityd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.wifivelocityd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "wirelessradiomanagerd",
+   "match": {
+    "path": "/usr/sbin/WirelessRadioManagerd",
+    "launchd_label": "com.apple.WirelessRadioManager"
+   },
+   "kind": "process",
+   "display_name": "WirelessRadioManagerd",
+   "category": "network",
+   "one_liner": "Manages the Mac's wireless radios.",
+   "what_it_does": "Its man page calls it the Wireless Radio Manager daemon.",
+   "confidence": "high",
+   "sources": [
+    "man:WirelessRadioManagerd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.WirelessRadioManager-osx.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "symptomsd",
+   "match": {
+    "path": "/usr/libexec/symptomsd",
+    "launchd_label": "com.apple.symptomsd"
+   },
+   "kind": "process",
+   "display_name": "symptomsd",
+   "category": "network",
+   "one_liner": "Watches network connection quality and reports symptoms so the system can switch or retry.",
+   "what_it_does": "Its man page calls it the Symptom framework service daemon.",
+   "related": [
+    "configd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:symptomsd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.symptomsd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "netbiosd",
+   "match": {
+    "path": "/usr/sbin/netbiosd",
+    "launchd_label": "com.apple.netbiosd"
+   },
+   "kind": "process",
+   "display_name": "netbiosd",
+   "category": "network",
+   "one_liner": "Windows (NetBIOS) name service used to share files with Windows PCs.",
+   "what_it_does": "Its man page calls it the NetBIOS protocol daemon.",
+   "confidence": "high",
+   "sources": [
+    "man:netbiosd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.netbiosd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "nesessionmanager",
+   "match": {
+    "path": "/usr/libexec/nesessionmanager",
+    "launchd_label": "com.apple.nesessionmanager"
+   },
+   "kind": "process",
+   "display_name": "nesessionmanager",
+   "category": "network",
+   "one_liner": "Runs and manages Network Extension sessions such as VPNs.",
+   "what_it_does": "Its man page says it is responsible for running and managing Network Extension sessions.",
+   "related": [
+    "neagent",
+    "nehelper"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:nesessionmanager(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.nesessionmanager.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "neagent",
+   "match": {
+    "path": "/usr/libexec/neagent",
+    "launchd_label": "com.apple.neagent"
+   },
+   "kind": "process",
+   "display_name": "neagent",
+   "category": "network",
+   "one_liner": "Hosts Network Extension plug-ins (VPN and filter add-ons).",
+   "what_it_does": "Its man page calls it the host process for Network Extension plug-ins.",
+   "related": [
+    "nesessionmanager"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:neagent(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.neagent.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "nehelper",
+   "match": {
+    "path": "/usr/libexec/nehelper",
+    "launchd_label": "com.apple.nehelper"
+   },
+   "kind": "process",
+   "display_name": "nehelper",
+   "category": "network",
+   "one_liner": "Helper for the Network Extension framework.",
+   "what_it_does": "Its man page calls it the helper daemon for the Network Extension framework.",
+   "related": [
+    "nesessionmanager"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:nehelper(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.nehelper.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "networkserviceproxy",
+   "match": {
+    "path": "/usr/libexec/networkserviceproxy",
+    "launchd_label": "com.apple.networkserviceproxy"
+   },
+   "kind": "process",
+   "display_name": "networkserviceproxy",
+   "category": "network",
+   "one_liner": "Transparent proxy for some Apple system services' network traffic.",
+   "what_it_does": "Its man page calls it a transparent network proxy for Apple system services.",
+   "confidence": "high",
+   "sources": [
+    "man:networkserviceproxy(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.networkserviceproxy-osx.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "nsurlsessiond",
+   "match": {
+    "path": "/usr/libexec/nsurlsessiond",
+    "launchd_label": [
+     "com.apple.nsurlsessiond",
+     "com.apple.nsurlsessiond_privileged"
+    ]
+   },
+   "kind": "process",
+   "display_name": "nsurlsessiond",
+   "category": "network",
+   "one_liner": "Runs downloads and uploads for apps in the background (NSURLSession).",
+   "what_it_does": "Its man page calls it the background NSURLSession daemon. Apps hand long transfers to it so they continue when the app is not in front.",
+   "why_high": {
+    "network": "Active while an app or system service (App Store, iCloud, Photos) downloads or uploads in the background.",
+    "cpu": "Usually low; busy with many parallel transfers."
+   },
+   "related": [
+    "cloudd",
+    "bird"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:nsurlsessiond(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.nsurlsessiond.plist",
+    "plist:/System/Library/LaunchDaemons/com.apple.nsurlsessiond.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "bluetoothd",
+   "match": {
+    "path": "/usr/sbin/bluetoothd",
+    "launchd_label": "com.apple.bluetoothd"
+   },
+   "kind": "process",
+   "display_name": "bluetoothd",
+   "category": "bluetooth",
+   "one_liner": "Runs Bluetooth: pairing, connections to keyboards, mice, headphones and phones.",
+   "what_it_does": "The Bluetooth daemon of macOS. No man page; the role is from its name and its keep-alive launchd job.",
+   "related": [
+    "audioaccessoryd",
+    "BTLEServer"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.bluetoothd.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "btleserver",
+   "match": {
+    "path": "/usr/sbin/BTLEServer",
+    "launchd_label": "com.apple.BTServer.le"
+   },
+   "kind": "process",
+   "display_name": "BTLEServer",
+   "category": "bluetooth",
+   "one_liner": "Bluetooth Low Energy server for nearby accessories.",
+   "what_it_does": "System-level Bluetooth LE service from the Bluetooth stack; its man page is only a stub, so detail is unconfirmed.",
+   "related": [
+    "bluetoothd"
+   ],
+   "confidence": "low",
+   "sources": [
+    "man:BTLEServer(1)",
+    "plist:/System/Library/LaunchDaemons/com.apple.BTServer.le.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "btleserveragent",
+   "match": {
+    "path": "/usr/sbin/BTLEServerAgent",
+    "launchd_label": "com.apple.BTServer.le.agent"
+   },
+   "kind": "process",
+   "display_name": "BTLEServerAgent",
+   "category": "bluetooth",
+   "one_liner": "Per-user Bluetooth LE agent.",
+   "what_it_does": "User-session partner of BTLEServer; man page is only a stub.",
+   "related": [
+    "BTLEServer"
+   ],
+   "confidence": "low",
+   "sources": [
+    "man:BTLEServerAgent(1)",
+    "plist:/System/Library/LaunchAgents/com.apple.BTServerAgent.le.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "audioaccessoryd",
+   "match": {
+    "path": "/System/Library/CoreServices/audioaccessoryd",
+    "launchd_label": "com.apple.BTServer.cloudpairing"
+   },
+   "kind": "process",
+   "display_name": "audioaccessoryd",
+   "category": "bluetooth",
+   "one_liner": "Handles pairing and settings for audio accessories such as AirPods.",
+   "what_it_does": "Launchd label com.apple.BTServer.cloudpairing and the name point to cloud pairing of audio accessories; no man page.",
+   "related": [
+    "bluetoothd"
+   ],
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.cloudpaird.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "rapportd",
+   "match": {
+    "path": "/usr/libexec/rapportd",
+    "launchd_label": "com.apple.rapportd"
+   },
+   "kind": "process",
+   "display_name": "rapportd",
+   "category": "devices",
+   "one_liner": "Links your nearby Apple devices so Handoff, Universal Control, AirPlay and similar features work.",
+   "what_it_does": "Its man page names it the Rapport daemon. It handles direct device-to-device communication between your devices.",
+   "related": [
+    "sharingd",
+    "nearbyd",
+    "UniversalControl"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "man:rapportd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.rapportd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "sharingd",
+   "match": {
+    "path": "/usr/libexec/sharingd",
+    "launchd_label": "com.apple.sharingd"
+   },
+   "kind": "process",
+   "display_name": "sharingd",
+   "category": "devices",
+   "one_liner": "Powers AirDrop, Handoff, Instant Hotspot, Shared Computers and Remote Disc.",
+   "what_it_does": "Its man page describes it as the Sharing daemon that enables those features in the Finder.",
+   "related": [
+    "rapportd",
+    "wifip2pd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:sharingd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.sharingd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "nearbyd",
+   "match": {
+    "path": "/usr/libexec/nearbyd",
+    "launchd_label": "com.apple.nearbyd"
+   },
+   "kind": "process",
+   "display_name": "nearbyd",
+   "category": "devices",
+   "one_liner": "Detects nearby devices (proximity) for features like AirDrop and handoff.",
+   "what_it_does": "Its man page calls it the proximity daemon.",
+   "related": [
+    "sharingd",
+    "rapportd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:nearbyd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.nearbyd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "universalcontrol",
+   "match": {
+    "path": "/System/Library/CoreServices/UniversalControl.app/Contents/MacOS/UniversalControl",
+    "launchd_label": "com.apple.ensemble"
+   },
+   "kind": "process",
+   "display_name": "UniversalControl",
+   "category": "devices",
+   "one_liner": "Lets one keyboard and mouse control a Mac and an iPad side by side.",
+   "what_it_does": "Its man page names it Universal Control.",
+   "confidence": "high",
+   "sources": [
+    "man:UniversalControl(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.ensemble.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "sidecarrelay",
+   "match": {
+    "path": "/usr/libexec/SidecarRelay",
+    "launchd_label": "com.apple.sidecar-relay"
+   },
+   "kind": "process",
+   "display_name": "SidecarRelay",
+   "category": "devices",
+   "one_liner": "Sidecar: uses an iPad as a second display for this Mac.",
+   "what_it_does": "Its man page calls it the Sidecar Relay service.",
+   "confidence": "high",
+   "sources": [
+    "man:SidecarRelay(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.sidecar-relay.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "airplayxpchelper",
+   "match": {
+    "path": "/usr/libexec/AirPlayXPCHelper",
+    "launchd_label": "com.apple.AirPlayXPCHelper"
+   },
+   "kind": "process",
+   "display_name": "AirPlayXPCHelper",
+   "category": "media",
+   "one_liner": "Supports AirPlay, sending sound and video to other devices.",
+   "what_it_does": "System helper for the AirPlay features; no man page, so the role is from its name.",
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.AirPlayXPCHelper.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "airplayuiagent",
+   "match": {
+    "path": "/System/Library/CoreServices/AirPlayUIAgent.app/Contents/MacOS/AirPlayUIAgent",
+    "launchd_label": "com.apple.AirPlayUIAgent"
+   },
+   "kind": "process",
+   "display_name": "AirPlayUIAgent",
+   "category": "media",
+   "one_liner": "Shows AirPlay user interface such as device pickers.",
+   "what_it_does": "Interface part of AirPlay; no man page.",
+   "related": [
+    "AirPlayXPCHelper"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.AirPlayUIAgent.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "ampdevicediscoveryagent",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/AMPDevices.framework/Versions/A/Support/AMPDeviceDiscoveryAgent",
+    "launchd_label": "com.apple.AMPDeviceDiscoveryAgent"
+   },
+   "kind": "process",
+   "display_name": "AMPDeviceDiscoveryAgent",
+   "category": "devices",
+   "one_liner": "Finds iPhones, iPads and iPods that connect to this Mac.",
+   "what_it_does": "Its man page calls it the discovery service for managing iOS and iPod device discovery.",
+   "related": [
+    "usbmuxd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:AMPDeviceDiscoveryAgent(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.AMPDeviceDiscoveryAgent.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "amplibraryagent",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/AMPLibrary.framework/Versions/A/Support/AMPLibraryAgent",
+    "launchd_label": "com.apple.AMPLibraryAgent"
+   },
+   "kind": "process",
+   "display_name": "AMPLibraryAgent",
+   "category": "media",
+   "one_liner": "Media library agent for the Music and TV apps.",
+   "what_it_does": "Its man page names it the media library agent for Music.app and TV.app.",
+   "confidence": "high",
+   "sources": [
+    "man:AMPLibraryAgent(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.AMPLibraryAgent.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "icdd",
+   "match": {
+    "path": "/System/Library/Image Capture/Support/icdd",
+    "launchd_label": "com.apple.icdd"
+   },
+   "kind": "process",
+   "display_name": "icdd",
+   "category": "devices",
+   "one_liner": "Discovers cameras and scanners for Image Capture.",
+   "what_it_does": "Its man page calls it the ImageCapture Discovery Daemon.",
+   "related": [
+    "ptpcamerad"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:icdd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.icdd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "ptpcamerad",
+   "match": {
+    "path": "/usr/libexec/ptpcamerad",
+    "launchd_label": "com.apple.ptpcamerad"
+   },
+   "kind": "process",
+   "display_name": "ptpcamerad",
+   "category": "devices",
+   "one_liner": "Talks to cameras that use the PTP photo-transfer protocol.",
+   "what_it_does": "Its man page calls it the PTPCamera daemon.",
+   "related": [
+    "icdd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:ptpcamerad(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.ptpcamerad.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "mobiledeviceupdater",
+   "match": {
+    "path": [
+     "/Library/Apple/System/Library/PrivateFrameworks/MobileDevice.framework/Versions/A/Resources/MobileDeviceUpdater.app/Contents/MacOS/MobileDeviceUpdater",
+     "/System/Library/PrivateFrameworks/MobileDevice.framework/Resources/MobileDeviceUpdater.app/Contents/MacOS/MobileDeviceUpdater"
+    ]
+   },
+   "kind": "process",
+   "display_name": "MobileDeviceUpdater",
+   "category": "devices",
+   "one_liner": "Keeps the software the Mac uses to talk to iPhones and iPads up to date.",
+   "what_it_does": "A helper app in the Mobile Device framework for updating the support software for connected devices; role inferred from its name and path.",
+   "confidence": "low",
+   "sources": [
+    "path:/Library/Apple/System/Library/PrivateFrameworks/MobileDevice.framework/Versions/A/Resources/MobileDeviceUpdater.app/Contents/MacOS/MobileDeviceUpdater"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "com-apple-cmio-registerassistantservice",
+   "match": {
+    "path": "/System/Library/Frameworks/CoreMediaIO.framework/Versions/A/Resources/com.apple.cmio.registerassistantservice",
+    "launchd_label": "com.apple.cmio.registerassistantservice"
+   },
+   "kind": "process",
+   "display_name": "com.apple.cmio.registerassistantservice",
+   "category": "camera",
+   "one_liner": "Registers camera drivers (CoreMediaIO) so apps can see cameras.",
+   "what_it_does": "Its man page calls it the CoreMediaIO DAL Registration Assistant Service.",
+   "related": [
+    "VDCAssistant"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:com.apple.cmio.registerassistantservice(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.cmio.registerassistantservice.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "vdcassistant",
+   "match": {
+    "path": [
+     "/System/Library/Frameworks/CoreMediaIO.framework/Resources/VDC.plugin/Contents/Resources/VDCAssistant",
+     "/System/Library/Frameworks/CoreMediaIO.framework/Versions/A/Resources/VDC.plugin/Contents/Resources/VDCAssistant"
+    ],
+    "launchd_label": "com.apple.cmio.VDCAssistant"
+   },
+   "kind": "process",
+   "display_name": "VDCAssistant",
+   "category": "camera",
+   "one_liner": "Helps apps use built-in and USB video cameras.",
+   "what_it_does": "Its man page calls it the CoreMediaIO DAL Assistant process.",
+   "related": [
+    "appleh16camerad",
+    "UVCAssistant"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:VDCAssistant(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.cmio.VDCAssistant.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "appleh16camerad",
+   "match": {
+    "path": "/usr/sbin/appleh16camerad",
+    "launchd_label": "com.apple.appleh16camerad"
+   },
+   "kind": "process",
+   "display_name": "appleh16camerad",
+   "category": "camera",
+   "one_liner": "Driver-side daemon for the Mac's built-in camera.",
+   "what_it_does": "The name ties it to the camera image-signal-processor driver of Apple silicon; no man page.",
+   "related": [
+    "VDCAssistant"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.appleh16camerad.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "cameracaptured",
+   "match": {
+    "path": "/usr/libexec/cameracaptured",
+    "launchd_label": "com.apple.cameracaptured"
+   },
+   "kind": "process",
+   "display_name": "cameracaptured",
+   "category": "camera",
+   "one_liner": "Coordinates camera capture requests from apps.",
+   "what_it_does": "System daemon for camera capture; no man page, role from its name and label.",
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.cameracaptured.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "continuitycaptureagent",
+   "match": {
+    "path": "/usr/libexec/ContinuityCaptureAgent",
+    "launchd_label": "com.apple.cmio.ContinuityCaptureAgent"
+   },
+   "kind": "process",
+   "display_name": "ContinuityCaptureAgent",
+   "category": "camera",
+   "one_liner": "Lets the Mac use an iPhone as a webcam (Continuity Camera).",
+   "what_it_does": "Role from the agent's name and its CoreMediaIO label; no man page.",
+   "related": [
+    "VDCAssistant"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.cmio.ContinuityCaptureAgent.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "uvcassistant",
+   "match": {
+    "path": "/System/Library/Frameworks/CoreMediaIO.framework/Versions/A/Resources/UVCAssistant.systemextension/Contents/MacOS/UVCAssistant",
+    "launchd_label": "com.apple.cmio.uvcassistantextension"
+   },
+   "kind": "process",
+   "display_name": "UVCAssistant",
+   "category": "camera",
+   "one_liner": "System extension that supports USB webcams (UVC class).",
+   "what_it_does": "A CoreMediaIO system extension; UVC is the standard USB video class. Role from the extension's name and its label.",
+   "related": [
+    "VDCAssistant"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.cmio.uvcassistantextension.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "com-apple-cmio-videodriverkithostextension",
+   "match": {
+    "path": "/usr/libexec/com.apple.cmio.videodriverkithostextension.systemextension/Contents/MacOS/com.apple.cmio.videodriverkithostextension",
+    "launchd_label": "com.apple.cmio.videodriverkithostextension"
+   },
+   "kind": "process",
+   "display_name": "com.apple.cmio.videodriverkithostextension",
+   "category": "camera",
+   "one_liner": "Hosts camera drivers that run as DriverKit extensions.",
+   "what_it_does": "A system extension from CoreMediaIO; role from its name, no man page.",
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.cmio.videodriverkithostextension.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "mscamerad-xpc",
+   "match": {
+    "path": "/System/Library/Frameworks/ImageCaptureCore.framework/Versions/A/XPCServices/mscamerad-xpc.xpc/Contents/MacOS/mscamerad-xpc"
+   },
+   "kind": "process",
+   "display_name": "mscamerad-xpc",
+   "category": "camera",
+   "one_liner": "Service for mass-storage cameras in Image Capture.",
+   "what_it_does": "XPC service inside ImageCaptureCore; role inferred from its name.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/Frameworks/ImageCaptureCore.framework/Versions/A/XPCServices/mscamerad-xpc.xpc/Contents/MacOS/mscamerad-xpc"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "avconferenced",
+   "match": {
+    "path": "/usr/libexec/avconferenced",
+    "launchd_label": "com.apple.videoconference.camera"
+   },
+   "kind": "process",
+   "display_name": "avconferenced",
+   "category": "media",
+   "one_liner": "Video conferencing support used by FaceTime and similar apps.",
+   "what_it_does": "The AVConference framework's daemon; label com.apple.videoconference.camera. No man page, so the detail is unconfirmed.",
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.avconferenced.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "audiomxd",
+   "match": {
+    "path": "/usr/libexec/audiomxd",
+    "launchd_label": "com.apple.audiomxd"
+   },
+   "kind": "process",
+   "display_name": "audiomxd",
+   "category": "audio",
+   "one_liner": "Core Audio helper that manages audio sessions for media apps.",
+   "what_it_does": "Part of the audio stack (man page is only a stub). Role inferred from its name and Interactive launchd type.",
+   "related": [
+    "coreaudiod"
+   ],
+   "confidence": "low",
+   "sources": [
+    "man:audiomxd(1)",
+    "plist:/System/Library/LaunchDaemons/com.apple.audiomxd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "audioclocksyncd",
+   "match": {
+    "path": "/usr/libexec/audioclocksyncd",
+    "launchd_label": "com.apple.timesync.audioclocksyncd"
+   },
+   "kind": "process",
+   "display_name": "audioclocksyncd",
+   "category": "audio",
+   "one_liner": "Keeps audio clocks in sync with network time (Precision Time Protocol).",
+   "what_it_does": "Its man page describes clock management and an interface for the Precision Time Protocol.",
+   "related": [
+    "coreaudiod"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:audioclocksyncd(1)",
+    "plist:/System/Library/LaunchDaemons/com.apple.timesync.audioclocksyncd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "historicalaudiod",
+   "match": {
+    "path": "/usr/libexec/historicalaudiod",
+    "launchd_label": "com.apple.audio.isolated.historicalaudiod"
+   },
+   "kind": "process",
+   "display_name": "historicalaudiod",
+   "category": "audio",
+   "one_liner": "Core Audio daemon that keeps recent audio history.",
+   "what_it_does": "Its man page says it is a daemon used for Core Audio related purposes.",
+   "related": [
+    "coreaudiod"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:historicalaudiod(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.historicalaudiod.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "audiocomponentregistrar",
+   "match": {
+    "path": "/System/Library/Frameworks/AudioToolbox.framework/AudioComponentRegistrar",
+    "launchd_label": "com.apple.audio.AudioComponentRegistrar"
+   },
+   "kind": "process",
+   "display_name": "AudioComponentRegistrar",
+   "category": "audio",
+   "one_liner": "Registers audio plug-ins (Audio Units) so apps can find them.",
+   "what_it_does": "Role from its name and label com.apple.audio.AudioComponentRegistrar; no man page.",
+   "related": [
+    "coreaudiod"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.audio.AudioComponentRegistrar.daemon.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "midiserver",
+   "match": {
+    "path": "/System/Library/Frameworks/CoreMIDI.framework/MIDIServer",
+    "launchd_label": "com.apple.midiserver"
+   },
+   "kind": "process",
+   "display_name": "MIDIServer",
+   "category": "audio",
+   "one_liner": "Connects apps to MIDI devices (CoreMIDI).",
+   "what_it_does": "Its man page calls it the agent supporting the CoreMIDI framework.",
+   "confidence": "high",
+   "sources": [
+    "man:MIDIServer(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.midiserver.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "audioanalyticsd",
+   "match": {
+    "path": "/usr/libexec/audioanalyticsd",
+    "launchd_label": "com.apple.audioanalyticsd"
+   },
+   "kind": "process",
+   "display_name": "audioanalyticsd",
+   "category": "analytics",
+   "one_liner": "Collects diagnostics and usage data about audio.",
+   "what_it_does": "Its man page calls it audio diagnostics and usage reporting.",
+   "confidence": "high",
+   "sources": [
+    "man:audioanalyticsd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.audioanalyticsd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "replayd",
+   "match": {
+    "path": "/usr/libexec/replayd",
+    "launchd_label": "com.apple.replayd"
+   },
+   "kind": "process",
+   "display_name": "replayd",
+   "category": "media",
+   "one_liner": "Supports screen recording and screen sharing (ReplayKit) on the Mac.",
+   "what_it_does": "Its man page says it supports ReplayKit on macOS.",
+   "confidence": "high",
+   "sources": [
+    "man:replayd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.replayd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "gamepolicyd",
+   "match": {
+    "path": "/usr/libexec/gamepolicyd",
+    "launchd_label": "com.apple.gamepolicyd"
+   },
+   "kind": "process",
+   "display_name": "gamepolicyd",
+   "category": "system",
+   "one_liner": "Tunes the system for running games (Game Mode).",
+   "what_it_does": "Its man page says it optimizes system performance for running game processes.",
+   "confidence": "high",
+   "sources": [
+    "man:gamepolicyd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.gamepolicyd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "gamecontrollerd",
+   "match": {
+    "path": "/usr/libexec/gamecontrollerd",
+    "launchd_label": "com.apple.GameController.gamecontrollerd"
+   },
+   "kind": "process",
+   "display_name": "gamecontrollerd",
+   "category": "devices",
+   "one_liner": "Game controller support daemon.",
+   "what_it_does": "Its man page calls it the game controller daemon.",
+   "related": [
+    "gamecontrolleragentd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:gamecontrollerd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.GameController.gamecontrollerd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "gamecontrolleragentd",
+   "match": {
+    "path": "/usr/libexec/gamecontrolleragentd",
+    "launchd_label": "com.apple.GameController.gamecontrolleragentd"
+   },
+   "kind": "process",
+   "display_name": "gamecontrolleragentd",
+   "category": "devices",
+   "one_liner": "Per-user game controller agent.",
+   "what_it_does": "User-session partner of gamecontrollerd.",
+   "related": [
+    "gamecontrollerd"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.GameController.gamecontrolleragentd.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "nfcd",
+   "match": {
+    "path": "/usr/libexec/nfcd",
+    "launchd_label": "com.apple.nfcd"
+   },
+   "kind": "process",
+   "display_name": "nfcd",
+   "category": "devices",
+   "one_liner": "Near Field Communication (NFC) support.",
+   "what_it_does": "Its man page calls it the NearField daemon.",
+   "confidence": "high",
+   "sources": [
+    "man:nfcd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.nfcd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "dock",
+   "match": {
+    "path": "/System/Library/CoreServices/Dock.app/Contents/MacOS/Dock",
+    "launchd_label": "com.apple.Dock.agent"
+   },
+   "kind": "process",
+   "display_name": "Dock",
+   "category": "ui",
+   "one_liner": "The Dock, Mission Control and the Launchpad/hot-corner shortcuts.",
+   "what_it_does": "Its man page says it provides the Dock interface for the system. It also handles Mission Control and Spaces behavior.",
+   "why_high": {
+    "cpu": "Short bursts when you switch spaces, open Mission Control or animate windows."
+   },
+   "related": [
+    "WindowServer",
+    "WindowManager"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:Dock(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.Dock.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "finder",
+   "match": {
+    "path": "/System/Library/CoreServices/Finder.app/Contents/MacOS/Finder",
+    "launchd_label": "com.apple.Finder"
+   },
+   "kind": "process",
+   "display_name": "Finder",
+   "category": "ui",
+   "one_liner": "The Mac's file browser and the desktop.",
+   "what_it_does": "Finder draws the desktop and file windows, handles copy and move, and shows the mounted volumes.",
+   "why_high": {
+    "cpu": "A folder with very many files, a big copy, or a network or cloud folder being listed can keep it busy.",
+    "ram": "Grows with many open windows and large folders."
+   },
+   "related": [
+    "fileproviderd",
+    "bird"
+   ],
+   "confidence": "high",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.Finder.plist",
+    "info:/System/Library/CoreServices/Finder.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist",
+    "plist"
+   ]
+  },
+  {
+   "id": "controlcenter",
+   "match": {
+    "path": "/System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter",
+    "launchd_label": "com.apple.controlcenter"
+   },
+   "kind": "process",
+   "display_name": "ControlCenter",
+   "category": "ui",
+   "one_liner": "The Control Center and the menu bar status items for Wi-Fi, sound and other quick settings.",
+   "what_it_does": "Its man page calls it macOS Control Center.",
+   "related": [
+    "SystemUIServer"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:ControlCenter(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.controlcenter.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "systemuiserver",
+   "match": {
+    "path": "/System/Library/CoreServices/SystemUIServer.app/Contents/MacOS/SystemUIServer",
+    "launchd_label": "com.apple.SystemUIServer.agent"
+   },
+   "kind": "process",
+   "display_name": "SystemUIServer",
+   "category": "ui",
+   "one_liner": "Draws many menu bar items such as the clock and the Time Machine and Input menus.",
+   "what_it_does": "Its man page says it presents status items in the upper right of the menu bar.",
+   "related": [
+    "ControlCenter"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:SystemUIServer(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.SystemUIServer.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "notificationcenter",
+   "match": {
+    "path": "/System/Library/CoreServices/NotificationCenter.app/Contents/MacOS/NotificationCenter",
+    "launchd_label": "com.apple.notificationcenterui.agent"
+   },
+   "kind": "process",
+   "display_name": "NotificationCenter",
+   "category": "ui",
+   "one_liner": "Shows notification banners and the Notification Center panel.",
+   "what_it_does": "Its man page names it the Notification Center service for displaying notifications.",
+   "related": [
+    "usernoted"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:NotificationCenter(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.notificationcenterui.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "usernoted",
+   "match": {
+    "path": "/usr/sbin/usernoted",
+    "launchd_label": "com.apple.usernoted"
+   },
+   "kind": "process",
+   "display_name": "usernoted",
+   "category": "ui",
+   "one_liner": "Notification Center daemon: receives notifications from apps and decides how to present them.",
+   "what_it_does": "Its man page calls it the Notification Center daemon.",
+   "related": [
+    "NotificationCenter",
+    "usernotificationsd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:usernoted(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.usernoted.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "usernotificationsd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/UserNotificationsCore.framework/Support/usernotificationsd",
+    "launchd_label": "com.apple.usernotificationsd"
+   },
+   "kind": "process",
+   "display_name": "usernotificationsd",
+   "category": "ui",
+   "one_liner": "Supports the user notifications framework.",
+   "what_it_does": "Part of the UserNotifications framework; no man page, so the detail is unconfirmed.",
+   "related": [
+    "usernoted"
+   ],
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.usernotificationsd.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "usernotificationcenter",
+   "match": {
+    "path": "/System/Library/CoreServices/UserNotificationCenter.app/Contents/MacOS/UserNotificationCenter",
+    "launchd_label": "com.apple.UserNotificationCenterAgent-LoginWindow"
+   },
+   "kind": "process",
+   "display_name": "UserNotificationCenter",
+   "category": "ui",
+   "one_liner": "Shows older-style alert dialogs from the login window and system.",
+   "what_it_does": "Label com.apple.UserNotificationCenterAgent-LoginWindow; role from its name.",
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.UserNotificationCenterAgent-LoginWindow.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "loginwindow",
+   "match": {
+    "path": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+    "launchd_label": "com.apple.loginwindow"
+   },
+   "kind": "process",
+   "display_name": "loginwindow",
+   "category": "ui",
+   "one_liner": "Shows the login screen, starts your session and logs you out.",
+   "what_it_does": "The login window application. It starts your session after you sign in, launches your login items and handles logout, restart and shutdown prompts.",
+   "related": [
+    "launchd",
+    "WindowServer"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.loginwindow.plist",
+    "info:/System/Library/CoreServices/loginwindow.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist",
+    "plist"
+   ]
+  },
+  {
+   "id": "windowmanager",
+   "match": {
+    "path": "/System/Library/CoreServices/WindowManager.app/Contents/MacOS/WindowManager",
+    "launchd_label": "com.apple.WindowManager.agent"
+   },
+   "kind": "process",
+   "display_name": "WindowManager",
+   "category": "ui",
+   "one_liner": "Stage Manager and window tiling.",
+   "what_it_does": "The window-management helper that provides Stage Manager. Role from its name and its keep-alive launchd agent.",
+   "related": [
+    "Dock",
+    "WindowServer"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.WindowManager.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "wallpaperagent",
+   "match": {
+    "path": "/System/Library/CoreServices/WallpaperAgent.app/Contents/MacOS/WallpaperAgent",
+    "launchd_label": "com.apple.wallpaper.agent"
+   },
+   "kind": "process",
+   "display_name": "WallpaperAgent",
+   "category": "ui",
+   "one_liner": "Loads and shows the desktop wallpaper, including moving and aerial wallpapers.",
+   "what_it_does": "Role from its name and launchd label com.apple.wallpaper.agent.",
+   "why_high": {
+    "energy": "Animated or aerial wallpapers keep it and the GPU working.",
+    "ram": "Video wallpapers can use more memory."
+   },
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.wallpaper.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "accessibilityuiserver",
+   "match": {
+    "path": "/System/Library/CoreServices/AccessibilityUIServer.app/Contents/MacOS/AccessibilityUIServer"
+   },
+   "kind": "process",
+   "display_name": "AccessibilityUIServer",
+   "category": "accessibility",
+   "one_liner": "Draws accessibility overlays such as captions, Zoom and VoiceOver visuals.",
+   "what_it_does": "An accessibility helper app. Role from its name and path.",
+   "confidence": "low",
+   "sources": [
+    "info:/System/Library/CoreServices/AccessibilityUIServer.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "universalaccessd",
+   "match": {
+    "path": "/usr/sbin/universalaccessd",
+    "launchd_label": "com.apple.universalaccessd"
+   },
+   "kind": "process",
+   "display_name": "universalaccessd",
+   "category": "accessibility",
+   "one_liner": "Accessibility server (Universal Access).",
+   "what_it_does": "Its man page calls it the universal access server.",
+   "confidence": "high",
+   "sources": [
+    "man:universalaccessd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.universalaccessd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "universalaccessauthwarn",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/UniversalAccess.framework/Versions/A/Resources/universalAccessAuthWarn.app/Contents/MacOS/universalAccessAuthWarn",
+    "launchd_label": "com.apple.universalaccessAuthWarn"
+   },
+   "kind": "process",
+   "display_name": "universalAccessAuthWarn",
+   "category": "accessibility",
+   "one_liner": "Shows the warning when an app asks for accessibility control of the Mac.",
+   "what_it_does": "Role from its label com.apple.universalaccessAuthWarn.",
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.universalaccessAuthWarn.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "heard",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/HearingCore.framework/heard",
+    "launchd_label": "com.apple.accessibility.heard"
+   },
+   "kind": "process",
+   "display_name": "heard",
+   "category": "accessibility",
+   "one_liner": "Hearing accessibility features such as Live Listen and background sounds.",
+   "what_it_does": "Role from its label com.apple.accessibility.heard (hearing accessibility); no man page.",
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.accessibility.heard.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "textinputmenuagent",
+   "match": {
+    "path": "/System/Library/CoreServices/TextInputMenuAgent.app/Contents/MacOS/TextInputMenuAgent",
+    "launchd_label": "com.apple.TextInputMenuAgent"
+   },
+   "kind": "process",
+   "display_name": "TextInputMenuAgent",
+   "category": "ui",
+   "one_liner": "The input source (keyboard language) menu in the menu bar.",
+   "what_it_does": "Role from its name; no man page.",
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.TextInputMenuAgent.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "imklaunchagent",
+   "match": {
+    "path": [
+     "/System/Library/Frameworks/InputMethodKit.framework/Resources/imklaunchagent",
+     "/System/Library/Frameworks/InputMethodKit.framework/Versions/A/Resources/imklaunchagent"
+    ],
+    "launchd_label": "com.apple.imklaunchagent"
+   },
+   "kind": "process",
+   "display_name": "imklaunchagent",
+   "category": "ui",
+   "one_liner": "Starts third-party input methods (InputMethodKit), e.g. for Chinese or Japanese typing.",
+   "what_it_does": "Role from its name; the InputMethodKit framework manages text input methods.",
+   "confidence": "medium",
+   "sources": [
+    "man:imklaunchagent(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.imklaunchagent.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "pboard",
+   "match": {
+    "path": "/usr/libexec/pboard",
+    "launchd_label": "com.apple.pboard"
+   },
+   "kind": "process",
+   "display_name": "pboard",
+   "category": "ui",
+   "one_liner": "The pasteboard server: holds what you copy so you can paste it elsewhere.",
+   "what_it_does": "Its man page calls it the pasteboard server.",
+   "confidence": "high",
+   "sources": [
+    "man:pboard(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.pboard.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "pbs",
+   "match": {
+    "path": "/System/Library/CoreServices/pbs",
+    "launchd_label": "com.apple.pbs"
+   },
+   "kind": "process",
+   "display_name": "pbs",
+   "category": "ui",
+   "one_liner": "General helper tool used by text services.",
+   "what_it_does": "Its man page only says it is a general helper tool; the detail is unconfirmed.",
+   "confidence": "low",
+   "sources": [
+    "man:pbs(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.pbs.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "fontd",
+   "match": {
+    "path": [
+     "/System/Library/Frameworks/ApplicationServices.framework/Frameworks/ATS.framework/Support/fontd",
+     "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ATS.framework/Versions/A/Support/fontd"
+    ],
+    "launchd_label": "com.apple.xtyped"
+   },
+   "kind": "process",
+   "display_name": "fontd",
+   "category": "ui",
+   "one_liner": "Registers and serves fonts to apps.",
+   "what_it_does": "Its man page calls it the system font registration manager.",
+   "related": [
+    "fontworker"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:fontd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.fontd.useragent.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "fontworker",
+   "match": {
+    "path": "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ATS.framework/Versions/A/Support/fontworker",
+    "launchd_label": "com.apple.FontWorker"
+   },
+   "kind": "process",
+   "display_name": "fontworker",
+   "category": "ui",
+   "one_liner": "Validates and registers fonts.",
+   "what_it_does": "Its man page calls it the system font registration and validation daemon.",
+   "related": [
+    "fontd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:fontworker(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.FontWorker.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "iconservicesagent",
+   "match": {
+    "path": "/System/Library/CoreServices/iconservicesagent",
+    "launchd_label": "com.apple.iconservices.iconservicesagent"
+   },
+   "kind": "process",
+   "display_name": "iconservicesagent",
+   "category": "ui",
+   "one_liner": "Makes icon images from app and system resources.",
+   "what_it_does": "Its man page says it generates icon images from the resources in app bundles and from the system.",
+   "why_high": {
+    "cpu": "Busy after installing many apps or after a macOS update while icons are rebuilt."
+   },
+   "confidence": "high",
+   "sources": [
+    "man:iconservicesagent(1)",
+    "plist:/System/Library/LaunchDaemons/com.apple.iconservices.iconservicesagent.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "talagentd",
+   "match": {
+    "path": "/System/Library/CoreServices/talagentd",
+    "launchd_label": "com.apple.talagent"
+   },
+   "kind": "process",
+   "display_name": "talagentd",
+   "category": "apps",
+   "one_liner": "Helper for application lifecycle features such as reopening apps at login.",
+   "what_it_does": "Its man page calls it the helper agent for application lifecycle features.",
+   "confidence": "high",
+   "sources": [
+    "man:talagentd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.talagent.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "characterpalette",
+   "match": {
+    "path": "/System/Library/Input Methods/CharacterPalette.app/Contents/MacOS/CharacterPalette"
+   },
+   "kind": "process",
+   "display_name": "CharacterPalette",
+   "category": "ui",
+   "one_liner": "The Emoji & Symbols picker.",
+   "what_it_does": "Apple's Character Palette app.",
+   "confidence": "high",
+   "sources": [
+    "info:/System/Library/Input Methods/CharacterPalette.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "lockoutagent",
+   "match": {
+    "path": "/System/Library/CoreServices/lockoutagent",
+    "launchd_label": "com.apple.lockoutagent"
+   },
+   "kind": "process",
+   "display_name": "lockoutagent",
+   "category": "security",
+   "one_liner": "Manages the lockout behavior at the login window (for example after failed attempts).",
+   "what_it_does": "Role from its name and its Interactive launchd job; no man page.",
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.lockoutagent.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "keychain-circle-notification",
+   "match": {
+    "path": "/System/Library/CoreServices/Keychain Circle Notification.app/Contents/MacOS/Keychain Circle Notification",
+    "launchd_label": "com.apple.security.keychain-circle-notification"
+   },
+   "kind": "process",
+   "display_name": "Keychain Circle Notification",
+   "category": "security",
+   "one_liner": "Shows iCloud Keychain approval requests from other devices.",
+   "what_it_does": "Role from its label com.apple.security.keychain-circle-notification; the circle is iCloud Keychain's group of trusted devices.",
+   "related": [
+    "secd"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "man:Keychain Circle Notification(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.security.keychain-circle-notification.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "online-auth-agent",
+   "match": {
+    "path": "/usr/libexec/online-auth-agent",
+    "launchd_label": "com.apple.online-auth-agent.xpc"
+   },
+   "kind": "process",
+   "display_name": "online-auth-agent",
+   "category": "security",
+   "one_liner": "Online authentication helper for sign-in.",
+   "what_it_does": "Only its label (com.apple.online-auth-agent.xpc) and name are known; purpose is unconfirmed.",
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.online-authd.xpc.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "seputil",
+   "match": {
+    "path": "/usr/libexec/seputil",
+    "launchd_label": "com.apple.prngseedd"
+   },
+   "kind": "process",
+   "display_name": "seputil",
+   "category": "security",
+   "one_liner": "Secure Enclave utility; its launchd job seeds the system's random number generator.",
+   "what_it_does": "The binary is Apple's Secure Enclave utility; its label is com.apple.prngseedd (PRNG seed daemon).",
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.prngseedd.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "activity-monitor",
+   "match": {
+    "path": "/System/Applications/Utilities/Activity Monitor.app/Contents/MacOS/Activity Monitor"
+   },
+   "kind": "process",
+   "display_name": "Activity Monitor",
+   "category": "apps",
+   "one_liner": "Apple's built-in process and resource monitor.",
+   "what_it_does": "The standard macOS app that lists processes with CPU, memory, energy, disk and network use.",
+   "confidence": "high",
+   "sources": [
+    "info:/System/Applications/Utilities/Activity Monitor.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "notes",
+   "match": {
+    "path": "/System/Applications/Notes.app/Contents/MacOS/Notes"
+   },
+   "kind": "process",
+   "display_name": "Notes",
+   "category": "apps",
+   "one_liner": "Apple's Notes app.",
+   "what_it_does": "Apple's Notes app.",
+   "related": [
+    "com.apple.Notes.SpotlightIndexExtension"
+   ],
+   "confidence": "high",
+   "sources": [
+    "info:/System/Applications/Notes.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "maps",
+   "match": {
+    "path": "/System/Applications/Maps.app/Contents/MacOS/Maps"
+   },
+   "kind": "process",
+   "display_name": "Maps",
+   "category": "apps",
+   "one_liner": "Apple's Maps app.",
+   "what_it_does": "Apple's Maps app.",
+   "related": [
+    "mapspushd",
+    "mapssyncd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "info:/System/Applications/Maps.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "messages",
+   "match": {
+    "path": "/System/Applications/Messages.app/Contents/MacOS/Messages"
+   },
+   "kind": "process",
+   "display_name": "Messages",
+   "category": "apps",
+   "one_liner": "Apple's Messages app (iMessage and SMS).",
+   "what_it_does": "Apple's Messages app.",
+   "related": [
+    "imagent",
+    "IMDPersistenceAgent"
+   ],
+   "confidence": "high",
+   "sources": [
+    "info:/System/Applications/Messages.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "mail",
+   "match": {
+    "path": "/System/Applications/Mail.app/Contents/MacOS/Mail"
+   },
+   "kind": "process",
+   "display_name": "Mail",
+   "category": "apps",
+   "one_liner": "Apple's Mail app.",
+   "what_it_does": "Apple's Mail app. Its message indexing is done by the mdworker helpers and its extensions.",
+   "why_high": {
+    "cpu": "Busy while syncing a large mailbox or building its search index."
+   },
+   "confidence": "high",
+   "sources": [
+    "man:Mail(1)",
+    "info:/System/Applications/Mail.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist",
+    "man"
+   ]
+  },
+  {
+   "id": "music",
+   "match": {
+    "path": "/System/Applications/Music.app/Contents/MacOS/Music"
+   },
+   "kind": "process",
+   "display_name": "Music",
+   "category": "apps",
+   "one_liner": "Apple's Music app.",
+   "what_it_does": "Apple's Music app.",
+   "related": [
+    "AMPLibraryAgent"
+   ],
+   "confidence": "high",
+   "sources": [
+    "info:/System/Applications/Music.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "passwords",
+   "match": {
+    "path": "/System/Applications/Passwords.app/Contents/MacOS/Passwords"
+   },
+   "kind": "process",
+   "display_name": "Passwords",
+   "category": "apps",
+   "one_liner": "Apple's Passwords app.",
+   "what_it_does": "Apple's Passwords app (iCloud Keychain passwords, passkeys and codes).",
+   "confidence": "high",
+   "sources": [
+    "info:/System/Applications/Passwords.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "findmy",
+   "match": {
+    "path": "/System/Applications/FindMy.app/Contents/MacOS/FindMy"
+   },
+   "kind": "process",
+   "display_name": "FindMy",
+   "category": "apps",
+   "one_liner": "Apple's Find My app.",
+   "what_it_does": "Apple's Find My app for devices, people and items.",
+   "related": [
+    "searchpartyd",
+    "findmylocateagent"
+   ],
+   "confidence": "high",
+   "sources": [
+    "info:/System/Applications/FindMy.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "system-settings",
+   "match": {
+    "path": "/System/Applications/System Settings.app/Contents/MacOS/System Settings"
+   },
+   "kind": "process",
+   "display_name": "System Settings",
+   "category": "apps",
+   "one_liner": "Apple's System Settings app.",
+   "what_it_does": "Each settings pane is a small extension that the app loads.",
+   "confidence": "high",
+   "sources": [
+    "info:/System/Applications/System Settings.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "preview",
+   "match": {
+    "path": "/System/Applications/Preview.app/Contents/MacOS/Preview"
+   },
+   "kind": "process",
+   "display_name": "Preview",
+   "category": "apps",
+   "one_liner": "Apple's Preview app for images and PDFs.",
+   "what_it_does": "Apple's Preview app.",
+   "confidence": "high",
+   "sources": [
+    "info:/System/Applications/Preview.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "textedit",
+   "match": {
+    "path": "/System/Applications/TextEdit.app/Contents/MacOS/TextEdit"
+   },
+   "kind": "process",
+   "display_name": "TextEdit",
+   "category": "apps",
+   "one_liner": "Apple's TextEdit app.",
+   "what_it_does": "Apple's TextEdit app.",
+   "confidence": "high",
+   "sources": [
+    "info:/System/Applications/TextEdit.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "coverage-details",
+   "match": {
+    "path": "/System/Library/CoreServices/Coverage Details.app/Contents/MacOS/Coverage Details"
+   },
+   "kind": "process",
+   "display_name": "Coverage Details",
+   "category": "apps",
+   "one_liner": "Shows Apple warranty and coverage details in System Settings.",
+   "what_it_does": "Helper app that backs the Coverage pane; role from its name.",
+   "confidence": "low",
+   "sources": [
+    "info:/System/Library/CoreServices/Coverage Details.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "assistantd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/AssistantServices.framework/Versions/A/Support/assistantd",
+    "launchd_label": "com.apple.assistantd"
+   },
+   "kind": "process",
+   "display_name": "assistantd",
+   "category": "ai",
+   "one_liner": "Siri's main background service.",
+   "what_it_does": "Its man page calls it the Siri daemon.",
+   "related": [
+    "Siri",
+    "assistant_cdmd",
+    "parsecd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:assistantd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.assistantd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "siri",
+   "match": {
+    "path": "/System/Library/CoreServices/Siri.app/Contents/MacOS/Siri",
+    "launchd_label": "com.apple.Siri.agent"
+   },
+   "kind": "process",
+   "display_name": "Siri",
+   "category": "ai",
+   "one_liner": "Siri's per-user agent.",
+   "what_it_does": "Agent for Siri; role from its launchd label com.apple.Siri.agent.",
+   "related": [
+    "assistantd"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.Siri.agent.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "assistant-cdmd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/ContinuousDialogManagerService.framework/assistant_cdmd",
+    "launchd_label": "com.apple.assistant_cdmd"
+   },
+   "kind": "process",
+   "display_name": "assistant_cdmd",
+   "category": "ai",
+   "one_liner": "Understands what you say to Siri (language understanding).",
+   "what_it_does": "Its man page says it handles natural language understanding tasks for Siri.",
+   "related": [
+    "assistantd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:assistant_cdmd(1)",
+    "plist:/System/Library/LaunchAgents/com.apple.assistant_cdmd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "parsecd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/CoreParsec.framework/parsecd",
+    "launchd_label": "com.apple.parsecd"
+   },
+   "kind": "process",
+   "display_name": "parsecd",
+   "category": "ai",
+   "one_liner": "Support daemon for Siri Search and suggestions.",
+   "what_it_does": "Its man page calls it the support daemon for Siri Search.",
+   "confidence": "high",
+   "sources": [
+    "man:parsecd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.parsecd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "corespeechd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/CoreSpeech.framework/corespeechd",
+    "launchd_label": "com.apple.corespeechd"
+   },
+   "kind": "process",
+   "display_name": "corespeechd",
+   "category": "ai",
+   "one_liner": "Speech recognition and 'Hey Siri' voice trigger support (CoreSpeech).",
+   "what_it_does": "CoreSpeech is the speech framework; role from name and framework, no man page.",
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.corespeechd.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "corespeechd-system",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/CoreSpeech.framework/corespeechd_system",
+    "launchd_label": "com.apple.corespeechd_system"
+   },
+   "kind": "process",
+   "display_name": "corespeechd_system",
+   "category": "ai",
+   "one_liner": "System-level CoreSpeech daemon.",
+   "what_it_does": "System partner of corespeechd; role from name and framework.",
+   "related": [
+    "corespeechd"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.corespeechd.system.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "intelligenceplatformd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/IntelligencePlatformCore.framework/Versions/A/intelligenceplatformd",
+    "launchd_label": "com.apple.intelligenceplatformd"
+   },
+   "kind": "process",
+   "display_name": "intelligenceplatformd",
+   "category": "ai",
+   "one_liner": "Builds and queries an on-device knowledge graph from your content for Apple Intelligence features.",
+   "what_it_does": "Its man page says it analyzes content on the device to build and query a general purpose knowledge graph.",
+   "why_high": {
+    "cpu": "Can be busy for a while when it analyzes new content, mostly in the background.",
+    "energy": "Background analysis counts toward energy while it runs."
+   },
+   "confidence": "high",
+   "sources": [
+    "man:intelligenceplatformd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.intelligenceplatformd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "intelligencecontextd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/IntelligenceFlowContextRuntime.framework/Versions/A/intelligencecontextd",
+    "launchd_label": "com.apple.intelligencecontextd"
+   },
+   "kind": "process",
+   "display_name": "intelligencecontextd",
+   "category": "ai",
+   "one_liner": "Collects context from several sources for Apple Intelligence features.",
+   "what_it_does": "Its man page says it retrieves contextual information from various sources.",
+   "confidence": "high",
+   "sources": [
+    "man:intelligencecontextd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.intelligencecontextd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "intelligenceflowd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/IntelligenceFlowRuntime.framework/Versions/A/intelligenceflowd",
+    "launchd_label": "com.apple.intelligenceflowd"
+   },
+   "kind": "process",
+   "display_name": "intelligenceflowd",
+   "category": "ai",
+   "one_liner": "Manages sessions for Apple Intelligence services.",
+   "what_it_does": "Its man page says it manages sessions for intelligence services.",
+   "confidence": "high",
+   "sources": [
+    "man:intelligenceflowd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.intelligenceflowd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "generativeexperiencesd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/GenerativeExperiencesRuntime.framework/Versions/A/generativeexperiencesd",
+    "launchd_label": "com.apple.generativeexperiencesd"
+   },
+   "kind": "process",
+   "display_name": "generativeexperiencesd",
+   "category": "ai",
+   "one_liner": "Powers generative features such as writing tools.",
+   "what_it_does": "Its man page says it powers generative experiences.",
+   "related": [
+    "modelmanagerd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:generativeexperiencesd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.generativeexperiencesd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "modelmanagerd",
+   "match": {
+    "path": "/usr/libexec/modelmanagerd",
+    "launchd_label": "com.apple.modelmanagerd"
+   },
+   "kind": "process",
+   "display_name": "modelmanagerd",
+   "category": "ai",
+   "one_liner": "Manages the on-device language and other models that features use.",
+   "what_it_does": "Its man page calls it the model management daemon.",
+   "why_high": {
+    "ram": "Holds model data in memory while features are using it.",
+    "cpu": "Busy when a model is loaded or used."
+   },
+   "related": [
+    "modelcatalogd",
+    "aned"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:modelmanagerd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.modelmanagerd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "modelcatalogd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/ModelCatalogRuntime.framework/Versions/A/modelcatalogd",
+    "launchd_label": "com.apple.modelcatalogd"
+   },
+   "kind": "process",
+   "display_name": "modelcatalogd",
+   "category": "ai",
+   "one_liner": "Keeps the list of base models and adapters available on this Mac.",
+   "what_it_does": "Its man page says it stores base models and adapters.",
+   "related": [
+    "modelmanagerd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:modelcatalogd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.modelcatalogd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "aned",
+   "match": {
+    "path": "/usr/libexec/aned",
+    "launchd_label": "com.apple.aned"
+   },
+   "kind": "process",
+   "display_name": "aned",
+   "category": "ai",
+   "one_liner": "Runs work on the Apple Neural Engine.",
+   "what_it_does": "The daemon for the Apple Neural Engine; role from its name (ANE) and its launchd job, no man page.",
+   "related": [
+    "modelmanagerd"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.aned.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "translationd",
+   "match": {
+    "path": "/System/Library/Frameworks/Translation.framework/translationd",
+    "launchd_label": "com.apple.translationd"
+   },
+   "kind": "process",
+   "display_name": "translationd",
+   "category": "ai",
+   "one_liner": "Powers system translation features.",
+   "what_it_does": "Its man page says it enables Translation features.",
+   "confidence": "high",
+   "sources": [
+    "man:translationd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.translationd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "linkd",
+   "match": {
+    "path": "/usr/libexec/linkd",
+    "launchd_label": "com.apple.linkd"
+   },
+   "kind": "process",
+   "display_name": "linkd",
+   "category": "apps",
+   "one_liner": "Lets the system and Shortcuts use App Intents, the actions apps offer.",
+   "what_it_does": "Its man page calls it the daemon that handles interaction with apps via their App Intents interfaces.",
+   "confidence": "high",
+   "sources": [
+    "man:linkd(1)",
+    "plist:/System/Library/LaunchAgents/com.apple.linkd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "suggestd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/suggestd",
+    "launchd_label": "com.apple.suggestd"
+   },
+   "kind": "process",
+   "display_name": "suggestd",
+   "category": "ai",
+   "one_liner": "Finds contacts, events and named entities in your content to make suggestions.",
+   "what_it_does": "Its man page says it processes user content to detect contacts, events and named entities.",
+   "confidence": "high",
+   "sources": [
+    "man:suggestd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.suggestd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "knowledge-agent",
+   "match": {
+    "path": "/usr/libexec/knowledge-agent",
+    "launchd_label": "com.apple.knowledge-agent"
+   },
+   "kind": "process",
+   "display_name": "knowledge-agent",
+   "category": "ai",
+   "one_liner": "Knowledge agent used by suggestion features.",
+   "what_it_does": "Only the name and label com.apple.knowledge-agent are known; detail unconfirmed.",
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.knowledge-agent.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "siriknowledged",
+   "match": {
+    "path": "/usr/libexec/siriknowledged",
+    "launchd_label": "com.apple.siriknowledged"
+   },
+   "kind": "process",
+   "display_name": "siriknowledged",
+   "category": "ai",
+   "one_liner": "Siri knowledge helper.",
+   "what_it_does": "Role from its name and label; no man page.",
+   "related": [
+    "assistantd"
+   ],
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.siriknowledged.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "spotlightknowledged",
+   "match": {
+    "path": "/System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged",
+    "launchd_label": "com.apple.spotlightknowledged.importer"
+   },
+   "kind": "process",
+   "display_name": "spotlightknowledged",
+   "category": "search",
+   "one_liner": "Spotlight knowledge importer.",
+   "what_it_does": "Role from its label com.apple.spotlightknowledged.importer; no man page.",
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.spotlightknowledged.importer.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "spotlightknowledged-updater",
+   "match": {
+    "path": "/usr/libexec/spotlightknowledged.updater",
+    "launchd_label": "com.apple.spotlightknowledged.updater"
+   },
+   "kind": "process",
+   "display_name": "spotlightknowledged.updater",
+   "category": "search",
+   "one_liner": "Updates Spotlight knowledge data.",
+   "what_it_does": "Role from its label com.apple.spotlightknowledged.updater; no man page.",
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.spotlightknowledged.updater.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "contentlinkingd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/Synapse.framework/Support/contentlinkingd",
+    "launchd_label": "com.apple.synapse.contentlinkingd"
+   },
+   "kind": "process",
+   "display_name": "contentlinkingd",
+   "category": "search",
+   "one_liner": "Links content between apps for suggestions.",
+   "what_it_does": "Label com.apple.synapse.contentlinkingd; role is unconfirmed.",
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.synapse.contentlinkingd.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "biomed",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/BiomeStreams.framework/Support/biomed",
+    "launchd_label": "com.apple.biomed"
+   },
+   "kind": "process",
+   "display_name": "biomed",
+   "category": "ai",
+   "one_liner": "Biome: stores streams of usage events that on-device features learn from.",
+   "what_it_does": "Its man page calls it the Biome operation graph execution daemon.",
+   "related": [
+    "BiomeAgent"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:biomed(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.biomed.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "biomeagent",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/BiomeStreams.framework/Support/BiomeAgent",
+    "launchd_label": "com.apple.BiomeAgent"
+   },
+   "kind": "process",
+   "display_name": "BiomeAgent",
+   "category": "ai",
+   "one_liner": "Per-user Biome agent.",
+   "what_it_does": "Its man page calls it the Biome operation graph execution launch agent.",
+   "related": [
+    "biomed"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:BiomeAgent(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.BiomeAgent.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "mdbulkimport",
+   "match": {
+    "path": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdbulkimport",
+    "launchd_label": "com.apple.metadata.mdbulkimport"
+   },
+   "kind": "process",
+   "display_name": "mdbulkimport",
+   "category": "search",
+   "one_liner": "Spotlight helper that bulk-imports metadata.",
+   "what_it_does": "Part of the Spotlight metadata system (label com.apple.metadata.mdbulkimport); detail unconfirmed.",
+   "related": [
+    "mds"
+   ],
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.metadata.mdbulkimport.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "mdwrite",
+   "match": {
+    "path": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdwrite",
+    "launchd_label": "com.apple.metadata.mdwrite"
+   },
+   "kind": "process",
+   "display_name": "mdwrite",
+   "category": "search",
+   "one_liner": "Spotlight helper that writes metadata.",
+   "what_it_does": "Part of the Spotlight metadata system (label com.apple.metadata.mdwrite); detail unconfirmed.",
+   "related": [
+    "mds"
+   ],
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.metadata.mdwrite.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "managedcorespotlightd",
+   "match": {
+    "path": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/managedcorespotlightd",
+    "launchd_label": "com.apple.managedcorespotlightd"
+   },
+   "kind": "process",
+   "display_name": "managedcorespotlightd",
+   "category": "search",
+   "one_liner": "CoreSpotlight for managed content.",
+   "what_it_does": "Name and label point to CoreSpotlight indexing of managed data; unconfirmed.",
+   "related": [
+    "corespotlightd"
+   ],
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.managedcorespotlightd.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "spotlight",
+   "match": {
+    "path": "/System/Library/CoreServices/Spotlight.app/Contents/MacOS/Spotlight",
+    "launchd_label": "com.apple.Spotlight"
+   },
+   "kind": "process",
+   "display_name": "Spotlight",
+   "category": "search",
+   "one_liner": "The Spotlight search window (Command-Space).",
+   "what_it_does": "The user interface of Spotlight search; the index itself is maintained by mds and its helpers.",
+   "related": [
+    "mds",
+    "mds_stores"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.Spotlight.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "com-apple-mail-spotlightindexextension",
+   "match": {
+    "path": "/System/Applications/Mail.app/Contents/PlugIns/com.apple.mail.SpotlightIndexExtension.appex/Contents/MacOS/com.apple.mail.SpotlightIndexExtension"
+   },
+   "kind": "process",
+   "display_name": "com.apple.mail.SpotlightIndexExtension",
+   "category": "search",
+   "one_liner": "Lets Spotlight index Mail messages.",
+   "what_it_does": "Spotlight index extension inside Mail.app; the point identifier is com.apple.spotlight.index.",
+   "related": [
+    "mdworker_shared"
+   ],
+   "confidence": "high",
+   "sources": [
+    "info:/System/Applications/Mail.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "com-apple-notes-spotlightindexextension",
+   "match": {
+    "path": "/System/Applications/Notes.app/Contents/PlugIns/com.apple.Notes.SpotlightIndexExtension.appex/Contents/MacOS/com.apple.Notes.SpotlightIndexExtension"
+   },
+   "kind": "process",
+   "display_name": "com.apple.Notes.SpotlightIndexExtension",
+   "category": "search",
+   "one_liner": "Lets Spotlight index Notes.",
+   "what_it_does": "Spotlight index extension inside Notes.app; the point identifier is com.apple.spotlight.index.",
+   "related": [
+    "mdworker_shared"
+   ],
+   "confidence": "high",
+   "sources": [
+    "info:/System/Applications/Notes.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "fileproviderd",
+   "match": {
+    "path": [
+     "/System/Library/Frameworks/FileProvider.framework/Support/fileproviderd",
+     "/System/Library/PrivateFrameworks/FileProvider.framework/Support/fileproviderd"
+    ],
+    "launchd_label": "com.apple.FileProvider"
+   },
+   "kind": "process",
+   "display_name": "fileproviderd",
+   "category": "sync",
+   "one_liner": "Connects the Mac to cloud file services (iCloud Drive and other cloud folders in Finder).",
+   "what_it_does": "Its man page calls it part of File Coordination.",
+   "why_high": {
+    "disk": "Writes caches and downloads while syncing."
+   },
+   "related": [
+    "bird",
+    "filecoordinationd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:fileproviderd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.FileProvider.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "filecoordinationd",
+   "match": {
+    "path": "/usr/sbin/filecoordinationd",
+    "launchd_label": "com.apple.FileCoordination"
+   },
+   "kind": "process",
+   "display_name": "filecoordinationd",
+   "category": "storage",
+   "one_liner": "Coordinates access so several apps and sync services do not change one file at the same time.",
+   "what_it_does": "Its man page calls it system-wide file access coordination.",
+   "related": [
+    "fileproviderd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:filecoordinationd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.FileCoordination.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "com-apple-clouddocs-iclouddrivefileprovider",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/CloudDocs.framework/PlugIns/com.apple.CloudDocs.iCloudDriveFileProvider.appex/Contents/MacOS/com.apple.CloudDocs.iCloudDriveFileProvider"
+   },
+   "kind": "process",
+   "display_name": "com.apple.CloudDocs.iCloudDriveFileProvider",
+   "category": "sync",
+   "one_liner": "Shows iCloud Drive files in Finder.",
+   "what_it_does": "The iCloud Drive file provider extension (point identifier com.apple.fileprovider-nonui).",
+   "related": [
+    "bird",
+    "fileproviderd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "info:/System/Library/PrivateFrameworks/CloudDocs.framework/PlugIns/com.apple.CloudDocs.iCloudDriveFileProvider.appex/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "syncdefaultsd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/SyncedDefaults.framework/Support/syncdefaultsd",
+    "launchd_label": "com.apple.syncdefaultsd"
+   },
+   "kind": "process",
+   "display_name": "syncdefaultsd",
+   "category": "sync",
+   "one_liner": "Syncs small key-value settings between your devices through iCloud.",
+   "what_it_does": "Its man page names it for NSUbiquitousKeyValueStore, the iCloud key-value store.",
+   "related": [
+    "cloudd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:syncdefaultsd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.syncdefaultsd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "akd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/AuthKit.framework/Versions/A/Support/akd",
+    "launchd_label": "com.apple.akd"
+   },
+   "kind": "process",
+   "display_name": "akd",
+   "category": "accounts",
+   "one_liner": "Apple Account sign-in and authentication service (AuthKit).",
+   "what_it_does": "Role from its name (AuthKit daemon) and label; no man page.",
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.akd.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "accountsd",
+   "match": {
+    "path": "/System/Library/Frameworks/Accounts.framework/Versions/A/Support/accountsd",
+    "launchd_label": "com.apple.accountsd"
+   },
+   "kind": "process",
+   "display_name": "accountsd",
+   "category": "accounts",
+   "one_liner": "Stores and serves the accounts (iCloud, mail, calendars) set up on the Mac.",
+   "what_it_does": "Daemon of the Accounts framework; role from its framework and name.",
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.accountsd.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "amsaccountsd",
+   "match": {
+    "path": [
+     "/System/Library/PrivateFrameworks/AppleMediaServices.framework/Resources/amsaccountsd",
+     "/System/Library/PrivateFrameworks/AppleMediaServices.framework/Versions/A/Resources/amsaccountsd"
+    ],
+    "launchd_label": "com.apple.amsaccountsd"
+   },
+   "kind": "process",
+   "display_name": "amsaccountsd",
+   "category": "accounts",
+   "one_liner": "Apple Media Services account helper for Music, TV and the App Store.",
+   "what_it_does": "Role from its name and label; no man page.",
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.amsaccountsd.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "storeuid",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/CommerceKit.framework/Versions/A/Resources/storeuid.app/Contents/MacOS/storeuid",
+    "launchd_label": "com.apple.storeuid"
+   },
+   "kind": "process",
+   "display_name": "storeuid",
+   "category": "accounts",
+   "one_liner": "App Store and media-services user interface helper.",
+   "what_it_does": "Only its name and label (com.apple.storeuid) are known.",
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.storeuid.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "appstoreagent",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/AppStoreDaemon.framework/Support/appstoreagent",
+    "launchd_label": "com.apple.appstoreagent"
+   },
+   "kind": "process",
+   "display_name": "appstoreagent",
+   "category": "apps",
+   "one_liner": "App Store background agent: updates and purchases.",
+   "what_it_does": "Role from its name and label; no man page.",
+   "confidence": "medium",
+   "sources": [
+    "man:appstoreagent(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.appstoreagent.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "appstorecomponentsd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/AppStoreComponents.framework/Support/appstorecomponentsd",
+    "launchd_label": "com.apple.appstorecomponentsd"
+   },
+   "kind": "process",
+   "display_name": "appstorecomponentsd",
+   "category": "apps",
+   "one_liner": "App Store helper services.",
+   "what_it_does": "Role from its name and label; no man page.",
+   "related": [
+    "appstoreagent"
+   ],
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.appstorecomponentsd.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "commerce",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/CommerceKit.framework/Versions/A/Resources/commerce",
+    "launchd_label": "com.apple.commerce"
+   },
+   "kind": "process",
+   "display_name": "commerce",
+   "category": "apps",
+   "one_liner": "Handles purchases and licences for App Store and media content.",
+   "what_it_does": "Role from its label com.apple.commerce; no man page.",
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.commerce.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "fairplayd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/CoreFP.framework/Versions/A/fairplayd",
+    "launchd_label": "com.apple.fairplayd"
+   },
+   "kind": "process",
+   "display_name": "fairplayd",
+   "category": "security",
+   "one_liner": "FairPlay: checks licences for protected purchased media and apps.",
+   "what_it_does": "Role from its name (FairPlay is Apple's copy protection).",
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.fairplayd.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "mobileassetd",
+   "match": {
+    "path": "/usr/libexec/mobileassetd",
+    "launchd_label": "com.apple.mobileassetd"
+   },
+   "kind": "process",
+   "display_name": "mobileassetd",
+   "category": "system",
+   "one_liner": "Downloads and manages system assets such as dictionaries, language and AI models.",
+   "what_it_does": "Role from its name (MobileAsset framework) and keep-alive label; no man page.",
+   "why_high": {
+    "network": "Downloads assets in the background.",
+    "disk": "Writes the downloaded files."
+   },
+   "related": [
+    "assetsubscriptiond"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.mobileassetd.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "assetsubscriptiond",
+   "match": {
+    "path": "/usr/libexec/assetsubscriptiond",
+    "launchd_label": "com.apple.assetsubscriptiond"
+   },
+   "kind": "process",
+   "display_name": "assetsubscriptiond",
+   "category": "system",
+   "one_liner": "Starts downloads of files the system needs based on its current configuration.",
+   "what_it_does": "Its man page says it initiates downloads of required files based on the current system configuration.",
+   "related": [
+    "mobileassetd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:assetsubscriptiond(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.assetsubscriptiond.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "suhelperd",
+   "match": {
+    "path": "/System/Library/CoreServices/Software Update.app/Contents/Resources/suhelperd",
+    "launchd_label": "com.apple.suhelperd"
+   },
+   "kind": "process",
+   "display_name": "suhelperd",
+   "category": "system",
+   "one_liner": "Helper for softwareupdate with no user interface.",
+   "what_it_does": "Its man page calls it the helper daemon for softwareupdate.",
+   "related": [
+    "softwareupdated"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:suhelperd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.suhelperd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "backupd",
+   "match": {
+    "path": "/System/Library/CoreServices/TimeMachine/backupd",
+    "launchd_label": "com.apple.backupd"
+   },
+   "kind": "process",
+   "display_name": "backupd",
+   "category": "storage",
+   "one_liner": "Time Machine backup daemon.",
+   "what_it_does": "Its man page calls it the Time Machine backup daemon.",
+   "why_high": {
+    "disk": "Reads many files and writes the backup while a backup runs.",
+    "cpu": "Busy during a backup and when it prepares the list of changes.",
+    "network": "Used for backups to a network disk."
+   },
+   "related": [
+    "fseventsd",
+    "mbuseragent"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:backupd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.backupd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "mbuseragent",
+   "match": {
+    "path": "/System/Library/CoreServices/Setup Assistant.app/Contents/Resources/mbuseragent",
+    "launchd_label": "com.apple.mbuseragent"
+   },
+   "kind": "process",
+   "display_name": "mbuseragent",
+   "category": "storage",
+   "one_liner": "Helper for Setup Assistant (migration) and backup user interface.",
+   "what_it_does": "Its man page calls it a helper for the Setup Assistant application.",
+   "confidence": "high",
+   "sources": [
+    "man:mbuseragent(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.mbuseragent.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "revisiond",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/GenerationalStorage.framework/Versions/A/Support/revisiond",
+    "launchd_label": "com.apple.revisiond"
+   },
+   "kind": "process",
+   "display_name": "revisiond",
+   "category": "storage",
+   "one_liner": "Stores earlier versions of documents (Versions) so you can go back.",
+   "what_it_does": "Its man page calls it the storage manager for document revisions.",
+   "confidence": "high",
+   "sources": [
+    "man:revisiond(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.revisiond.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "containermanagerd",
+   "match": {
+    "path": "/usr/libexec/containermanagerd",
+    "launchd_label": "com.apple.containermanagerd"
+   },
+   "kind": "process",
+   "display_name": "containermanagerd",
+   "category": "storage",
+   "one_liner": "Manages the private folders (containers) of apps and plug-ins.",
+   "what_it_does": "Its man page calls it the application and plug-in containerization management daemon.",
+   "related": [
+    "containermanagerd_system"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:containermanagerd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.containermanagerd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "containermanagerd-system",
+   "match": {
+    "path": "/usr/libexec/containermanagerd_system",
+    "launchd_label": "com.apple.containermanagerd.system"
+   },
+   "kind": "process",
+   "display_name": "containermanagerd_system",
+   "category": "storage",
+   "one_liner": "System part of container management.",
+   "what_it_does": "Its man page calls it the system container directory management daemon.",
+   "related": [
+    "containermanagerd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:containermanagerd_system(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.containermanagerd.system.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "sharedfilelistd",
+   "match": {
+    "path": "/System/Library/CoreServices/sharedfilelistd",
+    "launchd_label": "com.apple.coreservices.sharedfilelistd"
+   },
+   "kind": "process",
+   "display_name": "sharedfilelistd",
+   "category": "storage",
+   "one_liner": "Keeps lists of file system items for features like recents and favourites.",
+   "what_it_does": "Its man page calls it the user agent that manages lists of file system items.",
+   "confidence": "high",
+   "sources": [
+    "man:sharedfilelistd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.coreservices.sharedfilelistd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "diskimagesiod",
+   "match": {
+    "path": "/usr/libexec/diskimagesiod",
+    "launchd_label": "com.apple.diskimagesiod"
+   },
+   "kind": "process",
+   "display_name": "diskimagesiod",
+   "category": "storage",
+   "one_liner": "Reads and writes disk images such as .dmg files.",
+   "what_it_does": "Its man page says it handles I/O for disk images.",
+   "related": [
+    "diskimages-helper",
+    "hdiejectd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:diskimagesiod(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.diskimagesiod.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "diskimages-helper",
+   "match": {
+    "path": [
+     "/System/Library/PrivateFrameworks/DiskImages.framework/Resources/diskimages-helper",
+     "/System/Library/PrivateFrameworks/DiskImages.framework/Versions/A/Resources/diskimages-helper"
+    ]
+   },
+   "kind": "process",
+   "display_name": "diskimages-helper",
+   "category": "storage",
+   "one_liner": "Mounts disk images (.dmg) for your session.",
+   "what_it_does": "Helper from the DiskImages framework; role from its name and framework.",
+   "related": [
+    "diskimagesiod"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/DiskImages.framework/Resources/diskimages-helper"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "hdiejectd",
+   "match": {
+    "path": [
+     "/System/Library/PrivateFrameworks/DiskImages.framework/Resources/hdiejectd",
+     "/System/Library/PrivateFrameworks/DiskImages.framework/Versions/A/Resources/hdiejectd"
+    ],
+    "launchd_label": "com.apple.hdiejectd"
+   },
+   "kind": "process",
+   "display_name": "hdiejectd",
+   "category": "storage",
+   "one_liner": "Ejects disk images.",
+   "what_it_does": "Its man page calls it the disk image management daemon.",
+   "related": [
+    "diskimagesiod"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:hdiejectd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.hdiejectd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "useractivityd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/UserActivity.framework/Agents/useractivityd",
+    "launchd_label": "com.apple.coreservices.useractivityd"
+   },
+   "kind": "process",
+   "display_name": "useractivityd",
+   "category": "devices",
+   "one_liner": "Handoff: passes what you are doing in one app to another device.",
+   "what_it_does": "Role from its label com.apple.coreservices.useractivityd (user activity is the Handoff mechanism).",
+   "related": [
+    "rapportd",
+    "sharingd"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.coreservices.useractivityd.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "studentd",
+   "match": {
+    "path": "/usr/libexec/studentd",
+    "launchd_label": "com.apple.studentd"
+   },
+   "kind": "process",
+   "display_name": "studentd",
+   "category": "management",
+   "one_liner": "Classroom student agent.",
+   "what_it_does": "Its man page calls it Classroom's student control agent.",
+   "confidence": "high",
+   "sources": [
+    "man:studentd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.macos.studentd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "assessmentagent",
+   "match": {
+    "path": "/usr/libexec/assessmentagent",
+    "launchd_label": "com.apple.assessmentagent"
+   },
+   "kind": "process",
+   "display_name": "assessmentagent",
+   "category": "management",
+   "one_liner": "Coordinates Assessment Mode (a locked-down mode for tests).",
+   "what_it_does": "Its man page calls it Assessment Mode's coordination agent.",
+   "confidence": "high",
+   "sources": [
+    "man:assessmentagent(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.assessmentagent.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "dmd",
+   "match": {
+    "path": "/usr/libexec/dmd",
+    "launchd_label": "com.apple.dmd"
+   },
+   "kind": "process",
+   "display_name": "dmd",
+   "category": "management",
+   "one_liner": "Device management agent (MDM profiles and restrictions).",
+   "what_it_does": "Role from its name and label; the man page is only a stub.",
+   "confidence": "low",
+   "sources": [
+    "man:dmd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.dmd.agent.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "screentimeagent",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/ScreenTimeCore.framework/Versions/A/ScreenTimeAgent",
+    "launchd_label": "com.apple.ScreenTimeAgent"
+   },
+   "kind": "process",
+   "display_name": "ScreenTimeAgent",
+   "category": "management",
+   "one_liner": "Screen Time: tracks app use and applies limits.",
+   "what_it_does": "Its man page calls it the Screen Time agent.",
+   "confidence": "high",
+   "sources": [
+    "man:ScreenTimeAgent(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.ScreenTimeAgent.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "donotdisturbd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/DoNotDisturbServer.framework/Support/donotdisturbd",
+    "launchd_label": "com.apple.donotdisturbd"
+   },
+   "kind": "process",
+   "display_name": "donotdisturbd",
+   "category": "ui",
+   "one_liner": "Focus and Do Not Disturb.",
+   "what_it_does": "Its man page calls it the do not disturb daemon.",
+   "confidence": "high",
+   "sources": [
+    "man:donotdisturbd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.donotdisturbd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "statuskitagent",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/StatusKit.framework/StatusKitAgent",
+    "launchd_label": "com.apple.StatusKitAgent"
+   },
+   "kind": "process",
+   "display_name": "StatusKitAgent",
+   "category": "ui",
+   "one_liner": "Shares your availability status with contacts.",
+   "what_it_does": "Its man page names it the agent backing the StatusKit framework.",
+   "confidence": "high",
+   "sources": [
+    "man:StatusKitAgent(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.StatusKitAgent.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "chronod",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/ChronoCore.framework/Support/chronod",
+    "launchd_label": "com.apple.chronod"
+   },
+   "kind": "process",
+   "display_name": "chronod",
+   "category": "ui",
+   "one_liner": "Runs and refreshes desktop and Notification Center widgets (WidgetKit).",
+   "what_it_does": "Role from its name (Chrono is part of WidgetKit) and keep-alive label; no man page.",
+   "related": [
+    "widget-extension"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.chronod.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "passd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/PassKitCore.framework/passd",
+    "launchd_label": "com.apple.passd"
+   },
+   "kind": "process",
+   "display_name": "passd",
+   "category": "wallet",
+   "one_liner": "Apple Pay and Wallet daemon.",
+   "what_it_does": "Its man page calls it the Apple Pay and Wallet daemon.",
+   "confidence": "high",
+   "sources": [
+    "man:passd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.passd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "homed",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/HomeKitDaemon.framework/Support/homed",
+    "launchd_label": "com.apple.homed"
+   },
+   "kind": "process",
+   "display_name": "homed",
+   "category": "home",
+   "one_liner": "Home app and HomeKit services.",
+   "what_it_does": "Its man page calls it the home services daemon.",
+   "confidence": "high",
+   "sources": [
+    "man:homed(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.homed.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "calaccessd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/CalendarDaemon.framework/Support/calaccessd",
+    "launchd_label": "com.apple.calaccessd"
+   },
+   "kind": "process",
+   "display_name": "calaccessd",
+   "category": "apps",
+   "one_liner": "Gives apps access to calendar data.",
+   "what_it_does": "Its man page calls it the calendar data process.",
+   "confidence": "high",
+   "sources": [
+    "man:calaccessd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.calaccessd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "contactsd",
+   "match": {
+    "path": "/System/Library/Frameworks/Contacts.framework/Support/contactsd",
+    "launchd_label": "com.apple.contactsd"
+   },
+   "kind": "process",
+   "display_name": "contactsd",
+   "category": "apps",
+   "one_liner": "Gives apps access to your contacts.",
+   "what_it_does": "Its man page calls it the contactsd daemon.",
+   "confidence": "high",
+   "sources": [
+    "man:contactsd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.contactsd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "peopled",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/People.framework/peopled",
+    "launchd_label": "com.apple.peopled"
+   },
+   "kind": "process",
+   "display_name": "peopled",
+   "category": "apps",
+   "one_liner": "People and suggestions helper.",
+   "what_it_does": "Only name and label are known; detail unconfirmed.",
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.peopled.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "cmfsyncagent",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/CommunicationsFilter.framework/CMFSyncAgent",
+    "launchd_label": "com.apple.cmfsyncagent"
+   },
+   "kind": "process",
+   "display_name": "CMFSyncAgent",
+   "category": "sync",
+   "one_liner": "Syncs content-filter and message settings.",
+   "what_it_does": "Name and label only; purpose unconfirmed.",
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.cmfsyncagent.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "callhistorysynchelper",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/CallHistory.framework/Support/CallHistorySyncHelper",
+    "launchd_label": "com.apple.CallHistorySyncHelper"
+   },
+   "kind": "process",
+   "display_name": "CallHistorySyncHelper",
+   "category": "sync",
+   "one_liner": "Syncs call history between your devices.",
+   "what_it_does": "Role from its name and label.",
+   "related": [
+    "callservicesd"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.CallHistorySyncHelper.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "callservicesd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/TelephonyUtilities.framework/callservicesd",
+    "launchd_label": "com.apple.telephonyutilities.callservicesd"
+   },
+   "kind": "process",
+   "display_name": "callservicesd",
+   "category": "devices",
+   "one_liner": "Call server: lets the Mac make and receive phone and FaceTime calls.",
+   "what_it_does": "Its man page calls it the call server.",
+   "related": [
+    "CommCenter"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:callservicesd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.telephonyutilities.callservicesd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "commcenter",
+   "match": {
+    "path": "/System/Library/Frameworks/CoreTelephony.framework/Support/CommCenter",
+    "launchd_label": "com.apple.CommCenter"
+   },
+   "kind": "process",
+   "display_name": "CommCenter",
+   "category": "devices",
+   "one_liner": "Lets the Mac make and receive phone calls.",
+   "what_it_does": "Its man page says it provides the functionality to make and receive phone calls.",
+   "related": [
+    "callservicesd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:CommCenter(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.CommCenter-osx.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "identityservicesd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/IDS.framework/identityservicesd.app/Contents/MacOS/identityservicesd",
+    "launchd_label": "com.apple.identityservicesd"
+   },
+   "kind": "process",
+   "display_name": "identityservicesd",
+   "category": "devices",
+   "one_liner": "Registers this Mac for iMessage, FaceTime and other Apple services.",
+   "what_it_does": "Daemon of the IDS (Identity Services) framework; role from its framework and name.",
+   "related": [
+    "imagent",
+    "apsd"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.identityservicesd.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "imagent",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/IMCore.framework/imagent.app/Contents/MacOS/imagent",
+    "launchd_label": "com.apple.imagent"
+   },
+   "kind": "process",
+   "display_name": "imagent",
+   "category": "apps",
+   "one_liner": "Messages background agent that sends and receives iMessages.",
+   "what_it_does": "Part of the IMCore framework; role from its name and framework.",
+   "related": [
+    "identityservicesd",
+    "Messages"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.imagent.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "imautomatichistorydeletionagent",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/IMDPersistence.framework/IMAutomaticHistoryDeletionAgent.app/Contents/MacOS/IMAutomaticHistoryDeletionAgent",
+    "launchd_label": "com.apple.imautomatichistorydeletionagent"
+   },
+   "kind": "process",
+   "display_name": "IMAutomaticHistoryDeletionAgent",
+   "category": "apps",
+   "one_liner": "Deletes old Messages history according to your setting.",
+   "what_it_does": "Role from its name and label.",
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.imautomatichistorydeletionagent.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "apsd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/ApplePushService.framework/apsd",
+    "launchd_label": "com.apple.apsd"
+   },
+   "kind": "process",
+   "display_name": "apsd",
+   "category": "network",
+   "one_liner": "Receives Apple Push Notifications for apps and services.",
+   "what_it_does": "Its man page calls it the Apple Push Notification service daemon.",
+   "related": [
+    "identityservicesd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:apsd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.apsd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "locationd",
+   "match": {
+    "path": "/usr/libexec/locationd",
+    "launchd_label": "com.apple.locationd"
+   },
+   "kind": "process",
+   "display_name": "locationd",
+   "category": "location",
+   "one_liner": "Location Services: works out where the Mac is and tells permitted apps.",
+   "what_it_does": "Its man page calls it the location services daemon.",
+   "related": [
+    "CoreLocationAgent",
+    "routined"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:locationd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.locationd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "corelocationagent",
+   "match": {
+    "path": "/System/Library/CoreServices/CoreLocationAgent.app/Contents/MacOS/CoreLocationAgent",
+    "launchd_label": "com.apple.CoreLocationAgent"
+   },
+   "kind": "process",
+   "display_name": "CoreLocationAgent",
+   "category": "location",
+   "one_liner": "Shows the prompts that ask if an app may use your location.",
+   "what_it_does": "Its man page says it manages location authorization prompts.",
+   "related": [
+    "locationd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:CoreLocationAgent(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.CoreLocationAgent.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "routined",
+   "match": {
+    "path": "/usr/libexec/routined",
+    "launchd_label": "com.apple.routined"
+   },
+   "kind": "process",
+   "display_name": "routined",
+   "category": "location",
+   "one_liner": "Learns places you visit to give suggestions.",
+   "what_it_does": "Its man page says it learns the historical location patterns of a user.",
+   "related": [
+    "locationd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:routined(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.routined.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "searchpartyd",
+   "match": {
+    "path": "/usr/libexec/searchpartyd",
+    "launchd_label": "com.apple.icloud.searchpartyd"
+   },
+   "kind": "process",
+   "display_name": "searchpartyd",
+   "category": "location",
+   "one_liner": "Find My network: helps locate devices and items.",
+   "what_it_does": "Its man page calls it the searchparty daemon.",
+   "related": [
+    "searchpartyuseragent",
+    "findmylocateagent"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:searchpartyd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.icloud.searchpartyd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "searchpartyuseragent",
+   "match": {
+    "path": "/usr/libexec/searchpartyuseragent",
+    "launchd_label": "com.apple.icloud.searchpartyuseragent"
+   },
+   "kind": "process",
+   "display_name": "searchpartyuseragent",
+   "category": "location",
+   "one_liner": "Per-user Find My network agent.",
+   "what_it_does": "Its man page calls it the searchparty user agent.",
+   "related": [
+    "searchpartyd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:searchpartyuseragent(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.icloud.searchpartyuseragent.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "findmylocateagent",
+   "match": {
+    "path": "/usr/libexec/findmylocateagent",
+    "launchd_label": "com.apple.findmy.findmylocateagent"
+   },
+   "kind": "process",
+   "display_name": "findmylocateagent",
+   "category": "location",
+   "one_liner": "Find My user agent.",
+   "what_it_does": "Its man page calls it the user agent for the Find My subsystem.",
+   "related": [
+    "searchpartyd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:findmylocateagent(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.findmy.findmylocateagent.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "mapspushd",
+   "match": {
+    "path": "/System/Library/CoreServices/mapspushd",
+    "launchd_label": "com.apple.Maps.mapspushd"
+   },
+   "kind": "process",
+   "display_name": "mapspushd",
+   "category": "apps",
+   "one_liner": "Maps application services daemon.",
+   "what_it_does": "Its man page calls it the Maps application services daemon.",
+   "related": [
+    "Maps"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:mapspushd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.Maps.pushdaemon.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "mapssyncd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/MapsSync.framework/mapssyncd",
+    "launchd_label": "com.apple.Maps.mapssyncd"
+   },
+   "kind": "process",
+   "display_name": "mapssyncd",
+   "category": "apps",
+   "one_liner": "Syncs Maps data between your devices.",
+   "what_it_does": "Role from its name and label; the man page is only a stub.",
+   "related": [
+    "Maps"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "man:mapssyncd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.Maps.mapssyncd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "destinationd",
+   "match": {
+    "path": "/System/Library/CoreServices/destinationd",
+    "launchd_label": "com.apple.maps.destinationd"
+   },
+   "kind": "process",
+   "display_name": "destinationd",
+   "category": "apps",
+   "one_liner": "Maps destination suggestions.",
+   "what_it_does": "Role from its label com.apple.maps.destinationd.",
+   "related": [
+    "Maps"
+   ],
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.maps.destinationd.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "watchlistd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/WatchListKit.framework/Support/watchlistd",
+    "launchd_label": "com.apple.watchlistd"
+   },
+   "kind": "process",
+   "display_name": "watchlistd",
+   "category": "apps",
+   "one_liner": "TV app watchlist and Up Next.",
+   "what_it_does": "Role from its name and label; man page is a stub.",
+   "confidence": "low",
+   "sources": [
+    "man:watchlistd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.watchlistd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "photolibraryd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/PhotoLibraryServices.framework/Versions/A/Support/photolibraryd",
+    "launchd_label": "com.apple.photolibraryd"
+   },
+   "kind": "process",
+   "display_name": "photolibraryd",
+   "category": "photos",
+   "one_liner": "Manages the Photos library database and syncing with iCloud Photos.",
+   "what_it_does": "Its man page calls it the macOS photo library agent.",
+   "why_high": {
+    "cpu": "Busy after importing many photos or when iCloud Photos syncs a large library.",
+    "disk": "Reads and writes the Photos library."
+   },
+   "related": [
+    "photoanalysisd",
+    "mediaanalysisd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:photolibraryd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.photolibraryd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "mediaanalysisd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd",
+    "launchd_label": "com.apple.mediaanalysisd"
+   },
+   "kind": "process",
+   "display_name": "mediaanalysisd",
+   "category": "photos",
+   "one_liner": "Analyses photos and videos on the Mac (faces, scenes, text) for search and features.",
+   "what_it_does": "The media analysis daemon of the Photos family; role from its name, label and neighbours (no man page).",
+   "why_high": {
+    "cpu": "Heavy while it works through a large library, usually when the Mac is idle and on power.",
+    "energy": "High while analysing."
+   },
+   "related": [
+    "photoanalysisd",
+    "photolibraryd"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.mediaanalysisd.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "lskdd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/CoreLSKD.framework/Versions/A/lskdd",
+    "launchd_label": "com.apple.lskdd"
+   },
+   "kind": "process",
+   "display_name": "lskdd",
+   "category": "system",
+   "one_liner": "Background helper whose purpose is not documented.",
+   "what_it_does": "Only its name and label (com.apple.lskdd) are known.",
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.lskdd.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "uikitsystem",
+   "match": {
+    "path": "/System/Library/CoreServices/UIKitSystem.app/Contents/MacOS/UIKitSystem",
+    "launchd_label": "com.apple.uikitsystemapp"
+   },
+   "kind": "process",
+   "display_name": "UIKitSystem",
+   "category": "system",
+   "one_liner": "Hosts UIKit-based system interface (iOS-style) on the Mac.",
+   "what_it_does": "Label com.apple.uikitsystemapp. Role inferred from the name.",
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.uikitsystemapp.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "oahd",
+   "match": {
+    "path": "/usr/libexec/rosetta/oahd",
+    "launchd_label": "com.apple.oahd"
+   },
+   "kind": "process",
+   "display_name": "oahd",
+   "category": "system",
+   "one_liner": "Rosetta: translates Intel apps so they run on Apple silicon.",
+   "what_it_does": "Role from its label com.apple.oahd; Rosetta is Apple's Intel-to-Apple-silicon translation.",
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.oahd.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "cvmserver",
+   "match": {
+    "path": "/System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/CVMServer",
+    "launchd_label": "com.apple.cvmsServ"
+   },
+   "kind": "process",
+   "display_name": "CVMServer",
+   "category": "system",
+   "one_liner": "Core Virtual Machine server: compiles graphics and compute code for apps.",
+   "what_it_does": "Its man page calls it the Mac OS X Core Virtual Machine Server.",
+   "confidence": "high",
+   "sources": [
+    "man:CVMServer(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.cvmsServ.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "corercd",
+   "match": {
+    "path": "/usr/libexec/corercd",
+    "launchd_label": "com.apple.corercd"
+   },
+   "kind": "process",
+   "display_name": "corercd",
+   "category": "system",
+   "one_liner": "Background helper of the CoreRC family.",
+   "what_it_does": "Only name and label (com.apple.corercd) are known.",
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.corercd.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "systemstatusd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/SystemStatusServer.framework/Support/systemstatusd",
+    "launchd_label": "com.apple.systemstatusd"
+   },
+   "kind": "process",
+   "display_name": "systemstatusd",
+   "category": "ui",
+   "one_liner": "Provides system status (such as menu bar indicators) to the interface.",
+   "what_it_does": "Role from its name and App priority launchd job.",
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.systemstatusd.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "analyticsd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/CoreAnalytics.framework/Support/analyticsd",
+    "launchd_label": "com.apple.analyticsd"
+   },
+   "kind": "process",
+   "display_name": "analyticsd",
+   "category": "analytics",
+   "one_liner": "Collects diagnostics and usage data.",
+   "what_it_does": "Its man page calls it Diagnostics and Usage.",
+   "related": [
+    "analyticsagent",
+    "SubmitDiagInfo"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:analyticsd(1)",
+    "plist:/System/Library/LaunchDaemons/com.apple.analyticsd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "analyticsagent",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/CoreAnalytics.framework/Support/analyticsagent",
+    "launchd_label": "com.apple.analyticsagent"
+   },
+   "kind": "process",
+   "display_name": "analyticsagent",
+   "category": "analytics",
+   "one_liner": "Per-user diagnostics and usage agent.",
+   "what_it_does": "Its man page calls it Diagnostics and Usage.",
+   "confidence": "high",
+   "sources": [
+    "man:analyticsagent(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.analyticsagent.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "inputanalyticsd",
+   "match": {
+    "path": "/usr/libexec/inputanalyticsd",
+    "launchd_label": "com.apple.inputanalyticsd"
+   },
+   "kind": "process",
+   "display_name": "inputanalyticsd",
+   "category": "analytics",
+   "one_liner": "Diagnostics and usage for text input.",
+   "what_it_does": "Its man page calls it User Input Diagnostics and Usage.",
+   "confidence": "high",
+   "sources": [
+    "man:inputanalyticsd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.inputanalyticsd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "geoanalyticsd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/GeoAnalytics.framework/geoanalyticsd",
+    "launchd_label": "com.apple.geoanalyticsd"
+   },
+   "kind": "process",
+   "display_name": "geoanalyticsd",
+   "category": "analytics",
+   "one_liner": "Diagnostics for location and map services.",
+   "what_it_does": "Role from its name and label.",
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.geoanalyticsd.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "rtcreportingd",
+   "match": {
+    "path": "/usr/libexec/rtcreportingd",
+    "launchd_label": "com.apple.rtcreportingd"
+   },
+   "kind": "process",
+   "display_name": "rtcreportingd",
+   "category": "analytics",
+   "one_liner": "Reports diagnostics for audio and video calls.",
+   "what_it_does": "Its man page calls it Diagnostics and Usage Reporting.",
+   "confidence": "high",
+   "sources": [
+    "man:rtcreportingd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.rtcreportingd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "adid",
+   "match": {
+    "path": [
+     "/System/Library/PrivateFrameworks/CoreADI.framework/Versions/A/adid",
+     "/System/Library/PrivateFrameworks/CoreADI.framework/adid"
+    ],
+    "launchd_label": "com.apple.adid"
+   },
+   "kind": "process",
+   "display_name": "adid",
+   "category": "analytics",
+   "one_liner": "Advertising identifier service.",
+   "what_it_does": "Role from its name and label.",
+   "confidence": "medium",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.adid.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "submitdiaginfo",
+   "match": {
+    "path": "/System/Library/CoreServices/SubmitDiagInfo",
+    "launchd_label": "com.apple.SubmitDiagInfo"
+   },
+   "kind": "process",
+   "display_name": "SubmitDiagInfo",
+   "category": "analytics",
+   "one_liner": "Sends diagnostic information to Apple.",
+   "what_it_does": "Its man page says it sends diagnostic information to Apple.",
+   "related": [
+    "analyticsd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:SubmitDiagInfo(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.SubmitDiagInfo.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "diagnostics-agent",
+   "match": {
+    "path": "/System/Library/CoreServices/diagnostics_agent",
+    "launchd_label": "com.apple.diagnostics_agent"
+   },
+   "kind": "process",
+   "display_name": "diagnostics_agent",
+   "category": "analytics",
+   "one_liner": "Triggers log submission.",
+   "what_it_does": "Its man page says it triggers log submission.",
+   "confidence": "high",
+   "sources": [
+    "man:diagnostics_agent(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.diagnostics_agent.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "reportcrash",
+   "match": {
+    "path": "/System/Library/CoreServices/ReportCrash",
+    "launchd_label": "com.apple.ReportCrash.Root"
+   },
+   "kind": "process",
+   "display_name": "ReportCrash",
+   "category": "analytics",
+   "one_liner": "Writes crash reports when an app or process crashes.",
+   "what_it_does": "Its man page says it generates crash reports.",
+   "why_high": {
+    "cpu": "Busy for a moment after a crash, especially a large process, while it writes the report.",
+    "disk": "Writes the crash report."
+   },
+   "confidence": "high",
+   "sources": [
+    "man:ReportCrash(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.ReportCrash.Root.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "crashreportersupporthelper",
+   "match": {
+    "path": "/System/Library/CoreServices/CrashReporterSupportHelper",
+    "launchd_label": "com.apple.CrashReporterSupportHelper"
+   },
+   "kind": "process",
+   "display_name": "CrashReporterSupportHelper",
+   "category": "analytics",
+   "one_liner": "Supports the crash reporter.",
+   "what_it_does": "Its man page says it provides functionality in support of CrashReporterSupport.",
+   "related": [
+    "ReportCrash"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:CrashReporterSupportHelper(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.CrashReporterSupportHelper.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "osanalyticshelper",
+   "match": {
+    "path": "/System/Library/CoreServices/osanalyticshelper",
+    "launchd_label": "com.apple.osanalytics.osanalyticshelper"
+   },
+   "kind": "process",
+   "display_name": "osanalyticshelper",
+   "category": "analytics",
+   "one_liner": "Helper for analytics and diagnostics.",
+   "what_it_does": "Its man page calls it the helper process for analytics and diagnostics.",
+   "confidence": "high",
+   "sources": [
+    "man:osanalyticshelper(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.osanalytics.osanalyticshelper.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "corecaptured",
+   "match": {
+    "path": "/usr/libexec/corecaptured",
+    "launchd_label": "com.apple.corecaptured"
+   },
+   "kind": "process",
+   "display_name": "corecaptured",
+   "category": "analytics",
+   "one_liner": "Captures diagnostic data from the system's networking and other subsystems.",
+   "what_it_does": "Its man page calls it the corecaptured daemon.",
+   "confidence": "medium",
+   "sources": [
+    "man:corecaptured(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.corecaptured.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "coresymbolicationd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/CoreSymbolication.framework/coresymbolicationd",
+    "launchd_label": "com.apple.coresymbolicationd"
+   },
+   "kind": "process",
+   "display_name": "coresymbolicationd",
+   "category": "analytics",
+   "one_liner": "Manages the cache of debug symbols.",
+   "what_it_does": "Its man page says it manages the debug symbols cache.",
+   "confidence": "high",
+   "sources": [
+    "man:coresymbolicationd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.coresymbolicationd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "feedbackd",
+   "match": {
+    "path": "/usr/libexec/feedbackd",
+    "launchd_label": "com.apple.feedbackd"
+   },
+   "kind": "process",
+   "display_name": "feedbackd",
+   "category": "analytics",
+   "one_liner": "Gathers feedback in the background.",
+   "what_it_does": "Its man page calls it a background daemon for feedback gathering.",
+   "confidence": "high",
+   "sources": [
+    "man:feedbackd(8)",
+    "plist:/System/Library/LaunchAgents/com.apple.feedbackd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "cloudtelemetryservice",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/CloudTelemetry.framework/Versions/A/XPCServices/CloudTelemetryService.xpc/Contents/MacOS/CloudTelemetryService"
+   },
+   "kind": "process",
+   "display_name": "CloudTelemetryService",
+   "category": "analytics",
+   "one_liner": "Collects telemetry for cloud services.",
+   "what_it_does": "XPC service inside CloudTelemetry.framework; role from its name.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/CloudTelemetry.framework/Versions/A/XPCServices/CloudTelemetryService.xpc/Contents/MacOS/CloudTelemetryService"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "appleintelligencereportingprocessingservice",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/AppleIntelligenceReportingProcessing.framework/Versions/A/XPCServices/AppleIntelligenceReportingProcessingService.xpc/Contents/MacOS/AppleIntelligenceReportingProcessingService"
+   },
+   "kind": "process",
+   "display_name": "AppleIntelligenceReportingProcessingService",
+   "category": "analytics",
+   "one_liner": "Processes Apple Intelligence reporting.",
+   "what_it_does": "XPC service in an Apple Intelligence reporting framework; role from its name.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/AppleIntelligenceReportingProcessing.framework/Versions/A/XPCServices/AppleIntelligenceReportingProcessingService.xpc/Contents/MacOS/AppleIntelligenceReportingProcessingService"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  }
+ ]
+}

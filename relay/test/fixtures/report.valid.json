@@ -1,0 +1,18 @@
+{
+  "appVersion": "0.9.0",
+  "build": 12,
+  "macOS": "26.1",
+  "model": "Mac15,6",
+  "chip": "m3",
+  "cpuP": 8,
+  "cpuE": 4,
+  "gpuCores": 10,
+  "hasBattery": true,
+  "fanCount": 0,
+  "missingSensors": ["fans"],
+  "kind": "crash",
+  "signature": "3f9a1c0be27d4a6f91c2d8e45b7a0f13",
+  "frames": [["6F2C0A1B-7D3E-4C55-9B1A-2E8F4D6A3C70", 184320]],
+  "installId": "b1d6e3f2-5c8a-4f0e-9a37-c4d2e8b1a6f5",
+  "timestamp": 1797900000
+}

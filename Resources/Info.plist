@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key><string>io.github.bentzi259.lucid</string>
+	<key>CFBundleExecutable</key><string>Lucid</string>
+	<key>CFBundleName</key><string>Lucid</string>
+	<key>CFBundleDisplayName</key><string>Lucid</string>
+	<key>CFBundlePackageType</key><string>APPL</string>
+	<key>CFBundleIconFile</key><string>AppIcon</string>
+	<key>CFBundleIconName</key><string>AppIcon</string>
+	<key>CFBundleShortVersionString</key><string>0.9.0</string>
+	<key>CFBundleVersion</key><string>1</string>
+	<key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
+	<key>NSHumanReadableCopyright</key><string>Copyright © 2026 bentzi259 and Lucid contributors. MIT License.</string>
+	<key>LSMinimumSystemVersion</key><string>26.0</string>
+	<!-- Apple silicon only: no x86_64 slice is built, so an Intel Mac gets macOS's own "not supported on this type of Mac" refusal. -->
+	<key>LSArchitecturePriority</key><array><string>arm64</string></array>
+	<key>NSPrincipalClass</key><string>NSApplication</string>
+	<key>NSHighResolutionCapable</key><true/>
+</dict>
+</plist>

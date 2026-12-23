@@ -1,0 +1,1584 @@
+{
+ "schema_version": 1,
+ "verified_on": {
+  "macos": "26.5 (25F71)",
+  "date": "2026-12-15"
+ },
+ "note": "Own wording. See docs/KB.md for the schema, matching rules and sources policy.",
+ "entries": [
+  {
+   "id": "tool-volta-shim",
+   "match": {
+    "path_regex": "/\\.volta/bin/volta-shim$",
+    "comm": "volta-shim"
+   },
+   "kind": "process",
+   "display_name": "volta-shim",
+   "category": "dev",
+   "one_liner": "Volta's launcher: sits in front of node, npm and other tools and starts the right version for the project.",
+   "what_it_does": "Volta is a manager for JavaScript tool versions. When you run node or npm through it, volta-shim picks the version the project asks for and starts that tool, so you see one shim process for each running tool.",
+   "related": [
+    "tool-node"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "path:~/.volta/bin/volta-shim"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "assetcache",
+   "match": {
+    "path": "/usr/libexec/AssetCache/AssetCache"
+   },
+   "kind": "process",
+   "display_name": "AssetCache",
+   "category": "network",
+   "one_liner": "Content Caching: stores Apple downloads and iCloud data so other devices on the network get them faster.",
+   "what_it_does": "Its man page calls it the caching service. It only runs when Content Caching is turned on in System Settings.",
+   "why_high": {
+    "disk": "Writes the cached content.",
+    "network": "Serves cached downloads to other devices and fetches new content from Apple."
+   },
+   "confidence": "high",
+   "sources": [
+    "man:AssetCache(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "applecredentialmanagerdaemon",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/AppleCredentialManager.framework/AppleCredentialManagerDaemon"
+   },
+   "kind": "process",
+   "display_name": "AppleCredentialManagerDaemon",
+   "category": "security",
+   "one_liner": "Manages credentials for Apple services on this Mac.",
+   "what_it_does": "A daemon of the AppleCredentialManager framework. No man page, so the detail is unconfirmed.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/AppleCredentialManager.framework/AppleCredentialManagerDaemon"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "coreservicesuiagent",
+   "match": {
+    "path": "/System/Library/CoreServices/CoreServicesUIAgent.app/Contents/MacOS/CoreServicesUIAgent",
+    "launchd_label": "com.apple.coreservices.uiagent"
+   },
+   "kind": "process",
+   "display_name": "CoreServicesUIAgent",
+   "category": "ui",
+   "one_liner": "Shows system dialogs for Core Services, such as prompts about opening downloaded files.",
+   "what_it_does": "User-interface agent for CoreServices; role from its name and label.",
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchAgents/com.apple.coreservices.uiagent.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "gamepolicyagent",
+   "match": {
+    "path": "/usr/libexec/GamePolicyAgent"
+   },
+   "kind": "process",
+   "display_name": "GamePolicyAgent",
+   "category": "system",
+   "one_liner": "Per-user helper of gamepolicyd: manages game-mode interface elements.",
+   "what_it_does": "Its man page says it assists gamepolicyd in optimizing system performance for running game processes and manages UI elements.",
+   "related": [
+    "gamepolicyd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:GamePolicyAgent(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "managedsettingsagent",
+   "match": {
+    "path": "/System/Library/Frameworks/ManagedSettings.framework/Versions/A/ManagedSettingsAgent"
+   },
+   "kind": "process",
+   "display_name": "ManagedSettingsAgent",
+   "category": "management",
+   "one_liner": "Applies managed settings and Screen Time restrictions.",
+   "what_it_does": "Its man page names it the Managed Settings Agent.",
+   "related": [
+    "ScreenTimeAgent"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "man:ManagedSettingsAgent(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "scopedbookmarkagent",
+   "match": {
+    "path": "/System/Library/CoreServices/ScopedBookmarkAgent"
+   },
+   "kind": "process",
+   "display_name": "ScopedBookmarkAgent",
+   "category": "storage",
+   "one_liner": "Keeps access to files you chose for sandboxed apps (security-scoped bookmarks).",
+   "what_it_does": "Role from its name; the man page has no description. Sandboxed apps use scoped bookmarks to keep permission to a file or folder you picked.",
+   "confidence": "low",
+   "sources": [
+    "man:ScopedBookmarkAgent(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "usagetrackingagent",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/UsageTracking.framework/Versions/A/UsageTrackingAgent"
+   },
+   "kind": "process",
+   "display_name": "UsageTrackingAgent",
+   "category": "analytics",
+   "one_liner": "Tracks app usage on this Mac.",
+   "what_it_does": "Its man page names it the Usage Tracking Agent.",
+   "confidence": "medium",
+   "sources": [
+    "man:UsageTrackingAgent(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "adprivacyd",
+   "match": {
+    "path": "/usr/libexec/adprivacyd"
+   },
+   "kind": "process",
+   "display_name": "adprivacyd",
+   "category": "analytics",
+   "one_liner": "Advertising privacy services.",
+   "what_it_does": "Its man page calls it the advertising privacy services daemon.",
+   "confidence": "high",
+   "sources": [
+    "man:adprivacyd(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "amsengagementd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/AppleMediaServicesUI.framework/amsengagementd"
+   },
+   "kind": "process",
+   "display_name": "amsengagementd",
+   "category": "accounts",
+   "one_liner": "Apple Media Services engagement helper.",
+   "what_it_does": "Role from its name and framework (AppleMediaServicesUI); no man page.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/AppleMediaServicesUI.framework/amsengagementd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "appplaceholdersyncd",
+   "match": {
+    "path": "/System/Library/CoreServices/appplaceholdersyncd"
+   },
+   "kind": "process",
+   "display_name": "appplaceholdersyncd",
+   "category": "sync",
+   "one_liner": "Syncs app information between your devices.",
+   "what_it_does": "Its man page says it is the agent that syncs app info between devices.",
+   "confidence": "high",
+   "sources": [
+    "man:appplaceholdersyncd(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "axassetsd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/AXAssetLoader.framework/Support/axassetsd"
+   },
+   "kind": "process",
+   "display_name": "axassetsd",
+   "category": "accessibility",
+   "one_liner": "Downloads accessibility assets such as voices.",
+   "what_it_does": "Role from its name and framework (AXAssetLoader); no man page.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/AXAssetLoader.framework/Support/axassetsd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "backgroundtaskmanagementd",
+   "match": {
+    "path": [
+     "/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Resources/backgroundtaskmanagementd",
+     "/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Versions/A/Resources/backgroundtaskmanagementd"
+    ],
+    "launchd_label": "com.apple.backgroundtaskmanagementd"
+   },
+   "kind": "process",
+   "display_name": "backgroundtaskmanagementd",
+   "category": "system",
+   "one_liner": "Manages background tasks and Login Items, including the list in System Settings.",
+   "what_it_does": "Its man page calls it the daemon that manages policy for background task processes and login items.",
+   "related": [
+    "smd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:backgroundtaskmanagementd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.backgroundtaskmanagementd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "backupd-helper",
+   "match": {
+    "path": "/System/Library/CoreServices/TimeMachine/backupd-helper"
+   },
+   "kind": "process",
+   "display_name": "backupd-helper",
+   "category": "storage",
+   "one_liner": "Helper of the Time Machine backup daemon.",
+   "what_it_does": "Its man page calls it the Time Machine backup daemon helper.",
+   "related": [
+    "backupd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:backupd-helper(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "centaurid",
+   "match": {
+    "path": "/usr/libexec/centaurid"
+   },
+   "kind": "process",
+   "display_name": "centaurid",
+   "category": "system",
+   "one_liner": "Background service whose purpose is not documented.",
+   "what_it_does": "Only its name is known; no man page.",
+   "confidence": "low",
+   "sources": [
+    "path:/usr/libexec/centaurid"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cloudphotod",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/CloudPhotoLibrary.framework/Versions/A/Support/cloudphotod"
+   },
+   "kind": "process",
+   "display_name": "cloudphotod",
+   "category": "photos",
+   "one_liner": "iCloud Photos: syncs the photo library with iCloud.",
+   "what_it_does": "Its man page calls it the macOS iCloud Photos agent.",
+   "why_high": {
+    "network": "Uploads and downloads photos and videos.",
+    "cpu": "Busy while it syncs a large library or after turning iCloud Photos on."
+   },
+   "related": [
+    "photolibraryd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:cloudphotod(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "com-apple-ifdreader",
+   "match": {
+    "path": "/System/Library/CryptoTokenKit/com.apple.ifdreader.slotd/Contents/MacOS/com.apple.ifdreader"
+   },
+   "kind": "process",
+   "display_name": "com.apple.ifdreader",
+   "category": "security",
+   "one_liner": "Smart card reader support.",
+   "what_it_does": "Its man page calls it the SmartCard reader daemon.",
+   "related": [
+    "ctkd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:com.apple.ifdreader(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "com-apple-quicklook-thumbnailsagent",
+   "match": {
+    "path": "/System/Library/Frameworks/QuickLookThumbnailing.framework/Support/com.apple.quicklook.ThumbnailsAgent"
+   },
+   "kind": "process",
+   "display_name": "com.apple.quicklook.ThumbnailsAgent",
+   "category": "ui",
+   "one_liner": "Makes the thumbnails and previews you see in Finder and other apps.",
+   "what_it_does": "Role from its name and framework (QuickLookThumbnailing); no man page.",
+   "why_high": {
+    "cpu": "Busy while Finder shows a folder of many images, videos or documents for the first time."
+   },
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/Frameworks/QuickLookThumbnailing.framework/Support/com.apple.quicklook.ThumbnailsAgent"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "countryd",
+   "match": {
+    "path": "/usr/libexec/countryd"
+   },
+   "kind": "process",
+   "display_name": "countryd",
+   "category": "system",
+   "one_liner": "Works out the current country for regulatory settings.",
+   "what_it_does": "Its man page says it listens for country-level information and makes it available to users of RegulatoryDomain.framework.",
+   "confidence": "high",
+   "sources": [
+    "man:countryd(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "dataaccessd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/DataAccess.framework/Support/dataaccessd"
+   },
+   "kind": "process",
+   "display_name": "dataaccessd",
+   "category": "sync",
+   "one_liner": "Syncs calendars and similar accounts (Exchange, Google, CalDAV).",
+   "what_it_does": "Its man page calls it the calendar sync process.",
+   "confidence": "high",
+   "sources": [
+    "man:dataaccessd(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "deleted",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/CacheDelete.framework/deleted"
+   },
+   "kind": "process",
+   "display_name": "deleted",
+   "category": "storage",
+   "one_liner": "Frees purgeable disk space and manages caches when storage is low.",
+   "what_it_does": "Its man page calls it the purgeable space and cache management daemon.",
+   "why_high": {
+    "disk": "Busy while it clears caches to make room."
+   },
+   "related": [
+    "deleted_helper"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:deleted(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "deleted-helper",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/CacheDelete.framework/deleted_helper"
+   },
+   "kind": "process",
+   "display_name": "deleted_helper",
+   "category": "storage",
+   "one_liner": "Helper of the purgeable-space daemon.",
+   "what_it_does": "Part of the cache delete system next to deleted.",
+   "related": [
+    "deleted"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/CacheDelete.framework/deleted_helper"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "ecosystemanalyticsd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/EcosystemAnalytics.framework/Support/ecosystemanalyticsd"
+   },
+   "kind": "process",
+   "display_name": "ecosystemanalyticsd",
+   "category": "analytics",
+   "one_liner": "Analyses which frameworks and APIs third-party apps use.",
+   "what_it_does": "Its man page says it analyzes which frameworks and APIs are used by third-party applications.",
+   "confidence": "high",
+   "sources": [
+    "man:ecosystemanalyticsd(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "ecosystemd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/Ecosystem.framework/Support/ecosystemd"
+   },
+   "kind": "process",
+   "display_name": "ecosystemd",
+   "category": "system",
+   "one_liner": "Collects information on targeted events and triggers responses within the system.",
+   "what_it_does": "Its man page describes it that way.",
+   "confidence": "high",
+   "sources": [
+    "man:ecosystemd(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "familycircled",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/FamilyCircle.framework/Versions/A/Resources/familycircled"
+   },
+   "kind": "process",
+   "display_name": "familycircled",
+   "category": "accounts",
+   "one_liner": "Family Sharing: keeps your family group in step.",
+   "what_it_does": "Role from its name and framework (FamilyCircle); no man page.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/FamilyCircle.framework/Versions/A/Resources/familycircled"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "findmybeaconingd",
+   "match": {
+    "path": "/usr/libexec/findmybeaconingd"
+   },
+   "kind": "process",
+   "display_name": "findmybeaconingd",
+   "category": "location",
+   "one_liner": "Lets this Mac act as a Find My beacon so it can be located.",
+   "what_it_does": "Its man page says it manages local Mac Find My beaconing.",
+   "related": [
+    "searchpartyd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:findmybeaconingd(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "findmydevice-user-agent",
+   "match": {
+    "path": "/usr/libexec/findmydevice-user-agent"
+   },
+   "kind": "process",
+   "display_name": "findmydevice-user-agent",
+   "category": "location",
+   "one_liner": "Find My Mac: per-user agent.",
+   "what_it_does": "Its man page calls it the Find My Mac user agent.",
+   "related": [
+    "findmydeviced"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:findmydevice-user-agent(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "findmydeviced",
+   "match": {
+    "path": "/usr/libexec/findmydeviced"
+   },
+   "kind": "process",
+   "display_name": "findmydeviced",
+   "category": "location",
+   "one_liner": "Find My Mac daemon.",
+   "what_it_does": "Its man page calls it the Find My Mac daemon.",
+   "related": [
+    "findmydevice-user-agent"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:findmydeviced(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "fskitd",
+   "match": {
+    "path": "/usr/libexec/fskitd"
+   },
+   "kind": "process",
+   "display_name": "fskitd",
+   "category": "storage",
+   "one_liner": "Mounts file systems provided by FSKit extensions.",
+   "what_it_does": "Its man page calls it the FSKit mount manager and mount support.",
+   "confidence": "high",
+   "sources": [
+    "man:fskitd(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "geodmachservicebridge",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/GeoServices.framework/geodMachServiceBridge"
+   },
+   "kind": "process",
+   "display_name": "geodMachServiceBridge",
+   "category": "location",
+   "one_liner": "Bridge to the GeoServices (maps) daemon.",
+   "what_it_does": "Part of GeoServices.framework; role from its name.",
+   "related": [
+    "com.apple.geod"
+   ],
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/GeoServices.framework/geodMachServiceBridge"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "com-apple-geod",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/GeoServices.framework/Versions/A/XPCServices/com.apple.geod.xpc/Contents/MacOS/com.apple.geod"
+   },
+   "kind": "process",
+   "display_name": "com.apple.geod",
+   "category": "location",
+   "one_liner": "Map data and location lookups for apps (GeoServices).",
+   "what_it_does": "XPC service of the GeoServices framework, used by Maps and location features. Role from its framework; no man page.",
+   "confidence": "medium",
+   "sources": [
+    "info:/System/Library/PrivateFrameworks/GeoServices.framework/Versions/A/XPCServices/com.apple.geod.xpc/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "iconservicesd",
+   "match": {
+    "path": "/System/Library/CoreServices/iconservicesd"
+   },
+   "kind": "process",
+   "display_name": "iconservicesd",
+   "category": "ui",
+   "one_liner": "Manages the shared icon cache.",
+   "what_it_does": "Its man page says it is responsible for managing the shared icon cache.",
+   "related": [
+    "iconservicesagent"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:iconservicesd(1)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "installd",
+   "match": {
+    "path": [
+     "/System/Library/PrivateFrameworks/PackageKit.framework/Resources/installd",
+     "/System/Library/PrivateFrameworks/PackageKit.framework/Versions/A/Resources/installd"
+    ]
+   },
+   "kind": "process",
+   "display_name": "installd",
+   "category": "updater",
+   "one_liner": "Installs apps and packages.",
+   "what_it_does": "Its man page calls it the macOS software installation daemon.",
+   "related": [
+    "system_installd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:installd(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "system-installd",
+   "match": {
+    "path": [
+     "/System/Library/PrivateFrameworks/PackageKit.framework/Resources/system_installd",
+     "/System/Library/PrivateFrameworks/PackageKit.framework/Versions/A/Resources/system_installd"
+    ]
+   },
+   "kind": "process",
+   "display_name": "system_installd",
+   "category": "updater",
+   "one_liner": "System-level installer daemon used for macOS software installs.",
+   "what_it_does": "Its man page calls it the macOS software installation daemon.",
+   "related": [
+    "installd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:system_installd(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "liquiddetectiond",
+   "match": {
+    "path": "/System/Library/CoreServices/liquiddetectiond.app/liquiddetectiond"
+   },
+   "kind": "process",
+   "display_name": "liquiddetectiond",
+   "category": "system",
+   "one_liner": "Detects liquid in the charging port and reduces corrosion.",
+   "what_it_does": "Its man page calls it the Liquid Detection and Corrosion Mitigation daemon.",
+   "confidence": "high",
+   "sources": [
+    "man:liquiddetectiond(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "liveactivitiesd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/SessionCore.framework/Support/liveactivitiesd"
+   },
+   "kind": "process",
+   "display_name": "liveactivitiesd",
+   "category": "ui",
+   "one_liner": "Supports Live Activities (ongoing updates in the menu bar and Notification Center).",
+   "what_it_does": "Role from its name and framework (SessionCore); no man page.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/SessionCore.framework/Support/liveactivitiesd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "logd-helper",
+   "match": {
+    "path": "/usr/libexec/logd_helper"
+   },
+   "kind": "process",
+   "display_name": "logd_helper",
+   "category": "system",
+   "one_liner": "Helper of the unified logging daemon.",
+   "what_it_does": "Its man page calls it the unified logging system daemon helper.",
+   "related": [
+    "logd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:logd_helper(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "mlhostd",
+   "match": {
+    "path": "/usr/libexec/mlhostd"
+   },
+   "kind": "process",
+   "display_name": "mlhostd",
+   "category": "ai",
+   "one_liner": "Hosts machine-learning model work for system features.",
+   "what_it_does": "Role from its name; no man page.",
+   "related": [
+    "modelmanagerd"
+   ],
+   "confidence": "low",
+   "sources": [
+    "path:/usr/libexec/mlhostd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "mobileactivationd",
+   "match": {
+    "path": "/usr/libexec/mobileactivationd"
+   },
+   "kind": "process",
+   "display_name": "mobileactivationd",
+   "category": "system",
+   "one_liner": "Activation: confirms this device with Apple.",
+   "what_it_does": "Role from its name; no man page.",
+   "confidence": "low",
+   "sources": [
+    "path:/usr/libexec/mobileactivationd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "mobiletimerd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/MobileTimer.framework/Executables/mobiletimerd"
+   },
+   "kind": "process",
+   "display_name": "mobiletimerd",
+   "category": "apps",
+   "one_liner": "Runs Clock timers and alarms.",
+   "what_it_does": "Its man page calls it the timer agent.",
+   "confidence": "high",
+   "sources": [
+    "man:mobiletimerd(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "pkd",
+   "match": {
+    "path": "/usr/libexec/pkd"
+   },
+   "kind": "process",
+   "display_name": "pkd",
+   "category": "apps",
+   "one_liner": "Manages plug-in services for apps (extensions).",
+   "what_it_does": "Its man page calls it the management and supervision daemon for plug-in services.",
+   "related": [
+    "extensionkitservice"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:pkd(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "postersyncd",
+   "match": {
+    "path": "/System/Library/Frameworks/Contacts.framework/Support/postersyncd"
+   },
+   "kind": "process",
+   "display_name": "postersyncd",
+   "category": "sync",
+   "one_liner": "Syncs contact posters between devices.",
+   "what_it_does": "Role from its name and framework (Contacts); no man page.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/Frameworks/Contacts.framework/Support/postersyncd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "recentsd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/CoreRecents.framework/Versions/A/Support/recentsd"
+   },
+   "kind": "process",
+   "display_name": "recentsd",
+   "category": "apps",
+   "one_liner": "Remembers recent contacts and people you used.",
+   "what_it_does": "Role from its name and framework (CoreRecents); no man page.",
+   "confidence": "medium",
+   "sources": [
+    "man:recentsd(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "remindd",
+   "match": {
+    "path": "/usr/libexec/remindd"
+   },
+   "kind": "process",
+   "display_name": "remindd",
+   "category": "apps",
+   "one_liner": "Reminders: the background service behind the Reminders app and its sync.",
+   "what_it_does": "Daemon of the Reminders app; role from its name.",
+   "confidence": "medium",
+   "sources": [
+    "man:remindd(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "replicatord",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/ReplicatorCore.framework/Support/replicatord"
+   },
+   "kind": "process",
+   "display_name": "replicatord",
+   "category": "ui",
+   "one_liner": "Syncs widgets between devices.",
+   "what_it_does": "Its man page calls it the remote widget sync daemon.",
+   "related": [
+    "chronod"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:replicatord(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "siriactionsd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/VoiceShortcuts.framework/Versions/A/Support/siriactionsd"
+   },
+   "kind": "process",
+   "display_name": "siriactionsd",
+   "category": "apps",
+   "one_liner": "Runs Shortcuts and Siri actions.",
+   "what_it_does": "Its man page calls it the daemon for the Shortcuts application.",
+   "confidence": "high",
+   "sources": [
+    "man:siriactionsd(1)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "smd",
+   "match": {
+    "path": "/usr/libexec/smd",
+    "launchd_label": "com.apple.xpc.smd"
+   },
+   "kind": "process",
+   "display_name": "smd",
+   "category": "system",
+   "one_liner": "ServiceManagement: registers and manages login items and background services.",
+   "what_it_does": "Its man page calls it the ServiceManagement framework daemon.",
+   "related": [
+    "backgroundtaskmanagementd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:smd(8)",
+    "plist:/System/Library/LaunchDaemons/com.apple.xpc.smd.plist"
+   ],
+   "evidence_basis": [
+    "man",
+    "plist"
+   ]
+  },
+  {
+   "id": "storagekitd",
+   "match": {
+    "path": "/usr/libexec/storagekitd"
+   },
+   "kind": "process",
+   "display_name": "storagekitd",
+   "category": "storage",
+   "one_liner": "Helper for the StorageKit framework: disks, volumes and storage settings.",
+   "what_it_does": "Its man page calls it the helper for the StorageKit framework.",
+   "confidence": "high",
+   "sources": [
+    "man:storagekitd(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "swiftpm-testing-helper",
+   "match": {
+    "path": "/Library/Developer/CommandLineTools/usr/libexec/swift/pm/swiftpm-testing-helper"
+   },
+   "kind": "process",
+   "display_name": "swiftpm-testing-helper",
+   "category": "dev",
+   "one_liner": "Runs Swift package tests.",
+   "what_it_does": "A helper from the Swift package manager that launches test binaries.",
+   "related": [
+    "tool-clt"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "path:/Library/Developer/CommandLineTools/usr/libexec/swift/pm/swiftpm-testing-helper"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "systemsoundserverd",
+   "match": {
+    "path": "/usr/sbin/systemsoundserverd"
+   },
+   "kind": "process",
+   "display_name": "systemsoundserverd",
+   "category": "audio",
+   "one_liner": "Plays system sounds such as alerts and the startup chime.",
+   "what_it_does": "Role from its name; the man page has no description.",
+   "confidence": "medium",
+   "sources": [
+    "man:systemsoundserverd(1)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "triald",
+   "match": {
+    "path": "/usr/libexec/triald"
+   },
+   "kind": "process",
+   "display_name": "triald",
+   "category": "system",
+   "one_liner": "Trial: delivers experiments and configuration to Apple's apps and services.",
+   "what_it_does": "Role from its name and framework (Trial); no man page.",
+   "related": [
+    "triald_system"
+   ],
+   "confidence": "low",
+   "sources": [
+    "path:/usr/libexec/triald"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "triald-system",
+   "match": {
+    "path": "/usr/libexec/triald_system"
+   },
+   "kind": "process",
+   "display_name": "triald_system",
+   "category": "system",
+   "one_liner": "System-level part of triald.",
+   "what_it_does": "Role from its name; no man page.",
+   "related": [
+    "triald"
+   ],
+   "confidence": "low",
+   "sources": [
+    "path:/usr/libexec/triald_system"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "usbpowerd",
+   "match": {
+    "path": "/usr/libexec/usbpowerd"
+   },
+   "kind": "process",
+   "display_name": "usbpowerd",
+   "category": "power",
+   "one_liner": "Detects and manages the Apple Extra Power Protocol on USB devices.",
+   "what_it_does": "Its man page describes it that way.",
+   "confidence": "high",
+   "sources": [
+    "man:usbpowerd(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "usermanagerd",
+   "match": {
+    "path": "/usr/libexec/usermanagerd",
+    "launchd_label": "com.apple.mobile.usermanagerd"
+   },
+   "kind": "process",
+   "display_name": "usermanagerd",
+   "category": "accounts",
+   "one_liner": "Manages user sessions on shared or managed devices.",
+   "what_it_does": "Role from its label com.apple.mobile.usermanagerd; no man page.",
+   "confidence": "low",
+   "sources": [
+    "plist:/System/Library/LaunchDaemons/com.apple.mobile.usermanagerd.plist"
+   ],
+   "evidence_basis": [
+    "plist"
+   ]
+  },
+  {
+   "id": "voicebankingd",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/TextToSpeechVoiceBankingSupport.framework/Support/voicebankingd"
+   },
+   "kind": "process",
+   "display_name": "voicebankingd",
+   "category": "accessibility",
+   "one_liner": "Personal Voice and voice banking support.",
+   "what_it_does": "Role from its name and framework (TextToSpeechVoiceBankingSupport); no man page.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/TextToSpeechVoiceBankingSupport.framework/Support/voicebankingd"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "com-apple-audio-sandboxhelper",
+   "match": {
+    "path": "/System/Library/Frameworks/AudioToolbox.framework/XPCServices/com.apple.audio.SandboxHelper.xpc/Contents/MacOS/com.apple.audio.SandboxHelper"
+   },
+   "kind": "process",
+   "display_name": "com.apple.audio.SandboxHelper",
+   "category": "audio",
+   "one_liner": "Lets audio plug-ins and apps work inside the sandbox.",
+   "what_it_does": "XPC service of the AudioToolbox framework; role from its name.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/Frameworks/AudioToolbox.framework/XPCServices/com.apple.audio.SandboxHelper.xpc/Contents/MacOS/com.apple.audio.SandboxHelper"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "extensionkitservice",
+   "match": {
+    "path": "/System/Library/Frameworks/ExtensionFoundation.framework/Versions/A/XPCServices/extensionkitservice.xpc/Contents/MacOS/extensionkitservice"
+   },
+   "kind": "process",
+   "display_name": "extensionkitservice",
+   "category": "apps",
+   "one_liner": "ExtensionKit: starts and manages app extensions.",
+   "what_it_does": "XPC service of the ExtensionFoundation framework; role from its name and framework.",
+   "related": [
+    "pkd"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/Frameworks/ExtensionFoundation.framework/Versions/A/XPCServices/extensionkitservice.xpc/Contents/MacOS/extensionkitservice"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "pluginlibraryservice",
+   "match": {
+    "path": "/System/Library/Frameworks/NetFS.framework/Versions/A/XPCServices/PlugInLibraryService.xpc/Contents/MacOS/PlugInLibraryService"
+   },
+   "kind": "process",
+   "display_name": "PlugInLibraryService",
+   "category": "storage",
+   "one_liner": "Loads file-system plug-ins for network shares (NetFS).",
+   "what_it_does": "XPC service inside NetFS.framework; role from its framework.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/Frameworks/NetFS.framework/Versions/A/XPCServices/PlugInLibraryService.xpc/Contents/MacOS/PlugInLibraryService"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "vtdecoderxpcservice",
+   "match": {
+    "path": "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTDecoderXPCService.xpc/Contents/MacOS/VTDecoderXPCService"
+   },
+   "kind": "process",
+   "display_name": "VTDecoderXPCService",
+   "category": "media",
+   "one_liner": "Decodes video for apps (VideoToolbox) in a separate sandboxed process.",
+   "what_it_does": "XPC service of VideoToolbox, the framework that encodes and decodes video; apps use it so decoding runs outside their own process.",
+   "why_high": {
+    "cpu": "Video playback or editing; hardware decoding keeps it small.",
+    "energy": "Video playback."
+   },
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTDecoderXPCService.xpc/Contents/MacOS/VTDecoderXPCService"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "assetcachelocatorservice",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/AssetCacheServices.framework/Versions/A/XPCServices/AssetCacheLocatorService.xpc/Contents/MacOS/AssetCacheLocatorService"
+   },
+   "kind": "process",
+   "display_name": "AssetCacheLocatorService",
+   "category": "network",
+   "one_liner": "Finds a Content Caching server on the local network.",
+   "what_it_does": "Its man page calls it the service to find local macOS Content Caches.",
+   "related": [
+    "AssetCache"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:AssetCacheLocatorService(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "assetcachetetheratorservice",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/AssetCacheServicesExtensions.framework/XPCServices/AssetCacheTetheratorService.xpc/Contents/MacOS/AssetCacheTetheratorService"
+   },
+   "kind": "process",
+   "display_name": "AssetCacheTetheratorService",
+   "category": "network",
+   "one_liner": "Part of Content Caching for tethered devices.",
+   "what_it_does": "XPC service next to AssetCache; role from its name.",
+   "related": [
+    "AssetCache"
+   ],
+   "confidence": "low",
+   "sources": [
+    "man:AssetCacheTetheratorService(8)"
+   ],
+   "evidence_basis": [
+    "man",
+    "path"
+   ]
+  },
+  {
+   "id": "com-apple-authenticationservices-helper",
+   "match": {
+    "path": "/System/Library/Frameworks/AuthenticationServices.framework/Versions/A/XPCServices/com.apple.AuthenticationServices.Helper.xpc/Contents/MacOS/com.apple.AuthenticationServices.Helper"
+   },
+   "kind": "process",
+   "display_name": "com.apple.AuthenticationServices.Helper",
+   "category": "security",
+   "one_liner": "Supports sign-in features such as passkeys and password autofill.",
+   "what_it_does": "XPC service of the AuthenticationServices framework; role from its name.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/Frameworks/AuthenticationServices.framework/Versions/A/XPCServices/com.apple.AuthenticationServices.Helper.xpc/Contents/MacOS/com.apple.AuthenticationServices.Helper"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "backgroundshortcutrunner",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/WorkflowKit.framework/XPCServices/BackgroundShortcutRunner.xpc/Contents/MacOS/BackgroundShortcutRunner"
+   },
+   "kind": "process",
+   "display_name": "BackgroundShortcutRunner",
+   "category": "apps",
+   "one_liner": "Runs Shortcuts automations in the background.",
+   "what_it_does": "XPC service of WorkflowKit, the framework behind Shortcuts.",
+   "related": [
+    "siriactionsd"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/WorkflowKit.framework/XPCServices/BackgroundShortcutRunner.xpc/Contents/MacOS/BackgroundShortcutRunner"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "groupsessionservice",
+   "match": {
+    "path": "/System/Library/Frameworks/GroupActivities.framework/Versions/A/XPCServices/GroupSessionService.xpc/Contents/MacOS/GroupSessionService"
+   },
+   "kind": "process",
+   "display_name": "GroupSessionService",
+   "category": "apps",
+   "one_liner": "Supports SharePlay group sessions.",
+   "what_it_does": "XPC service of the GroupActivities framework, which provides SharePlay.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/Frameworks/GroupActivities.framework/Versions/A/XPCServices/GroupSessionService.xpc/Contents/MacOS/GroupSessionService"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "intelligenceplatformcomputeservice",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/IntelligencePlatformCompute.framework/Versions/A/XPCServices/IntelligencePlatformComputeService.xpc/Contents/MacOS/IntelligencePlatformComputeService"
+   },
+   "kind": "process",
+   "display_name": "IntelligencePlatformComputeService",
+   "category": "ai",
+   "one_liner": "Does compute work for the on-device intelligence platform.",
+   "what_it_does": "XPC service of IntelligencePlatformCompute.framework; role from its name.",
+   "related": [
+    "intelligenceplatformd"
+   ],
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/IntelligencePlatformCompute.framework/Versions/A/XPCServices/IntelligencePlatformComputeService.xpc/Contents/MacOS/IntelligencePlatformComputeService"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "nfstorageserver",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/NearFieldPrivateServices.framework/Versions/A/XPCServices/NFStorageServer.xpc/Contents/MacOS/NFStorageServer"
+   },
+   "kind": "process",
+   "display_name": "NFStorageServer",
+   "category": "devices",
+   "one_liner": "Storage service for NFC (near-field) data.",
+   "what_it_does": "XPC service of NearFieldPrivateServices; role from its name.",
+   "related": [
+    "nfcd"
+   ],
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/NearFieldPrivateServices.framework/Versions/A/XPCServices/NFStorageServer.xpc/Contents/MacOS/NFStorageServer"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "com-apple-dock-extra",
+   "match": {
+    "path": "/System/Library/CoreServices/Dock.app/Contents/XPCServices/com.apple.dock.extra.xpc/Contents/MacOS/com.apple.dock.extra"
+   },
+   "kind": "process",
+   "display_name": "com.apple.dock.extra",
+   "category": "ui",
+   "one_liner": "Extra helper of the Dock.",
+   "what_it_does": "XPC service inside Dock.app.",
+   "related": [
+    "Dock"
+   ],
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/CoreServices/Dock.app/Contents/XPCServices/com.apple.dock.extra.xpc/Contents/MacOS/com.apple.dock.extra"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "trialarchivingservice",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/TrialServer.framework/Versions/A/XPCServices/TrialArchivingService.xpc/Contents/MacOS/TrialArchivingService"
+   },
+   "kind": "process",
+   "display_name": "TrialArchivingService",
+   "category": "system",
+   "one_liner": "Archives data for the Trial experiment service.",
+   "what_it_does": "XPC service of TrialServer.framework; role from its name.",
+   "related": [
+    "triald"
+   ],
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/TrialServer.framework/Versions/A/XPCServices/TrialArchivingService.xpc/Contents/MacOS/TrialArchivingService"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "com-apple-virtualization-virtualmachine",
+   "match": {
+    "path": "/System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine"
+   },
+   "kind": "process",
+   "display_name": "com.apple.Virtualization.VirtualMachine",
+   "category": "virtualization",
+   "one_liner": "Runs one virtual machine started through Apple's Virtualization framework.",
+   "what_it_does": "Each VM started by an app that uses the Virtualization framework (Docker Desktop, UTM, Parallels' lightweight mode and others) runs in its own instance of this service.",
+   "why_high": {
+    "ram": "Memory is mostly the RAM assigned to the virtual machine by the app that started it.",
+    "cpu": "CPU is what the guest system and its programs use."
+   },
+   "related": [
+    "docker-virtualization"
+   ],
+   "confidence": "high",
+   "sources": [
+    "info:/System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "com-apple-hiservices-xpcservice",
+   "match": {
+    "path": "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/HIServices.framework/Versions/A/XPCServices/com.apple.hiservices-xpcservice.xpc/Contents/MacOS/com.apple.hiservices-xpcservice"
+   },
+   "kind": "process",
+   "display_name": "com.apple.hiservices-xpcservice",
+   "category": "ui",
+   "one_liner": "Accessibility and UI services for apps (HIServices).",
+   "what_it_does": "XPC service inside HIServices.framework; role from its framework.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/HIServices.framework/Versions/A/XPCServices/com.apple.hiservices-xpcservice.xpc/Contents/MacOS/com.apple.hiservices-xpcservice"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "viewbridgeauxiliary",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/ViewBridge.framework/Versions/A/XPCServices/ViewBridgeAuxiliary.xpc/Contents/MacOS/ViewBridgeAuxiliary"
+   },
+   "kind": "process",
+   "display_name": "ViewBridgeAuxiliary",
+   "category": "ui",
+   "one_liner": "Hosts the windows of remote views (for example open and save panels) so apps can use them safely.",
+   "what_it_does": "XPC service of the ViewBridge framework, which shows system UI inside other apps' windows.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/ViewBridge.framework/Versions/A/XPCServices/ViewBridgeAuxiliary.xpc/Contents/MacOS/ViewBridgeAuxiliary"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "cursoruiviewservice",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/TextInputUIMacHelper.framework/Versions/A/XPCServices/CursorUIViewService.xpc/Contents/MacOS/CursorUIViewService"
+   },
+   "kind": "process",
+   "display_name": "CursorUIViewService",
+   "category": "ui",
+   "one_liner": "Draws the text-insertion cursor in system text input UI.",
+   "what_it_does": "XPC service of TextInputUIMacHelper; role from its name.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/TextInputUIMacHelper.framework/Versions/A/XPCServices/CursorUIViewService.xpc/Contents/MacOS/CursorUIViewService"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "categoriesservice",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/Categories.framework/Versions/A/XPCServices/CategoriesService.xpc/Contents/MacOS/CategoriesService"
+   },
+   "kind": "process",
+   "display_name": "CategoriesService",
+   "category": "system",
+   "one_liner": "Service of the Categories framework.",
+   "what_it_does": "XPC service; role is not documented.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/Categories.framework/Versions/A/XPCServices/CategoriesService.xpc/Contents/MacOS/CategoriesService"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "contextservice",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/ContextKit.framework/Versions/A/XPCServices/ContextService.xpc/Contents/MacOS/ContextService"
+   },
+   "kind": "process",
+   "display_name": "ContextService",
+   "category": "ai",
+   "one_liner": "Context service for Siri suggestions.",
+   "what_it_does": "XPC service of ContextKit with bundle id com.apple.siri.context.service.",
+   "related": [
+    "assistantd"
+   ],
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/ContextKit.framework/Versions/A/XPCServices/ContextService.xpc/Contents/MacOS/ContextService"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "com-apple-icloudhelper",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/AOSKit.framework/Versions/A/XPCServices/com.apple.iCloudHelper.xpc/Contents/MacOS/com.apple.iCloudHelper"
+   },
+   "kind": "process",
+   "display_name": "com.apple.iCloudHelper",
+   "category": "sync",
+   "one_liner": "Helper for iCloud sign-in and account features.",
+   "what_it_does": "XPC service of AOSKit with bundle id com.apple.iCloudHelper.",
+   "related": [
+    "cloudd"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/AOSKit.framework/Versions/A/XPCServices/com.apple.iCloudHelper.xpc/Contents/MacOS/com.apple.iCloudHelper"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "com-apple-ambientdisplayagent",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/AmbientDisplay.framework/Versions/A/XPCServices/com.apple.AmbientDisplayAgent.xpc/Contents/MacOS/com.apple.AmbientDisplayAgent"
+   },
+   "kind": "process",
+   "display_name": "com.apple.AmbientDisplayAgent",
+   "category": "ui",
+   "one_liner": "Supports ambient display features such as Always-On lock screen.",
+   "what_it_does": "XPC service of AmbientDisplay.framework; role from its name.",
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/AmbientDisplay.framework/Versions/A/XPCServices/com.apple.AmbientDisplayAgent.xpc/Contents/MacOS/com.apple.AmbientDisplayAgent"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "sirincservice",
+   "match": {
+    "path": "/System/Library/CoreServices/Siri.app/Contents/XPCServices/SiriNCService.xpc/Contents/MacOS/SiriNCService"
+   },
+   "kind": "process",
+   "display_name": "SiriNCService",
+   "category": "ai",
+   "one_liner": "Siri notification content service.",
+   "what_it_does": "XPC service inside Siri.app; role from its name.",
+   "related": [
+    "Siri"
+   ],
+   "confidence": "low",
+   "sources": [
+    "path:/System/Library/CoreServices/Siri.app/Contents/XPCServices/SiriNCService.xpc/Contents/MacOS/SiriNCService"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "imdpersistenceagent",
+   "match": {
+    "path": "/System/Library/PrivateFrameworks/IMDPersistence.framework/XPCServices/IMDPersistenceAgent.xpc/Contents/MacOS/IMDPersistenceAgent"
+   },
+   "kind": "process",
+   "display_name": "IMDPersistenceAgent",
+   "category": "apps",
+   "one_liner": "Stores Messages data and its database.",
+   "what_it_does": "XPC service of the Messages stack (IMCore); role from its name.",
+   "related": [
+    "imagent"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/PrivateFrameworks/IMDPersistence.framework/XPCServices/IMDPersistenceAgent.xpc/Contents/MacOS/IMDPersistenceAgent"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "pah-extension",
+   "match": {
+    "path": "/System/Library/Input Methods/PressAndHold.app/Contents/PlugIns/PAH_Extension.appex/Contents/MacOS/PAH_Extension"
+   },
+   "kind": "process",
+   "display_name": "PAH_Extension",
+   "category": "ui",
+   "one_liner": "The press-and-hold accent menu when you hold a letter key.",
+   "what_it_does": "Input-method extension inside the PressAndHold app.",
+   "confidence": "medium",
+   "sources": [
+    "path:/System/Library/Input Methods/PressAndHold.app/Contents/PlugIns/PAH_Extension.appex/Contents/MacOS/PAH_Extension"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  }
+ ]
+}

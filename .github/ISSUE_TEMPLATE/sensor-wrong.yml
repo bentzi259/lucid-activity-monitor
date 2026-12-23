@@ -1,0 +1,45 @@
+name: Sensor wrong or missing
+description: A temperature, fan, power or battery reading is missing or looks wrong on your Mac
+labels: ["sensors"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Sensor names differ between Macs, and this is how Lucid learns about yours. The capability dump contains only hardware identifiers and which sensors exist. No personal data.
+  - type: textarea
+    id: what
+    attributes:
+      label: Which reading is wrong or missing, and what should it be?
+      description: For example "CPU temperature shows 0", or "no fan shown, but it is audible". Compare with another tool if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: dump
+    attributes:
+      label: Output of `--dump-capabilities`
+      description: |
+        Run this in Terminal and paste everything it prints:
+        `/Applications/Lucid.app/Contents/MacOS/Lucid --dump-capabilities`
+        If you run the app from a build folder, use the path to that copy instead.
+      render: json
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Lucid version
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+    validations:
+      required: true
+  - type: dropdown
+    id: helper
+    attributes:
+      label: Is the privileged helper enabled?
+      options: ["Yes", "No", "Not sure"]
+    validations:
+      required: true

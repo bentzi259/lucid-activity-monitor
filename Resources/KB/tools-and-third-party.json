@@ -1,0 +1,1471 @@
+{
+ "schema_version": 1,
+ "verified_on": {
+  "macos": "26.5 (25F71)",
+  "date": "2026-12-15"
+ },
+ "note": "Own wording. See docs/KB.md for the schema, matching rules and sources policy.",
+ "entries": [
+  {
+   "id": "tool-zsh",
+   "match": {
+    "comm": "zsh"
+   },
+   "kind": "process",
+   "display_name": "zsh",
+   "category": "shell",
+   "one_liner": "The Z shell: the command line you type into in Terminal, and the program that runs shell scripts.",
+   "what_it_does": "macOS's default interactive shell. Each Terminal tab or script run through it is one process; a login shell appears as -zsh.",
+   "related": [
+    "login",
+    "sh"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:zsh(1)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "tool-bash",
+   "match": {
+    "comm": "bash"
+   },
+   "kind": "process",
+   "display_name": "bash",
+   "category": "shell",
+   "one_liner": "The Bash shell, used by scripts and by people who prefer it over zsh.",
+   "what_it_does": "A command interpreter. On macOS the /bin/bash shipped with the system is an old version kept for compatibility.",
+   "related": [
+    "zsh",
+    "sh"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "man:bash(1)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "tool-sh",
+   "match": {
+    "comm": "sh"
+   },
+   "kind": "process",
+   "display_name": "sh",
+   "category": "shell",
+   "one_liner": "The basic POSIX shell that runs most shell scripts and many tool-launched commands.",
+   "what_it_does": "Other programs often start it to run a command line. A busy sh is almost always just the wrapper for whatever command it launched.",
+   "related": [
+    "zsh"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:sh(1)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "tool-login",
+   "match": {
+    "comm": "login"
+   },
+   "kind": "process",
+   "display_name": "login",
+   "category": "shell",
+   "one_liner": "Starts a Terminal session: asks for the user's identity and launches their shell.",
+   "what_it_does": "Its man page says it logs a user into the computer. Terminal starts one per window or tab, and it then hands over to your shell.",
+   "related": [
+    "zsh"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:login(1)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "tool-sleep",
+   "match": {
+    "comm": "sleep"
+   },
+   "kind": "process",
+   "display_name": "sleep",
+   "category": "tool",
+   "one_liner": "Waits for a set time and then ends.",
+   "what_it_does": "A command-line tool that does nothing for the interval you give it. Scripts use it to pause.",
+   "why_high": {
+    "cpu": "None: a waiting sleep uses essentially no CPU."
+   },
+   "confidence": "high",
+   "sources": [
+    "man:sleep(1)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "tool-cat",
+   "match": {
+    "comm": "cat"
+   },
+   "kind": "process",
+   "display_name": "cat",
+   "category": "tool",
+   "one_liner": "Prints a file or piped data.",
+   "what_it_does": "A command-line tool that copies its input to its output.",
+   "confidence": "high",
+   "sources": [
+    "man:cat(1)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "tool-ps",
+   "match": {
+    "comm": "ps"
+   },
+   "kind": "process",
+   "display_name": "ps",
+   "category": "tool",
+   "one_liner": "Lists running processes.",
+   "what_it_does": "A command-line tool that prints information about processes; scripts and monitoring tools run it.",
+   "confidence": "high",
+   "sources": [
+    "man:ps(1)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "tool-caffeinate",
+   "match": {
+    "comm": "caffeinate"
+   },
+   "kind": "process",
+   "display_name": "caffeinate",
+   "category": "tool",
+   "one_liner": "Keeps the Mac from sleeping while a command or a time period runs.",
+   "what_it_does": "Its man page says it prevents the system from sleeping on behalf of a utility.",
+   "what_to_do": [
+    "Check which processes started it; it runs only as long as that command or the set time."
+   ],
+   "related": [
+    "powerd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "man:caffeinate(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "tool-git",
+   "match": {
+    "comm": "git"
+   },
+   "kind": "process",
+   "display_name": "git",
+   "category": "dev",
+   "one_liner": "The Git version-control program.",
+   "what_it_does": "Developer tool that tracks changes in source code. Short runs are normal; editors and tools run it often in the background.",
+   "why_high": {
+    "cpu": "Large repositories or operations such as status, fetch and gc across many files can use CPU and disk for a while.",
+    "disk": "Reads and writes the repository."
+   },
+   "confidence": "high",
+   "sources": [
+    "man:git(1)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "tool-head",
+   "match": {
+    "comm": "head"
+   },
+   "kind": "process",
+   "display_name": "head",
+   "category": "tool",
+   "one_liner": "Shows the first lines of a file or stream.",
+   "what_it_does": "A command-line tool.",
+   "confidence": "high",
+   "sources": [
+    "man:head(1)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "tool-base64",
+   "match": {
+    "comm": "base64"
+   },
+   "kind": "process",
+   "display_name": "base64",
+   "category": "tool",
+   "one_liner": "Encodes or decodes Base64 data.",
+   "what_it_does": "A command-line tool.",
+   "confidence": "medium",
+   "sources": [
+    "man:base64(1)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "tool-ssh-agent",
+   "match": {
+    "comm": "ssh-agent"
+   },
+   "kind": "process",
+   "display_name": "ssh-agent",
+   "category": "security",
+   "one_liner": "Holds your unlocked SSH keys in memory so ssh does not ask for the passphrase each time.",
+   "what_it_does": "Its man page calls it the OpenSSH authentication agent; it runs as a per-user launchd agent.",
+   "confidence": "high",
+   "sources": [
+    "man:ssh-agent(1)",
+    "plist:/System/Library/LaunchAgents/com.openssh.ssh-agent.plist"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "tool-node",
+   "match": {
+    "comm": "node"
+   },
+   "kind": "process",
+   "display_name": "node",
+   "category": "dev",
+   "one_liner": "Node.js: runs JavaScript programs outside a browser.",
+   "what_it_does": "A general-purpose runtime. What it is doing depends on the script it was started with: build tools, dev servers, test runners, MCP servers and many apps' helpers run on it.",
+   "why_high": {
+    "cpu": "Whatever the script is doing: builds, test runs and file watchers can use a lot.",
+    "ram": "Large JavaScript heaps (big builds, test runs) can reach several GB."
+   },
+   "what_to_do": [
+    "Look at the command line in the inspector to see which script it runs."
+   ],
+   "confidence": "medium",
+   "sources": [
+    "path:name-only"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "tool-npx",
+   "match": {
+    "comm": "npx"
+   },
+   "kind": "process",
+   "display_name": "npx",
+   "category": "dev",
+   "one_liner": "Runs a package from the npm registry without installing it first.",
+   "what_it_does": "A Node.js tool that starts a package's command. It stays running while that command runs.",
+   "related": [
+    "node",
+    "npm"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "path:name-only"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "tool-pnpm",
+   "match": {
+    "comm": "pnpm"
+   },
+   "kind": "process",
+   "display_name": "pnpm",
+   "category": "dev",
+   "one_liner": "The pnpm package manager for JavaScript projects.",
+   "what_it_does": "Installs and runs packages for Node.js projects.",
+   "related": [
+    "node"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "path:name-only"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "tool-aws",
+   "match": {
+    "comm": "aws"
+   },
+   "kind": "process",
+   "display_name": "aws",
+   "category": "dev",
+   "one_liner": "The AWS command-line tool.",
+   "what_it_does": "Amazon Web Services' command-line interface.",
+   "confidence": "medium",
+   "sources": [
+    "path:name-only"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "tool-docker",
+   "match": {
+    "comm": "docker"
+   },
+   "kind": "process",
+   "display_name": "docker",
+   "category": "dev",
+   "one_liner": "The Docker command-line client.",
+   "what_it_does": "Talks to Docker Desktop's engine to build and run containers.",
+   "related": [
+    "com.docker.backend"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "path:name-only"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "tool-esbuild",
+   "match": {
+    "comm": "esbuild"
+   },
+   "kind": "process",
+   "display_name": "esbuild",
+   "category": "dev",
+   "one_liner": "A very fast JavaScript and TypeScript bundler used by build tools such as Vite.",
+   "what_it_does": "A native program build tools start to compile and bundle code; it can be left running as a service by a dev server.",
+   "related": [
+    "node"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "path:name-only"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "tool-npm-exec",
+   "match": {
+    "comm_regex": "^npm exec "
+   },
+   "kind": "process",
+   "display_name": "npm exec",
+   "category": "dev",
+   "one_liner": "A Node.js command started through npm exec.",
+   "what_it_does": "The process title shows the exact command npm was asked to run; the rest of the title is that command.",
+   "related": [
+    "node",
+    "npx"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "path:name-only"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "tool-claude-code",
+   "match": {
+    "path_regex": "/\\.local/bin/claude$|/\\.local/share/claude/versions/[0-9.]+$|/claude-code-[^/]+/resources/native-binary/claude$",
+    "comm": "claude"
+   },
+   "kind": "process",
+   "display_name": "Claude Code (command-line tool)",
+   "category": "dev",
+   "one_liner": "The Claude Code command-line assistant for programming.",
+   "what_it_does": "The Claude Code CLI installed under ~/.local/bin. Each terminal session runs one; background tasks and sub-agents start more.",
+   "why_high": {
+    "ram": "Long sessions with large context keep more in memory.",
+    "cpu": "Busy while running tools or processing large outputs."
+   },
+   "related": [
+    "node"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "path:~/.local/bin/claude"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "tool-clt-python",
+   "match": {
+    "path_regex": "/Python3\\.framework/Versions/[0-9.]+/Resources/Python\\.app/Contents/MacOS/Python$"
+   },
+   "kind": "process",
+   "display_name": "Python (Xcode Command Line Tools)",
+   "category": "dev",
+   "one_liner": "The Python 3 interpreter that ships with Apple's Command Line Tools.",
+   "what_it_does": "Runs Python scripts. What it is doing depends on the script started with it.",
+   "confidence": "medium",
+   "sources": [
+    "path:/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "tool-clt",
+   "match": {
+    "path_regex": "^/Library/Developer/CommandLineTools/usr/bin/[^/]+$"
+   },
+   "kind": "family",
+   "display_name": "Xcode Command Line Tools program",
+   "category": "dev",
+   "one_liner": "A developer tool installed by Apple's Command Line Tools.",
+   "what_it_does": "Programs under /Library/Developer/CommandLineTools/usr/bin (compilers, git, make and others) come from this package.",
+   "confidence": "medium",
+   "sources": [
+    "path:/Library/Developer/CommandLineTools/usr/bin"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "tool-pet",
+   "match": {
+    "path_regex": "/python-env-tools/bin/pet$"
+   },
+   "kind": "process",
+   "display_name": "Python Environment Tools (pet)",
+   "category": "dev",
+   "one_liner": "Finds Python installations and virtual environments for the VS Code Python extension.",
+   "what_it_does": "A helper binary shipped inside the Python extension's python-env-tools folder; it scans the disk for interpreters.",
+   "why_high": {
+    "cpu": "Busy while it scans many folders for Python environments."
+   },
+   "confidence": "medium",
+   "sources": [
+    "path:python-env-tools"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "tool-copilot-runtime",
+   "match": {
+    "path_regex": "/copilot-sdk-[a-z0-9-]+/prebuilds/[^/]+/copilot-runtime$"
+   },
+   "kind": "process",
+   "display_name": "GitHub Copilot runtime (in VS Code)",
+   "category": "dev",
+   "one_liner": "Background runtime of the Copilot chat/agent features inside VS Code.",
+   "what_it_does": "A helper binary under the Copilot SDK folder inside Visual Studio Code's resources.",
+   "confidence": "medium",
+   "sources": [
+    "path:copilot-sdk prebuilds"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "tool-playwright-chromium",
+   "match": {
+    "path_regex": "/ms-playwright/[^/]+/.+/chrome-headless-shell$"
+   },
+   "kind": "process",
+   "display_name": "Playwright headless browser",
+   "category": "dev",
+   "one_liner": "A Chromium browser started by test and automation tools without a window.",
+   "what_it_does": "Playwright and Puppeteer download their own Chromium build into ~/Library/Caches/ms-playwright and start it for automated tests and screenshots.",
+   "why_high": {
+    "ram": "Each page it opens is a full browser page.",
+    "cpu": "Busy while it loads and runs the pages it is told to open."
+   },
+   "confidence": "medium",
+   "sources": [
+    "path:ms-playwright"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "tool-playwright-ffmpeg",
+   "match": {
+    "path_regex": "/ms-playwright/ffmpeg-[0-9]+/ffmpeg-mac$"
+   },
+   "kind": "process",
+   "display_name": "Playwright video recorder (ffmpeg)",
+   "category": "dev",
+   "one_liner": "ffmpeg build that Playwright uses to record test videos.",
+   "what_it_does": "Lives under ms-playwright in the user's cache folder.",
+   "confidence": "medium",
+   "sources": [
+    "path:ms-playwright"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "tool-chrome-devtools-mcp",
+   "match": {
+    "comm": "chrome-devtools-mcp"
+   },
+   "kind": "process",
+   "display_name": "chrome-devtools-mcp",
+   "category": "dev",
+   "one_liner": "MCP server that lets an AI assistant control Chrome through DevTools.",
+   "what_it_does": "An npm package that runs as a local server; the browser it drives shows up as separate Chrome processes.",
+   "related": [
+    "node"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "path:name-only"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "tool-iterm-server",
+   "match": {
+    "path_regex": "/iTerm2/iTermServer-[0-9.]+$"
+   },
+   "kind": "process",
+   "display_name": "iTermServer",
+   "category": "dev",
+   "one_liner": "Keeps iTerm2 sessions alive so they can be restored.",
+   "what_it_does": "iTerm2's session server. It owns the shells and their output so that the terminal windows can reconnect after iTerm2 restarts.",
+   "related": [
+    "iTerm2"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "path:~/Library/Application Support/iTerm2"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "app-chrome",
+   "match": {
+    "path_regex": "/Google Chrome\\.app(?:\\.bundle)?/Contents/MacOS/Google Chrome$"
+   },
+   "kind": "process",
+   "display_name": "Google Chrome (browser process)",
+   "category": "browser",
+   "one_liner": "The main Google Chrome process: windows, tabs list, bookmarks and coordination of all its other processes.",
+   "what_it_does": "Chrome runs each part of the browser in separate processes. This is the parent that owns the window and starts the others (page renderers, GPU, network and utility helpers).",
+   "why_high": {
+    "ram": "Grows with open tabs, extensions and cached data; the page content itself lives in the helper processes.",
+    "cpu": "Usually low; extensions and many windows add work."
+   },
+   "related": [
+    "chrome-helper-renderer",
+    "chrome-helper-gpu",
+    "chrome-helper-other"
+   ],
+   "confidence": "high",
+   "sources": [
+    "info:/Applications/Google Chrome.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "chrome-helper-gpu",
+   "match": {
+    "path_regex": "/Google Chrome Helper \\((?:[A-Za-z]+ )?GPU\\)\\.app/Contents/MacOS/[^/]+$"
+   },
+   "kind": "family",
+   "display_name": "Chrome GPU process (Google Chrome Helper (GPU))",
+   "category": "browser",
+   "one_liner": "Chrome's graphics process: draws page content and video using the GPU.",
+   "what_it_does": "All Chrome windows share one GPU process. It takes drawing commands from the page renderers and does the compositing and video decoding on the graphics chip.",
+   "why_high": {
+    "cpu": "Rises with video, animation, WebGL, many animated pages or large displays.",
+    "ram": "Holds graphics memory for all tabs.",
+    "energy": "High while video or animations play."
+   },
+   "related": [
+    "chrome-helper-renderer"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "info:/Applications/Google Chrome.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "chrome-helper-alerts",
+   "match": {
+    "path_regex": "/Google Chrome Helper \\((?:[A-Za-z]+ )?Alerts\\)\\.app/Contents/MacOS/[^/]+$"
+   },
+   "kind": "family",
+   "display_name": "Chrome notifications helper (Google Chrome Helper (Alerts))",
+   "category": "browser",
+   "one_liner": "Shows desktop notifications for Chrome and for websites.",
+   "what_it_does": "A small helper Chrome starts to display system notifications.",
+   "confidence": "medium",
+   "sources": [
+    "info:/Applications/Google Chrome.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "chrome-helper-other",
+   "match": {
+    "path_regex": "/Google Chrome Helper(?: \\(Aperitif\\))?\\.app/Contents/MacOS/[^/]+$"
+   },
+   "kind": "family",
+   "display_name": "Chrome helper (Google Chrome Helper, utility)",
+   "category": "browser",
+   "one_liner": "A Chrome helper that does browser work outside tabs, such as network, audio or other utility services.",
+   "what_it_does": "The unsuffixed Google Chrome Helper and the 'Aperitif' variant carry Chrome's utility processes and, in the Aperitif variant, the GPU process. What they do is shown by the --type= option on their command line. What 'Aperitif' means is not documented in the sources read here.",
+   "why_high": {
+    "cpu": "Network-heavy pages, downloads and extensions raise it."
+   },
+   "related": [
+    "chrome-helper-renderer"
+   ],
+   "owner_hint": "Chrome's built-in Task Manager (More tools menu) lists each process with the tab or extension behind it.",
+   "confidence": "medium",
+   "sources": [
+    "info:/Applications/Google Chrome.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "app-slack",
+   "match": {
+    "path_regex": "/Slack\\.app/Contents/MacOS/Slack$"
+   },
+   "kind": "process",
+   "display_name": "Slack",
+   "category": "apps",
+   "one_liner": "The Slack chat app.",
+   "what_it_does": "A desktop app built on Electron, which is Chromium plus Node.js, so it runs like a browser with several helper processes.",
+   "why_high": {
+    "ram": "Electron apps hold a whole web page runtime; many workspaces or large channels add to it."
+   },
+   "related": [
+    "electron-helper"
+   ],
+   "confidence": "high",
+   "sources": [
+    "info:/Applications/Slack.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "app-spotify",
+   "match": {
+    "path_regex": "/Spotify\\.app/Contents/MacOS/Spotify$"
+   },
+   "kind": "process",
+   "display_name": "Spotify",
+   "category": "apps",
+   "one_liner": "The Spotify music app.",
+   "what_it_does": "A desktop app built on the Chromium Embedded Framework, so it has a main process plus several Chromium-style helpers.",
+   "related": [
+    "electron-helper"
+   ],
+   "confidence": "high",
+   "sources": [
+    "info:/Applications/Spotify.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "app-code",
+   "match": {
+    "path_regex": "/Visual Studio Code\\.app/Contents/MacOS/(?:Code|Electron)$"
+   },
+   "kind": "process",
+   "display_name": "Visual Studio Code",
+   "category": "dev",
+   "one_liner": "The VS Code editor.",
+   "what_it_does": "Built on Electron: one main process and several helpers for windows, the file watcher, the extension host and terminals.",
+   "why_high": {
+    "ram": "Grows with open windows, large files and extensions."
+   },
+   "related": [
+    "code-helper-plugin"
+   ],
+   "confidence": "high",
+   "sources": [
+    "info:/Applications/Visual Studio Code.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "code-helper-plugin",
+   "match": {
+    "path_regex": "/Visual Studio Code\\.app/Contents/Frameworks/Code Helper \\(Plugin\\)\\.app/Contents/MacOS/[^/]+$"
+   },
+   "kind": "process",
+   "display_name": "VS Code extension host (Code Helper (Plugin))",
+   "category": "dev",
+   "one_liner": "Runs the extensions of one VS Code window.",
+   "what_it_does": "VS Code starts a separate process to host extensions, so a slow extension does not freeze the editor.",
+   "why_high": {
+    "cpu": "A heavy or stuck extension: language servers, linters, formatters, search and source-control extensions are common causes.",
+    "ram": "Each extension adds to its memory."
+   },
+   "related": [
+    "app-code"
+   ],
+   "owner_hint": "In VS Code, the command 'Developer: Show Running Extensions' lists extensions with their CPU time.",
+   "confidence": "medium",
+   "sources": [
+    "info:/Applications/Visual Studio Code.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "app-claude-desktop",
+   "match": {
+    "path_regex": "/Claude\\.app/Contents/MacOS/Claude$"
+   },
+   "kind": "process",
+   "display_name": "Claude (desktop app)",
+   "category": "apps",
+   "one_liner": "Anthropic's Claude desktop app.",
+   "what_it_does": "An Electron app with the usual Electron helper processes.",
+   "related": [
+    "electron-helper"
+   ],
+   "confidence": "high",
+   "sources": [
+    "info:/Applications/Claude.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "claude-chrome-native-host",
+   "match": {
+    "path_regex": "/Claude\\.app/Contents/Helpers/chrome-native-host$"
+   },
+   "kind": "process",
+   "display_name": "Claude browser-extension helper",
+   "category": "apps",
+   "one_liner": "Lets the Claude Chrome extension talk to the Claude desktop app.",
+   "what_it_does": "A small program inside the Claude app that Chrome starts for native messaging.",
+   "confidence": "medium",
+   "sources": [
+    "info:/Applications/Claude.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "app-docker-desktop",
+   "match": {
+    "path_regex": "/Docker Desktop\\.app/Contents/MacOS/Docker Desktop$"
+   },
+   "kind": "process",
+   "display_name": "Docker Desktop (interface)",
+   "category": "dev",
+   "one_liner": "The Docker Desktop window and menu bar app.",
+   "what_it_does": "An Electron app that controls the Docker engine; the work itself is done by com.docker.backend and a virtual machine.",
+   "related": [
+    "com.docker.backend",
+    "com.docker.virtualization"
+   ],
+   "confidence": "high",
+   "sources": [
+    "info:/Applications/Docker.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "docker-backend",
+   "match": {
+    "path_regex": "/Docker\\.app/Contents/MacOS/com\\.docker\\.backend$"
+   },
+   "kind": "process",
+   "display_name": "com.docker.backend",
+   "category": "dev",
+   "one_liner": "Docker Desktop's background service that manages the engine and the Linux virtual machine.",
+   "what_it_does": "Docker Desktop's engine-side supervisor. It starts and watches the virtual machine that runs containers and handles ports, files and networking for it.",
+   "why_high": {
+    "cpu": "Busy with heavy file sharing between the Mac and containers or many port forwards."
+   },
+   "related": [
+    "com.docker.virtualization"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "info:/Applications/Docker.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "docker-virtualization",
+   "match": {
+    "path_regex": "/Docker\\.app/Contents/MacOS/com\\.docker\\.virtualization$"
+   },
+   "kind": "process",
+   "display_name": "com.docker.virtualization",
+   "category": "dev",
+   "one_liner": "Runs the Linux virtual machine that holds Docker's containers.",
+   "what_it_does": "Docker Desktop uses Apple's Virtualization framework to run a Linux VM. This process is that VM.",
+   "why_high": {
+    "ram": "Memory is the amount assigned to Docker's VM plus what containers use; the Resources setting in Docker Desktop limits it.",
+    "cpu": "CPU is the work done by all running containers."
+   },
+   "related": [
+    "com.apple.Virtualization.VirtualMachine",
+    "com.docker.backend"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "info:/Applications/Docker.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "docker-build",
+   "match": {
+    "path_regex": "/Docker\\.app/Contents/MacOS/com\\.docker\\.build$"
+   },
+   "kind": "process",
+   "display_name": "com.docker.build",
+   "category": "dev",
+   "one_liner": "Docker's build service (Buildx/BuildKit client component).",
+   "what_it_does": "A Docker Desktop component that takes part in image builds; name-based, unconfirmed.",
+   "confidence": "low",
+   "sources": [
+    "info:/Applications/Docker.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "docker-vmnetd",
+   "match": {
+    "path_regex": "/Library/PrivilegedHelperTools/com\\.docker\\.vmnetd$"
+   },
+   "kind": "process",
+   "display_name": "com.docker.vmnetd",
+   "category": "dev",
+   "one_liner": "Docker Desktop's privileged helper for networking of its virtual machine.",
+   "what_it_does": "A background helper installed with administrator rights so Docker's VM can use network features that need root.",
+   "related": [
+    "docker-backend"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "plist:/Library/LaunchDaemons/com.docker.vmnetd.plist"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "app-tailscale",
+   "match": {
+    "path_regex": "/Tailscale\\.app/Contents/MacOS/Tailscale$"
+   },
+   "kind": "process",
+   "display_name": "Tailscale",
+   "category": "network",
+   "one_liner": "The Tailscale app: a private network (VPN) between your devices.",
+   "what_it_does": "The menu bar app and controller for Tailscale. The actual traffic runs in a network extension.",
+   "related": [
+    "tailscale-network-extension"
+   ],
+   "confidence": "high",
+   "sources": [
+    "info:/Applications/Tailscale.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "tailscale-network-extension",
+   "match": {
+    "path_regex": "/io\\.tailscale\\.ipn\\.macsys\\.network-extension\\.systemextension/Contents/MacOS/"
+   },
+   "kind": "process",
+   "display_name": "Tailscale network extension",
+   "category": "network",
+   "one_liner": "Carries Tailscale's VPN traffic.",
+   "what_it_does": "A system extension that Tailscale installs to run its network tunnel.",
+   "why_high": {
+    "network": "Everything you send over Tailscale (including remote desktop and file sharing) passes through it.",
+    "cpu": "Rises with heavy transfers over the tunnel."
+   },
+   "related": [
+    "app-tailscale",
+    "nesessionmanager"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "path:/io\\.tailscale\\.ipn\\.macsys\\.network-extension\\.systemextension/Contents/MacOS/"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "app-iterm2",
+   "match": {
+    "path_regex": "/iTerm\\.app/Contents/MacOS/iTerm2$"
+   },
+   "kind": "process",
+   "display_name": "iTerm2",
+   "category": "dev",
+   "one_liner": "The iTerm2 terminal app.",
+   "what_it_does": "A terminal emulator for macOS.",
+   "related": [
+    "tool-iterm-server"
+   ],
+   "confidence": "high",
+   "sources": [
+    "info:/Applications/iTerm.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "app-rectangle",
+   "match": {
+    "path_regex": "/Rectangle\\.app/Contents/MacOS/Rectangle$"
+   },
+   "kind": "process",
+   "display_name": "Rectangle",
+   "category": "utility",
+   "one_liner": "Window-snapping utility.",
+   "what_it_does": "A menu bar app that moves and resizes windows with keyboard shortcuts.",
+   "confidence": "high",
+   "sources": [
+    "info:/Applications/Rectangle.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "app-clipy",
+   "match": {
+    "path_regex": "/Clipy\\.app/Contents/MacOS/Clipy$"
+   },
+   "kind": "process",
+   "display_name": "Clipy",
+   "category": "utility",
+   "one_liner": "Clipboard history manager.",
+   "what_it_does": "A menu bar app that keeps a history of what you copied.",
+   "confidence": "high",
+   "sources": [
+    "info:/Applications/Clipy.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "app-rustdesk",
+   "match": {
+    "path_regex": "/RustDesk\\.app/Contents/MacOS/RustDesk$"
+   },
+   "kind": "process",
+   "display_name": "RustDesk",
+   "category": "network",
+   "one_liner": "Remote desktop software.",
+   "what_it_does": "An open-source remote-control tool: it lets another computer see and control this one when you allow it.",
+   "why_high": {
+    "cpu": "High while a remote session streams the screen.",
+    "network": "Screen and input traffic during a session."
+   },
+   "confidence": "high",
+   "sources": [
+    "info:/Applications/RustDesk.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "app-nordvpn",
+   "match": {
+    "path_regex": "/NordVPN\\.app/Contents/MacOS/NordVPN$"
+   },
+   "kind": "process",
+   "display_name": "NordVPN",
+   "category": "network",
+   "one_liner": "The NordVPN app.",
+   "what_it_does": "The app and menu bar controller for NordVPN's VPN service.",
+   "related": [
+    "nordvpn-helper"
+   ],
+   "confidence": "high",
+   "sources": [
+    "info:/Applications/NordVPN.app/Contents/Info.plist"
+   ],
+   "evidence_basis": [
+    "info_plist"
+   ]
+  },
+  {
+   "id": "nordvpn-helper",
+   "match": {
+    "path_regex": "/Library/PrivilegedHelperTools/com\\.nordvpn\\.macos\\.helper$"
+   },
+   "kind": "process",
+   "display_name": "NordVPN privileged helper",
+   "category": "network",
+   "one_liner": "Root helper that lets the NordVPN app change network settings.",
+   "what_it_does": "A background helper installed with administrator rights that does the network changes the app cannot do on its own.",
+   "related": [
+    "app-nordvpn"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "path:/Library/PrivilegedHelperTools/com\\.nordvpn\\.macos\\.helper$"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "logi-options-agent",
+   "match": {
+    "path_regex": "/LogiOptionsPlus/logioptionsplus_agent\\.app/Contents/MacOS/logioptionsplus_agent$"
+   },
+   "kind": "process",
+   "display_name": "Logi Options+ agent",
+   "category": "utility",
+   "one_liner": "Background agent of Logitech's Options+ software for mice and keyboards.",
+   "what_it_does": "Keeps Logitech device settings, button mappings and gestures working.",
+   "confidence": "medium",
+   "sources": [
+    "path:/LogiOptionsPlus/logioptionsplus_agent\\.app/Contents/MacOS/logioptionsplus_agent$"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "logi-options-updater",
+   "match": {
+    "path_regex": "/logioptionsplus_updater\\.app/Contents/MacOS/logioptionsplus_updater$"
+   },
+   "kind": "process",
+   "display_name": "Logi Options+ updater",
+   "category": "utility",
+   "one_liner": "Checks for Logitech software updates.",
+   "what_it_does": "Updater part of Logi Options+.",
+   "confidence": "medium",
+   "sources": [
+    "path:/logioptionsplus_updater\\.app/Contents/MacOS/logioptionsplus_updater$"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "logi-plugin-service",
+   "match": {
+    "path_regex": "/LogiPluginService\\.app/Contents/(?:MacOS|MonoBundle)/(?:\\./)?LogiPluginService[A-Za-z]*$"
+   },
+   "kind": "process",
+   "display_name": "Logi Plugin Service",
+   "category": "utility",
+   "one_liner": "Logitech service that runs plug-ins for Logitech devices.",
+   "what_it_does": "Part of Logitech's software for programmable devices; name-based.",
+   "confidence": "low",
+   "sources": [
+    "path:/LogiPluginService\\.app/Contents/(?:MacOS|MonoBundle)/(?:\\./)?LogiPluginService[A-Za-z]*$"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "passwordmanager-ext-helper",
+   "match": {
+    "path_regex": "/CoreServices/PasswordManagerBrowserExtensionHelper\\.app/Contents/MacOS/"
+   },
+   "kind": "process",
+   "display_name": "Password manager browser extension helper",
+   "category": "security",
+   "one_liner": "Lets web browsers use the Passwords app and iCloud Keychain for autofill.",
+   "what_it_does": "A system helper app, shipped with macOS, that the browser extension talks to.",
+   "related": [
+    "Passwords"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "path:/CoreServices/PasswordManagerBrowserExtensionHelper\\.app/Contents/MacOS/"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "electron-helper-renderer",
+   "match": {
+    "path_regex": "^(.+/Contents/Frameworks)/[^/]+ Helper \\(Renderer\\)\\.app/Contents/MacOS/[^/]+$",
+    "requires_exists": [
+     "{1}/Electron Framework.framework",
+     "{1}/Chromium Embedded Framework.framework"
+    ]
+   },
+   "kind": "family",
+   "display_name": "Electron or Chromium-embedded app: page renderer",
+   "category": "browser",
+   "one_liner": "One window or web view of an app built on Electron or Chromium, running its page code.",
+   "what_it_does": "Apps built on Electron (Slack, VS Code, Claude, Docker Desktop and many more) or on the Chromium Embedded Framework (Spotify) start one renderer process per window or web view. The renderer runs the app's interface and JavaScript in a sandbox.",
+   "why_high": {
+    "cpu": "Heavy UI updates, animations, busy web code or a runaway script in that window.",
+    "ram": "A large page, many images, or a long-running app window."
+   },
+   "related": [
+    "electron-helper-gpu",
+    "electron-helper"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "https://www.electronjs.org/docs/latest/tutorial/process-model"
+   ],
+   "evidence_basis": [
+    "vendor_doc"
+   ]
+  },
+  {
+   "id": "electron-helper-gpu",
+   "match": {
+    "path_regex": "^(.+/Contents/Frameworks)/[^/]+ Helper \\(GPU\\)\\.app/Contents/MacOS/[^/]+$",
+    "requires_exists": [
+     "{1}/Electron Framework.framework",
+     "{1}/Chromium Embedded Framework.framework"
+    ]
+   },
+   "kind": "family",
+   "display_name": "Electron or Chromium-embedded app: GPU process",
+   "category": "browser",
+   "one_liner": "The graphics process of an Electron or Chromium-embedded app.",
+   "what_it_does": "Draws the app's windows and video using the GPU for all of that app's windows.",
+   "why_high": {
+    "cpu": "Animations, video and large displays.",
+    "energy": "High when the app animates continuously."
+   },
+   "related": [
+    "electron-helper-renderer"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "https://www.electronjs.org/docs/latest/tutorial/process-model"
+   ],
+   "evidence_basis": [
+    "vendor_doc"
+   ]
+  },
+  {
+   "id": "electron-helper-plugin",
+   "match": {
+    "path_regex": "^(.+/Contents/Frameworks)/[^/]+ Helper \\(Plugin\\)\\.app/Contents/MacOS/[^/]+$",
+    "requires_exists": [
+     "{1}/Electron Framework.framework",
+     "{1}/Chromium Embedded Framework.framework"
+    ]
+   },
+   "kind": "family",
+   "display_name": "Electron or Chromium-embedded app: plug-in / utility helper",
+   "category": "browser",
+   "one_liner": "A helper of an Electron or Chromium-embedded app that runs plug-in or extension code outside the page renderers.",
+   "what_it_does": "This helper variant exists so the app can run code that must not run in a sandboxed page, such as plug-ins or extension hosts. In VS Code it hosts the extensions.",
+   "related": [
+    "electron-helper-renderer"
+   ],
+   "confidence": "low",
+   "sources": [
+    "https://www.electronjs.org/docs/latest/tutorial/process-model"
+   ],
+   "evidence_basis": [
+    "vendor_doc"
+   ]
+  },
+  {
+   "id": "electron-helper",
+   "match": {
+    "path_regex": "^(.+/Contents/Frameworks)/[^/]+ Helper\\.app/Contents/MacOS/[^/]+$",
+    "requires_exists": [
+     "{1}/Electron Framework.framework",
+     "{1}/Chromium Embedded Framework.framework"
+    ]
+   },
+   "kind": "family",
+   "display_name": "Electron or Chromium-embedded app: helper process",
+   "category": "browser",
+   "one_liner": "A general helper of an app built on Electron or the Chromium Embedded Framework.",
+   "what_it_does": "These apps run as several processes. The plain Helper does background tasks such as networking, audio or utility services that do not belong to one window. Its command line shows the exact kind with a --type= option.",
+   "why_high": {
+    "cpu": "Network-heavy or file-heavy activity of the app.",
+    "ram": "Grows with what the app caches."
+   },
+   "related": [
+    "electron-helper-renderer"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "https://www.electronjs.org/docs/latest/tutorial/process-model"
+   ],
+   "evidence_basis": [
+    "vendor_doc"
+   ]
+  },
+  {
+   "id": "electron-helper-nested",
+   "match": {
+    "path_regex": "^(.+/Contents/Frameworks)/[^/]+ Helper(?: \\((?:Renderer|GPU|Plugin)\\))?\\.app/Contents/MacOS/[^/]+$",
+    "requires_exists": [
+     "{1}/Electron Framework.framework"
+    ]
+   },
+   "kind": "family",
+   "display_name": "Electron app helper (inside a nested app)",
+   "category": "browser",
+   "one_liner": "A helper of an Electron app that is itself nested inside another app, such as Docker Desktop.",
+   "what_it_does": "Same roles as the other Electron helpers (renderer, GPU, plug-in, utility); the app is shipped inside another app's folder.",
+   "related": [
+    "electron-helper"
+   ],
+   "confidence": "low",
+   "sources": [
+    "https://www.electronjs.org/docs/latest/tutorial/process-model"
+   ],
+   "evidence_basis": [
+    "vendor_doc"
+   ]
+  },
+  {
+   "id": "crashpad-handler",
+   "match": {
+    "comm_regex": "^(?:chrome_)?crashpad_handler$"
+   },
+   "kind": "family",
+   "display_name": "Crashpad crash handler",
+   "category": "diagnostics",
+   "one_liner": "Chromium's crash reporter: it waits quietly and writes a report if its app crashes.",
+   "what_it_does": "Chrome, Electron apps and other Chromium-based software start one handler per app. It normally sits idle.",
+   "why_high": {
+    "cpu": "Normally none; busy only while it writes a crash report."
+   },
+   "confidence": "medium",
+   "sources": [
+    "https://chromium.googlesource.com/crashpad/crashpad/+/HEAD/doc/overview_design.md"
+   ],
+   "evidence_basis": [
+    "vendor_doc"
+   ]
+  },
+  {
+   "id": "sparkle-updater",
+   "match": {
+    "path_regex": "/Sparkle\\.framework/Versions/[A-Z]/(?:Autoupdate|Updater\\.app/Contents/MacOS/Updater)$|/org\\.sparkle-project\\.Sparkle/Launcher/[^/]+/Updater\\.app/Contents/MacOS/Updater$"
+   },
+   "kind": "family",
+   "display_name": "Sparkle app updater",
+   "category": "updater",
+   "one_liner": "Installs an update for an app that uses the Sparkle updater.",
+   "what_it_does": "Sparkle is a common update framework for Mac apps. Its Autoupdate and Updater helpers download and install a new version, then quit.",
+   "confidence": "medium",
+   "sources": [
+    "https://sparkle-project.org/documentation/"
+   ],
+   "evidence_basis": [
+    "vendor_doc"
+   ]
+  },
+  {
+   "id": "squirrel-shipit",
+   "match": {
+    "path_regex": "/Squirrel\\.framework/(?:Versions/[A-Z]/)?Resources/ShipIt$"
+   },
+   "kind": "family",
+   "display_name": "Squirrel updater (ShipIt)",
+   "category": "updater",
+   "one_liner": "Installs an update for an Electron app that uses Squirrel.",
+   "what_it_does": "ShipIt is the helper that replaces the app with the new version once an update has been downloaded.",
+   "confidence": "medium",
+   "sources": [
+    "path:Squirrel.framework"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "privileged-helper-tool",
+   "match": {
+    "path_regex": "^/Library/PrivilegedHelperTools/[^/]+$"
+   },
+   "kind": "family",
+   "display_name": "Privileged helper tool (installed by an app)",
+   "category": "system",
+   "one_liner": "A background helper that an app installed with administrator rights.",
+   "what_it_does": "Apps that need to do things only root may do install a small helper in /Library/PrivilegedHelperTools. It runs in the background as root; its file name usually names the app that installed it (for example com.company.app.helper).",
+   "related": [
+    "launchd"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://developer.apple.com/documentation/servicemanagement"
+   ],
+   "evidence_basis": [
+    "apple_doc"
+   ]
+  },
+  {
+   "id": "ios-app-on-mac",
+   "match": {
+    "path_regex": "^/private/var/folders/.+/Wrapper/[^/]+\\.app/[^/]+$"
+   },
+   "kind": "family",
+   "display_name": "iPhone or iPad app running on this Mac",
+   "category": "apps",
+   "one_liner": "An app made for iPhone or iPad that runs on Apple silicon Macs.",
+   "what_it_does": "These apps are installed from the App Store and run from a Wrapper folder under /private/var/folders. They run as normal Mac processes.",
+   "confidence": "medium",
+   "sources": [
+    "path:Wrapper"
+   ],
+   "evidence_basis": [
+    "path"
+   ]
+  },
+  {
+   "id": "coreaudio-driver-plugin",
+   "match": {
+    "comm_regex": "^Core Audio Driver \\(.+\\.driver\\)$"
+   },
+   "kind": "family",
+   "display_name": "Audio driver plug-in running inside Core Audio",
+   "category": "audio",
+   "one_liner": "A third-party audio driver (virtual sound card or audio effect) that coreaudiod runs in its own process.",
+   "what_it_does": "Audio driver plug-ins show up as processes named 'Core Audio Driver (name.driver)'. They appear in the audio path of every app, so a broken one can cause crackles or high CPU.",
+   "why_high": {
+    "cpu": "Software audio processing (effects, virtual devices) is done here."
+   },
+   "related": [
+    "coreaudiod"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "man:coreaudiod(8)"
+   ],
+   "evidence_basis": [
+    "man"
+   ]
+  },
+  {
+   "id": "lucid-app",
+   "match": {
+    "path_regex": "/Lucid\\.app/Contents/MacOS/Lucid$"
+   },
+   "kind": "process",
+   "display_name": "Lucid",
+   "category": "apps",
+   "one_liner": "This app: the process monitor you are looking at.",
+   "what_it_does": "Samples every process from system counters about every two seconds.",
+   "related": [
+    "lucid-helper"
+   ],
+   "confidence": "high",
+   "sources": [
+    "path:Lucid.app"
+   ],
+   "evidence_basis": [
+    "first_party"
+   ]
+  },
+  {
+   "id": "lucid-helper",
+   "match": {
+    "path_regex": "/Lucid\\.app/Contents/MacOS/LucidHelper$|^Contents/MacOS/LucidHelper$",
+    "comm": "LucidHelper"
+   },
+   "kind": "process",
+   "display_name": "LucidHelper",
+   "category": "apps",
+   "one_liner": "The root helper of Lucid: reads data about other users' processes.",
+   "what_it_does": "A small read-only daemon, registered through Login Items, that answers only the app.",
+   "related": [
+    "lucid-app"
+   ],
+   "confidence": "high",
+   "sources": [
+    "path:Lucid.app"
+   ],
+   "evidence_basis": [
+    "first_party"
+   ]
+  }
+ ]
+}
