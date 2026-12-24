@@ -138,6 +138,18 @@ enum SpeedTestPolicy {
         return nil
     }
 
+    /// How old the newest result may be before opening the Network page starts a new test.
+    static let pageOpenGap: TimeInterval = 3600
+
+    /// Opening the Network page: run when the newest test is over an hour old (or there is none), the line is fine to use
+    /// (online, not a hotspot, not Low Data Mode) and nothing is running. No power or quiet rule: the user is looking at the page.
+    static func shouldRunOnPageOpen(now: Date, lastRun: Date?, path: SpeedPathState, running: Bool,
+                                    enabled: Bool = true, diagnostics: Bool = false) -> Bool {
+        if !enabled || diagnostics || running { return false }
+        if let last = lastRun, last <= now, now.timeIntervalSince(last) < pageOpenGap { return false }
+        return path.satisfied && !path.expensive && !path.constrained
+    }
+
     static func shouldRunAutomatically(now: Date, lastRun: Date?, path: SpeedPathState, power: SpeedPowerState, quietFor: TimeInterval?,
                                        enabled: Bool = true, diagnostics: Bool = false, running: Bool = false) -> Bool {
         blocker(now: now, lastRun: lastRun, path: path, power: power, quietFor: quietFor, enabled: enabled, diagnostics: diagnostics, running: running) == nil

@@ -41,7 +41,7 @@ struct NetworkHeroCard: View {
         StorageFrame(label: "\u{25C6} NETWORK", trailing: model.input.flatMap { Self.trailing($0.link) }) {
             if let i = model.input { content(i) } else { HeroReading(what: "the network") }
         }
-        .onAppear { WowCenter.shared.bindings[.network] = WowBindings.network(model: model) }
+        .onAppear { WowCenter.shared.bindings[.network] = WowBindings.network(model: model); SpeedTestController.shared.pageDidOpen() }
     }
     static func trailing(_ l: NetworkLink) -> String? { l.kind == .wifi ? "Wi-Fi \u{00B7} \(l.iface)" : l.kind == .wired ? "\(l.name) \u{00B7} \(l.iface)" : nil }
 

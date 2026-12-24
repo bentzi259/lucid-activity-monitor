@@ -170,6 +170,34 @@ import Foundation
         #expect(Self.block(quiet: 0) == .busy)
         #expect(Self.block(quiet: nil) == .quietUnknown)
     }
+    @Test func pageOpenRunsWhenStaleAndLineIsFine() {
+        let t = Self.t0
+        func go(last: Date? = nil, path: SpeedPathState = Self.okPath, running: Bool = false, enabled: Bool = true, diagnostics: Bool = false) -> Bool {
+            SpeedTestPolicy.shouldRunOnPageOpen(now: t, lastRun: last, path: path, running: running, enabled: enabled, diagnostics: diagnostics)
+        }
+        #expect(go())
+        #expect(go(last: t.addingTimeInterval(-3600)))
+        #expect(go(last: t.addingTimeInterval(7200)))   // clock set back
+        // on battery, busy line, Low Power Mode and other interfaces do not matter here
+        #expect(go(path: SpeedPathState(satisfied: true, expensive: false, constrained: false, interface: .other)))
+        #expect(!go(last: t.addingTimeInterval(-3599)))
+        #expect(!go(path: SpeedPathState(satisfied: false, expensive: false, constrained: false, interface: .wifi)))
+        #expect(!go(path: SpeedPathState(satisfied: true, expensive: true, constrained: false, interface: .wifi)))
+        #expect(!go(path: SpeedPathState(satisfied: true, expensive: false, constrained: true, interface: .wifi)))
+        #expect(!go(running: true))
+        #expect(!go(enabled: false))
+        #expect(!go(diagnostics: true))
+    }
+    @Test func cardPhases() {
+        typealias C = SpeedCard
+        #expect(C.phase(running: true, online: false, metered: true, hasResult: true) == .testing)
+        #expect(C.phase(running: false, online: true, metered: false, hasResult: true) == .result)
+        #expect(C.phase(running: false, online: true, metered: true, hasResult: true) == .result)
+        #expect(C.phase(running: false, online: false, metered: false, hasResult: false) == .offline)
+        #expect(C.phase(running: false, online: true, metered: true, hasResult: false) == .metered)
+        #expect(C.phase(running: false, online: true, metered: false, hasResult: false) == .empty)
+        #expect(C.meteredText == "Not tested on a hotspot or Low Data Mode, to save your data.")
+    }
     @Test func aClockSetBackCountsAsDue() {
         #expect(Self.block(last: Self.t0.addingTimeInterval(3600)) == nil)
     }

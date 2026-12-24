@@ -82,6 +82,8 @@ final class SpeedTestController {
     private(set) var state: State = .idle
     private(set) var results: [SpeedResult] = []
     private(set) var online = true
+    /// Hotspot (expensive) or Low Data Mode (constrained): tests do not run by themselves there.
+    private(set) var metered = false
 
     @ObservationIgnored private let store: SpeedResultStore
     @ObservationIgnored let settings: SpeedSettings
@@ -91,6 +93,7 @@ final class SpeedTestController {
     @ObservationIgnored private var tracker = SpeedQuietTracker()
     @ObservationIgnored private let counters = SpeedByteCounters()
     @ObservationIgnored private var lastCount: Date?
+    @ObservationIgnored private var lastPageAttempt: Date?
     @ObservationIgnored private var task: Task<Void, Never>?
     @ObservationIgnored private let battery = BatterySource()
 
@@ -104,6 +107,17 @@ final class SpeedTestController {
 
     var latest: SpeedResult? { results.first }
     var previous: SpeedResult? { results.dropFirst().first }
+
+    /// Diagnostics hook (LUCID_SPEED_FAKE=testing|hotspot|offline|failed): the page's other states, no test.
+    func useSampleState(_ name: String) {
+        switch name {
+        case "testing": state = .running
+        case "hotspot": results = []; metered = true
+        case "offline": results = []; online = false
+        case "failed": state = .failed(.timedOut)
+        default: break
+        }
+    }
 
     /// Diagnostics hook (LUCID_SPEED_FAKE=1): two made-up results in memory, nothing written to disk, no test.
     func useSampleResults(now: Date = Date()) {
@@ -128,6 +142,15 @@ final class SpeedTestController {
         }
     }
 
+    /// The Network page became visible: start a test when the last one is over an hour old and the line allows it.
+    func pageDidOpen(now: Date = Date()) {
+        let last = [results.first?.date, lastPageAttempt].compactMap { $0 }.max()
+        guard SpeedTestPolicy.shouldRunOnPageOpen(now: now, lastRun: last, path: path, running: state == .running,
+                                                  enabled: settings.autoEnabled, diagnostics: Diagnostics.enabled) else { return }
+        lastPageAttempt = now   // a failed run is not retried by page opens for an hour; "Try again" is there
+        runNow(automatic: false)
+    }
+
     // MARK: the timer
 
     /// Starts watching the network and the clock. Does nothing in diagnostics runs, so tests and the harness never trigger a test.
@@ -136,7 +159,7 @@ final class SpeedTestController {
         monitor.pathUpdateHandler = { [weak self] p in
             let kind: SpeedInterface = p.usesInterfaceType(.wifi) ? .wifi : (p.usesInterfaceType(.wiredEthernet) ? .wired : .other)
             let s = SpeedPathState(satisfied: p.status == .satisfied, expensive: p.isExpensive, constrained: p.isConstrained, interface: kind)
-            Task { @MainActor in self?.path = s; self?.online = s.satisfied }
+            Task { @MainActor in self?.path = s; self?.online = s.satisfied; self?.metered = s.expensive || s.constrained }
         }
         monitor.start(queue: DispatchQueue(label: "lucid.speedtest.path", qos: .utility))
         _ = counters.delta()

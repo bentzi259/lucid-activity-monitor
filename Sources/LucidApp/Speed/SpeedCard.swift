@@ -9,28 +9,68 @@ struct SpeedCard: View {
     /// Narrow page: the block sits beside the headline, so the comparison line is left out.
     var compact = false
 
+    /// What the block shows. Pure, so the words are tested.
+    enum Phase: Equatable { case testing, offline, metered, empty, result }
+    static func phase(running: Bool, online: Bool, metered: Bool, hasResult: Bool) -> Phase {
+        if running { return .testing }
+        if hasResult { return .result }
+        if !online { return .offline }
+        return metered ? .metered : .empty
+    }
+    static let meteredText = "Not tested on a hotspot or Low Data Mode, to save your data."
+    static func failureText(_ e: SpeedError) -> String {
+        switch e {
+        case .timedOut: return "The test took too long."
+        case .notRun: return "The test could not start."
+        case .unreadable, .noNumbers: return "The test gave no numbers."
+        }
+    }
+
+    private var phase: Phase { Self.phase(running: model.state == .running, online: model.online, metered: model.metered, hasResult: model.latest != nil) }
+    private var fade: Animation? { MotionSetting.effective == .still ? nil : .easeOut(duration: 0.35) }
+
+    private func link(_ title: String, label: String) -> some View {
+        Button(title) { model.runNow() }
+            .buttonStyle(.link).font(.system(size: 11)).disabled(!model.online || model.state == .running)
+            .accessibilityLabel(label)
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 5) {
             HStack(spacing: 6) {
                 Text("SPEED").font(.system(size: TypeScale.labelSize, weight: .medium, design: .monospaced)).foregroundStyle(.ink(0.55))
                 Spacer(minLength: 4)
-                if model.state == .running {
-                    ProgressView().controlSize(.mini)
+                if phase == .testing {
                     Text("Testing\u{2026} up to 10 s").font(.system(size: 11)).foregroundStyle(.ink(0.7)).lineLimit(1)
-                } else {
-                    Button("Test now") { model.runNow() }
-                        .controlSize(.small).disabled(!model.online)
-                        .accessibilityLabel("Test network speed now")
+                } else if phase == .result {
+                    link("Run again", label: "Run the network speed test again")
                 }
             }
-            if let r = model.latest { result(r) } else if model.state != .running {
-                Text("No test yet.").font(.system(size: 12)).foregroundStyle(.ink(0.62))
+            if phase == .testing { ProgressView().progressViewStyle(.linear).controlSize(.small).accessibilityLabel("Testing network speed") }
+            Group {
+                switch phase {
+                case .offline: Text("No connection.").font(.system(size: 12)).foregroundStyle(.ink(0.62))
+                case .metered:
+                    Text(Self.meteredText).font(.system(size: 12)).foregroundStyle(.ink(0.62)).fixedSize(horizontal: false, vertical: true)
+                    link("Test now", label: "Test network speed now")
+                case .empty:
+                    Text("No test yet.").font(.system(size: 12)).foregroundStyle(.ink(0.62))
+                    link("Test now", label: "Test network speed now")
+                case .result, .testing:
+                    if let r = model.latest { result(r) }
+                }
             }
-            if case .failed = model.state {
-                Text("The test did not finish. Try again.").font(.system(size: 11)).foregroundStyle(HeroTone.caution).fixedSize(horizontal: false, vertical: true)
+            .transition(.opacity)
+            if case .failed(let e) = model.state {
+                HStack(spacing: 6) {
+                    Text(Self.failureText(e)).font(.system(size: 11)).foregroundStyle(HeroTone.caution).lineLimit(1)
+                    link("Try again", label: "Try the speed test again")
+                }
             }
             Text("Uses Apple\u{2019}s test servers. Sends nothing about you.").font(.system(size: 10.5)).foregroundStyle(.ink(0.5)).fixedSize(horizontal: false, vertical: true)
         }
+        .animation(fade, value: model.latest?.date)
+        .animation(fade, value: phase)
         .accessibilityElement(children: .contain)
     }
 

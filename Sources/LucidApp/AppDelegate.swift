@@ -106,7 +106,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
         NotificationCenter.default.addObserver(forName: NSWindow.didChangeOcclusionStateNotification, object: shell.window, queue: .main) { n in
             if let w = n.object as? NSWindow, !w.occlusionState.contains(.visible) { MemoryRelief.trimSoon(); DispatchQueue.main.asyncAfter(deadline: .now() + 4) { MemoryRelief.trimSoon() } }
         }
-        if Diagnostics.enabled, env["LUCID_SPEED_FAKE"] == "1" { SpeedTestController.shared.useSampleResults() }   // test hook: sample results, no test
+        if Diagnostics.enabled, let f = env["LUCID_SPEED_FAKE"], !f.isEmpty {
+            if f == "1" || f == "testing" || f == "failed" { SpeedTestController.shared.useSampleResults() }
+            if f != "1" { SpeedTestController.shared.useSampleState(f) }
+        }   // test hook: sample results, no test
         SpeedTestController.shared.start()   // the daily test: never in diagnostics runs
         startSampling(sampler)
         // A Mac that cannot report sensors (a VM): say so once. Not in test-hook runs (no sheet over a snapshot).
