@@ -9794,7 +9794,7 @@ enum KBData {
     "Google Chrome Helper (GPU)"
    ],
    "confidence": "high",
-   "confidence_note": "high for role and safety; medium for memory drivers (the display-count, resolution, ProMotion and transparency effects are standard graphics behaviour but only the window-count effect has a measured source here) | Snapshot on the research Mac (MacBook Pro M5 Max, macOS 26.5, 2026-12-15): footprint 1006 MB of which 328 MB compressed, ps RSS 48 MB; one ps CPU sample 17%.",
+   "confidence_note": "high for role and safety; medium for memory drivers (the display-count, resolution, ProMotion and transparency effects are standard graphics behaviour but only the window-count effect has a measured source here) | Observed on macOS 26: footprint 1006 MB of which 328 MB compressed, ps RSS 48 MB; one ps CPU sample 17%.",
    "sources": [
     "S2",
     "S3",
@@ -9889,7 +9889,7 @@ enum KBData {
     "fseventsd"
    ],
    "confidence": "high",
-   "confidence_note": "high for roles; medium for the Settings path (macOS 26 UI wording not verified) | Snapshot on the research Mac (MacBook Pro M5 Max, macOS 26.5, 2026-12-15): mds_stores 79 MB; 10 mdworker_shared running at once.",
+   "confidence_note": "high for roles; medium for the Settings path (macOS 26 UI wording not verified) | Observed on macOS 26: mds_stores 79 MB; 10 mdworker_shared running at once.",
    "sources": [
     "S5",
     "man:mds(8)",
@@ -9933,7 +9933,7 @@ enum KBData {
     "runningboardd"
    ],
    "confidence": "high",
-   "confidence_note": "high | Snapshot on the research Mac (MacBook Pro M5 Max, macOS 26.5, 2026-12-15): 422 system daemon and 465 system agent plists; 0.2% CPU, 19 MB.",
+   "confidence_note": "high | Observed on macOS 26: 422 system daemon and 465 system agent plists; 0.2% CPU, 19 MB.",
    "sources": [
     "man:launchd(8)",
     "path:measured-2026-12-15"
@@ -9975,7 +9975,7 @@ enum KBData {
     "avconferenced"
    ],
    "confidence": "high",
-   "confidence_note": "high for role; medium for the restart procedure (standard practice, not verified this session) | Snapshot on the research Mac (MacBook Pro M5 Max, macOS 26.5, 2026-12-15): 0% CPU, 19 MB idle; one third-party HAL plug-in running.",
+   "confidence_note": "high for role; medium for the restart procedure (standard practice, not verified) | Observed on macOS 26: 0% CPU, 19 MB idle; one third-party HAL plug-in running.",
    "sources": [
     "man:coreaudiod(8)",
     "plist:/System/Library/LaunchDaemons/com.apple.audio.coreaudiod.plist",
@@ -10024,7 +10024,7 @@ enum KBData {
     "itunescloudd"
    ],
    "confidence": "medium",
-   "confidence_note": "medium: roles from man pages and plists are solid; causes of high CPU come mainly from a low-authority source and need a stronger one | Snapshot on the research Mac (MacBook Pro M5 Max, macOS 26.5, 2026-12-15): bird 5 MB, cloudd 23 MB.",
+   "confidence_note": "medium: roles from man pages and plists are solid; causes of high CPU come mainly from a low-authority source and need a stronger one | Observed on macOS 26: bird 5 MB, cloudd 23 MB.",
    "sources": [
     "S10",
     "man:bird(8)",
@@ -10069,7 +10069,7 @@ enum KBData {
     "suggestd"
    ],
    "confidence": "high",
-   "confidence_note": "high for role (man page); medium for resource numbers | Snapshot on the research Mac (MacBook Pro M5 Max, macOS 26.5, 2026-12-15): 6 MB and 0% CPU on an already analysed library.",
+   "confidence_note": "high for role (man page); medium for resource numbers | Observed on macOS 26: 6 MB and 0% CPU on an already analysed library.",
    "sources": [
     "man:photoanalysisd(8)",
     "path:measured-2026-12-15"
@@ -10115,7 +10115,7 @@ enum KBData {
     "nsurlsessiond"
    ],
    "confidence": "high",
-   "confidence_note": "high for role; medium for causes (common-knowledge, not source-cited) | Snapshot on the research Mac (MacBook Pro M5 Max, macOS 26.5, 2026-12-15): 4 instances at about 9 MB each.",
+   "confidence_note": "high for role; medium for causes (common-knowledge, not source-cited) | Observed on macOS 26: 4 instances at about 9 MB each.",
    "sources": [
     "man:trustd(8)",
     "plist:/System/Library/LaunchDaemons/com.apple.trustd.plist",
@@ -10159,7 +10159,7 @@ enum KBData {
     "com.apple.MobileSoftwareUpdate"
    ],
    "confidence": "high",
-   "confidence_note": "high | Snapshot on the research Mac (MacBook Pro M5 Max, macOS 26.5, 2026-12-15): 12 MB idle.",
+   "confidence_note": "high | Observed on macOS 26: 12 MB idle.",
    "sources": [
     "man:softwareupdated(8)",
     "plist:/System/Library/LaunchDaemons/com.apple.softwareupdated.plist",
@@ -10204,7 +10204,7 @@ enum KBData {
     "knowledge-agent"
    ],
    "confidence": "medium",
-   "confidence_note": "medium: role is inferred from the framework name, plist label and general knowledge of the CoreSpotlight API, not from an Apple page fetched here | Snapshot on the research Mac (MacBook Pro M5 Max, macOS 26.5, 2026-12-15): 50 MB.",
+   "confidence_note": "medium: role is inferred from the framework name, plist label and general knowledge of the CoreSpotlight API, not from an Apple page | Observed on macOS 26: 50 MB.",
    "sources": [
     "S5",
     "path:measured-2026-12-15"
@@ -10245,7 +10245,7 @@ enum KBData {
     "SafariBookmarksSyncAgent"
    ],
    "confidence": "medium",
-   "confidence_note": "medium: role solid; mapping method is the open item | Snapshot on the research Mac (MacBook Pro M5 Max, macOS 26.5, 2026-12-15): 3 WebContent processes at 3 to 61 MB.",
+   "confidence_note": "medium: role solid; mapping method is the open item | Observed on macOS 26: 3 WebContent processes at 3 to 61 MB.",
    "sources": [
     "path:measured-2026-12-15"
    ],
@@ -10285,7 +10285,7 @@ enum KBData {
     "chrome_crashpad_handler"
    ],
    "confidence": "medium",
-   "confidence_note": "medium: the Chrome Task Manager menu path is not verified this session and Chromium docs were not fetched (license BSD, not verified) | Snapshot on the research Mac (MacBook Pro M5 Max, macOS 26.5, 2026-12-15): Chrome 158.0.8127.108: 51 Aperitif Renderer processes at 0 to 160 MB RSS; one renderer 159 MB RSS vs 596 MB footprint (538 MB compressed).",
+   "confidence_note": "medium: the Chrome Task Manager menu path is not verified | Observed on macOS 26: Chrome 158.0.8127.108: 51 Aperitif Renderer processes at 0 to 160 MB RSS; one renderer 159 MB RSS vs 596 MB footprint (538 MB compressed).",
    "sources": [
     "path:measured-2026-12-15"
    ],

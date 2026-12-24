@@ -70,7 +70,7 @@ The problem-report relay has its own tests: `cd relay && npm install && npm test
 
 A fixture is a recorded `--dump-capabilities` output that tests replay at the sensor-source layer, so a Mac we do not own gets tested on every run.
 
-1. Get the dump from the owner of that Mac (an issue is ideal) and check it contains no serial numbers or names. Anything personal: remove it.
+1. Get the dump from whoever uses that Mac (an issue is ideal) and check it contains no serial numbers or names. Anything personal: remove it.
 2. Save it as a new JSON file next to the existing machine fixtures (look for the files named after the profiles `air`, `mini`, `m1`, `studio`, `nosensors` under `Tests/`). Name it by model, for example `macbookpro-m4pro.json`.
 3. Add the profile to the list the fixture-replay tests iterate over (copy the line of an existing profile). Run `scripts/test.sh` and check the app's pages render for it.
 4. In the PR, say which Mac it is and link the issue.

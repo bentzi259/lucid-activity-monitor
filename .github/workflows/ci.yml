@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # Fails if a path from the author's machine is in the tree.
+      # Fails if a path from a developer machine is in the tree.
       # This workflow file is excluded because it has to contain the patterns it searches for.
       - name: Grep for personal data
         run: |

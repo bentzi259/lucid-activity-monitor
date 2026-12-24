@@ -12,7 +12,7 @@ import LucidDesign
 /// With LUCID_APPEARANCE_OUT=<dir> the PNGs are saved there.
 @MainActor
 struct StorageRenderTests {
-    /// With LUCID_APPEARANCE_OUT set (shots) the real readers run (about 25 s of folder measuring); otherwise fixed numbers from the dev Mac.
+    /// With LUCID_APPEARANCE_OUT set (shots) the real readers run (about 25 s of folder measuring); otherwise fixed sample numbers.
     static let machine: StorageModel = {
         let m = StorageModel()
         if ProcessInfo.processInfo.environment["LUCID_APPEARANCE_OUT"] != nil { m.seedFromMachine(folderCap: 20); return m }

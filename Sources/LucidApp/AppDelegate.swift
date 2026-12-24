@@ -25,7 +25,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
     private var loop: Task<Void, Never>?
     private let env = ProcessInfo.processInfo.environment
     /// Test hooks keep sampling even when macOS reports the window as occluded (display off, other Space).
-    /// LUCID_ALWAYS_SAMPLE=1 (soak test) samples even when the window is hidden, without other test behaviour.
+    /// LUCID_ALWAYS_SAMPLE=1 (long-run test) samples even when the window is hidden, without other test behaviour.
     private var testHooks: Bool { env["LUCID_EXPAND_ALL"] != nil || env["LUCID_SNAPSHOT"] != nil || env["LUCID_ALWAYS_SAMPLE"] == "1" }
 
     override init() { super.init() }

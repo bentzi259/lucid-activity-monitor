@@ -17,48 +17,17 @@ Local only: no network, no AI, no shell per call.
 | arguments | `KERN_PROCARGS2`, only when `process.uid == getuid()` | one sysctl pair |
 | summary | built from the above, e.g. "Apple system daemon · launchd job com.apple.WindowServer", "Developer ID app helper · Docker Inc" | none |
 
-Caveat (from research 03): the man page is matched by file name, so a command with the same name as an unrelated page could
+Caveat: the man page is matched by file name, so a command with the same name as an unrelated page could
 give a wrong page (false-positive risk not audited).
 
-## Example measurements (one 18-core Mac, macOS 26, debug build, test `factsCoverageAndLatency`)
+## Cost and coverage
 
-Cold = first `facts(for:)` for that executable path in a fresh `FactsProvider` with the launchd index already built.
-Warm = the same call again.
+Measured by the test `factsCoverageAndLatency` on one 18-core Mac, macOS 26, debug build.
 
-| Process | cold ms | warm ms |
-|---|---|---|
-| WindowServer | 2.25 | 0.313 |
-| kernel_task | 0.52 | 0.525 |
-| com.apple.Virtualization.VirtualMachine (Docker VM) | 3.72 | 0.412 |
-| node | 5.86 | 0.656 |
-| Code Helper (Plugin) | 5.06 | 0.410 |
-| Code Helper (Renderer) | 4.41 | 0.539 |
-| Google Chrome Helper (Aperitif Renderer) | 5.61 | 0.505 |
-| mds_stores | 2.00 | 0.593 |
-| Finder | 3.10 | 0.384 |
-| Docker Desktop Helper (Renderer) | 3.73 | 0.399 |
-| launchd | 1.68 | 0.455 |
-| Claude Helper | 4.32 | 0.377 |
-| claude | 5.04 | 0.451 |
-| zsh | 1.93 | 0.369 |
-| SafariLaunchAgent | 1.62 | 0.393 |
-| Slack Helper | 3.67 | 0.351 |
-| iTerm2 | 3.92 | 0.334 |
-| trustd | 2.94 | 0.300 |
-| cfprefsd | 2.01 | 0.274 |
-| coreaudiod | 2.52 | 0.387 |
-
-20 processes: cold mean 3.29 ms, cold max 5.86 ms, warm max 0.656 ms. The launchd index build (915 program paths) took
-82.6 ms; with it included, the very first selection is still about 90 ms, under 300 ms. The research figure of ~128 ms cold
-for a code signature (t11) was not reproduced for this call: `SecCodeCopySigningInformation` without validity check cost
-about 1-5 ms here. Warm time is dominated by the snapshot walk that builds the parent chain (0.3-0.7 ms for ~750 processes).
-**E5 latency: PASS (max 5.9 ms cold, 300 ms limit).** The numbers are from a debug build; the release build is not measured.
-
-Coverage over ALL running processes (same test, same run): **749 of 751 = 99.7%** have at least one fact beyond the path
-(signer, launchd job, man page, bundle, or responsible app). Without the responsible-app link it is also 749. The two without:
-`kernel_task` and `chrome-native-ho` (path unreadable, so no signature or bundle; kernel_task has no executable at all).
-All facts for 751 processes were built in 1065 ms in that run. **E5 coverage: PASS (>= 95%).** The test fails below 95%.
-Note that "a fact" here includes a signer for nearly every process (research 03: signature readable for 100%). The stricter
-research numbers (a/b/c: man, launchd, bundle only) were 95.9% of executables.
+- **Latency.** A cold `facts(for:)` (first call for an executable path, launchd index already built) took about 0.5 to 6 ms (mean about 3 ms). A warm call took under 1 ms. The test fails above 300 ms.
+- **Index build.** The launchd index (about 900 program paths) is built once, in roughly 80 ms. With it included, the very first selection still takes about 90 ms.
+- **Code signature.** `SecCodeCopySigningInformation` without a validity check cost about 1 to 5 ms per executable.
+- **Warm path.** Dominated by the snapshot walk that builds the parent chain (0.3 to 0.7 ms for about 750 processes).
+- **Coverage.** Over all running processes, 99.7% had at least one fact beyond the path (signer, launchd job, man page, bundle or responsible app). The exceptions were `kernel_task` (no executable) and processes whose path is unreadable. The test fails below 95%. Counting only man page, launchd job and bundle, coverage is about 96% of executables.
 
 Not measured: facts for processes of other users whose path cannot be read (they count as no-fact), and a release build.

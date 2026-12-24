@@ -3,7 +3,7 @@ import Foundation
 import LucidCore
 import LucidInsight
 
-// Numbers below are from the dev Mac (Mac17,7, 2 TB Apple SSD), read 2026-12-17.
+// Numbers below are a real Apple SSD reading.
 private let TB2: UInt64 = 1_995_165_736_960
 private let free: UInt64 = 1_496_363_565_056
 private let important: UInt64 = 1_547_287_423_167

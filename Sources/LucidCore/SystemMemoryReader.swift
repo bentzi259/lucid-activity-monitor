@@ -7,7 +7,7 @@ enum SystemMemoryReader {
     static let totalRAM: UInt64 = UInt64(Libproc.sysctlInt("hw.memsize") ?? 0)
     static let pageSize: UInt64 = UInt64(Libproc.sysctlInt("hw.pagesize") ?? 16384)
 
-    /// Formulas from research 02 section 4 (host_statistics64, classic Activity Monitor definitions).
+    /// Formulas as in the classic Activity Monitor (host_statistics64).
     /// `previous`: returned when the kernel calls fail, so a failed read does not show "all memory free".
     static func read(previous: SystemMemory? = nil) -> SystemMemory {
         var cnt = mach_msg_type_number_t(MemoryLayout<vm_statistics64_data_t>.size / MemoryLayout<integer_t>.size)

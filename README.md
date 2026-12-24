@@ -61,7 +61,7 @@ A hand-written knowledge base of 555 entries ([docs/KB.md](docs/KB.md)) runs on 
 - **`trustd`** decides whether certificates can be trusted. Constant high CPU usually means some app, proxy or VPN is causing endless trust failures.
 - **Three `Code Helper` rows** are one editor. Lucid shows them as one app, with the processes inside.
 
-Each explanation cites its source (man page, launchd plist, Apple documentation), and entries state how sure they are. On the author's Mac (macOS 26), 666 of 677 running processes (98%) matched an entry; another Mac will score lower until more entries are added ([report unknown processes](CONTRIBUTING.md)). Lucid explains what a process is and does. It is not an antivirus and does not scan for malware.
+Each explanation cites its source (man page, launchd plist, Apple documentation), and entries state how sure they are. On one Mac running macOS 26, 666 of 677 running processes (98%) matched an entry; another Mac will score lower until more entries are added ([report unknown processes](CONTRIBUTING.md)). Lucid explains what a process is and does. It is not an antivirus and does not scan for malware.
 
 ### "Why is my Mac slow?"
 

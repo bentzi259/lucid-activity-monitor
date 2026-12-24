@@ -8,7 +8,7 @@ Hand-written explanations of what a process is and why it can use CPU, memory, e
 - Embedded in the binary, so it loads the same way in `swift test`, in the .app (build-app.sh copies only binaries) and in the CLI tools. No resource bundle, nothing at the .app root.
 - Proof: `LucidProbe --kb-check [path]` (built into `build-kb/LucidProbe` by build-app.sh) prints the entry count and a lookup. The app binary links the same LucidInsight code and contains the data.
 
-## Schema v1 (changes from the research proposal: marked *)
+## Schema v1 (* marks fields added after the first draft)
 File: `schema_version`, `verified_on {macos, date}`, optional `sources` table (id -> title, publisher, url, license), `entries`.
 Entry, required: `id` (unique slug), `match`, `kind`*, `display_name`, `category`, `one_liner`, `what_it_does`, `sources`, `evidence_basis`*, `confidence` (high/medium/low).
 Optional: `why_high {cpu, ram, energy, disk, network}` (only where a real cause is known), `is_normal`, `if_stopped`*, `what_to_do[]`, `related[]`, `owner_hint`, `confidence_note`.
@@ -25,7 +25,7 @@ A pattern entry must be true for every process it matches. `kbWidgetPatternIsTru
 Limits: paths are not proof of identity (no code-signature check in the lookup); entries are checked on one macOS version (`verified_on`).
 
 ## Sources policy
-Own words only, never copied. On-device first: man pages, launchd plists, Info.plist, path and framework names. Then public Apple docs and the sources table (Apple Support, eclecticlight.co, TidBITS: link and paraphrase). Developer-doc URLs for the generic/family entries were not re-fetched this session. If unsure, leave the claim out and set `confidence: low`. `why_high` only with a known cause. Man pages that are only a placeholder are not cited as a description.
+Own words only, never copied. On-device first: man pages, launchd plists, Info.plist, path and framework names. Then public Apple docs and the sources table (Apple Support, eclecticlight.co, TidBITS: link and paraphrase). Developer-doc URLs for the generic/family entries are not re-fetched on every change. If unsure, leave the claim out and set `confidence: low`. `why_high` only with a known cause. Man pages that are only a placeholder are not cited as a description.
 
 ## Coverage measured (example: one Mac, macOS 26)
 `SCRATCH=.build-kb ./scripts/test.sh --filter kb` prints:

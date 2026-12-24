@@ -7,3 +7,6 @@ build*/
 .claude/
 soak/
 builds.noindex/
+docs/research/
+scripts/soak.sh
+tools/vmrunner/

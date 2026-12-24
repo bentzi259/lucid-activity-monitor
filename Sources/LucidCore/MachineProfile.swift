@@ -6,7 +6,7 @@ import Foundation
 // Nothing is faked above these sources: the UI sees exactly what it would see on that Mac, nil sensors included.
 //
 // Values come from Apple's public specifications unless a line says UNCERTAIN. This is NOT a measurement of those Macs: only the
-// Mac the author built this on has been measured; reports from other Macs are welcome (see CONTRIBUTING.md).
+// Mac this was built on has been measured; reports from other Macs are welcome (see CONTRIBUTING.md).
 
 public struct MachineProfile: Sendable, Equatable {
     /// One `hw.perflevelN` entry. Level 0 is the most powerful, like the sysctl.

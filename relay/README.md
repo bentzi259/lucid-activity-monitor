@@ -2,7 +2,7 @@
 
 A tiny [Cloudflare Worker](https://developers.cloudflare.com/workers/) that receives Lucid's automatic
 problem reports and turns them into GitHub issues. It runs on the **free** Cloudflare plan and needs no
-server of your own. Until it is deployed, Lucid keeps reports on the Mac and sends nothing.
+server of your own. Until a relay URL is configured, Lucid keeps reports on the Mac and sends nothing.
 
 ```
 Lucid app ──POST /v1/report──▶ Worker ──▶ Durable Object (SQLite) ──▶ GitHub App ──▶ one issue per problem
@@ -34,9 +34,9 @@ Lucid app ──POST /v1/report──▶ Worker ──▶ Durable Object (SQLite
 
 Cloudflare and GitHub see the sender's IP address in transit like any web service; the relay does not store it.
 
-## What the owner has to do (one time, about 15 minutes)
+## To run your own relay (one time, about 15 minutes)
 
-Nothing here is done yet. Everything is free.
+Everything below is free.
 
 1. **Cloudflare account.** Sign up at <https://dash.cloudflare.com/sign-up>. No card is needed for Workers Free.
 2. **GitHub App.** GitHub › Settings › Developer settings › GitHub Apps › *New GitHub App*.
@@ -44,7 +44,7 @@ Nothing here is done yet. Everything is free.
    - Repository permissions: **Issues: Read and write**. Nothing else (Metadata read-only is added automatically).
    - Where can it be installed: *Only on this account*.
    - Create it, note the **App ID**, then *Generate a private key* (downloads a `.pem`).
-3. **Install the App** on the one repository `bentzi259/lucid-activity-monitor` only (App page › Install App › *Only select repositories*).
+3. **Install the App** on the one repository that should receive the issues, and only that one (App page › Install App › *Only select repositories*).
 4. **Create the `auto-report` label** in the repository (Issues › Labels). Optional but tidy.
 5. **Deploy.** From this folder:
    ```sh
@@ -56,7 +56,7 @@ Nothing here is done yet. Everything is free.
    npx wrangler deploy
    ```
    The last command prints the Worker URL, `https://lucid-relay.<your-subdomain>.workers.dev`.
-6. **Give that URL to the app** (the relay URL setting in the app source)  and ship a release.
+6. **Give that URL to the app** (the relay URL setting in the app source) and build a release.
 7. **Check it:** `curl -i -X POST https://<worker-url>/v1/report -d '{}'` should answer `400`.
 8. **Delete the downloaded `.pem`** from your Mac once the secret is stored.
 

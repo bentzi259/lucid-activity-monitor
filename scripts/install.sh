@@ -4,7 +4,7 @@
 # Installs to /Applications if writable, else ~/Applications.
 # The app is ad-hoc signed, not notarized, so macOS Gatekeeper blocks the first launch. Default: you right-click Open
 # (or System Settings > Privacy & Security > Open Anyway). With --trust this script removes the quarantine
-# attribute instead; that skips Gatekeeper's check for this app, so use it only for a zip you got from the author.
+# attribute instead; that skips Gatekeeper's check for this app, so use it only for a zip you got from the developer.
 set -euo pipefail
 SRC=""; SUM=""; TRUST=0
 while (( $# )); do
