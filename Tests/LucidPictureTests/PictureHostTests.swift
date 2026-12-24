@@ -91,6 +91,21 @@ struct PictureLifecycleTests {
         _ = win
     }
 
+    /// A running picture wants frames; one with its link paused at rest, or Still, deliberately presents nothing (the watchdog leaves it alone).
+    @Test(.enabled(if: hasMetal), arguments: Picture.allCases)
+    func aRestingPictureDoesNotExpectFrames(_ p: Picture) {
+        let (v, win) = p.make()
+        v.motion = .full; v.live = true
+        v.layoutSubtreeIfNeeded()
+        #expect(v.watchdogExpectsFrames, "running: wants frames")
+        v.link?.isPaused = true
+        #expect(!v.watchdogExpectsFrames, "link paused at rest")
+        v.link?.isPaused = false
+        v.motion = .still
+        #expect(!v.watchdogExpectsFrames, "Still draws once")
+        _ = win
+    }
+
     /// Full asks for at most 60 fps (the Overview rate on power), and for the idle rate when power is constrained.
     @Test(.enabled(if: hasMetal), arguments: Picture.allCases)
     func fullNeverAsksForMoreThanSixtyFps(_ p: Picture) {
@@ -129,6 +144,8 @@ struct HeroPacingTests {
 @MainActor
 private final class FakeOwner: NSView, HeroRecoverable {
     var recovered = 0
+    var expects = true
+    var watchdogExpectsFrames: Bool { expects }
     func watchdogRecover() { recovered += 1 }
 }
 
@@ -155,6 +172,38 @@ struct HeroWatchdogTests {
         #expect(owner.recovered == 1, "at most once per stall window")
         HeroWatchdog.check(now: t + 4, onScreen: visible)
         #expect(owner.recovered == 2, "still stalled a window later")
+    }
+
+    @Test func aDeliberatelyPausedVisibleHostIsNeverRecoveredOrCounted() {
+        let (owner, host) = rig()
+        owner.expects = false
+        let t = 5000.0
+        let visible: @MainActor (NSView) -> Bool = { $0 === host }
+        HeroWatchdog.record(layer: host.metalLayer, at: t)
+        let before = HeroWatchdog.recoveries
+        for k in 1...10 { HeroWatchdog.check(now: t + Double(k) * 6, onScreen: visible) }
+        #expect(owner.recovered == 0 && HeroWatchdog.recoveries == before, "a resting picture is not a stuck one")
+        // It wakes up: the grace period starts at the wake, not at its last frame a minute ago.
+        owner.expects = true
+        HeroWatchdog.check(now: t + 60.5, onScreen: visible)
+        #expect(owner.recovered == 0, "just resumed: not a stall yet")
+        HeroWatchdog.check(now: t + 62, onScreen: visible)
+        #expect(owner.recovered == 1 && HeroWatchdog.recoveries == before + 1, "wants frames, presents none: recovered")
+    }
+
+    @Test func aSuspendedProcessIsNotAStall() {
+        let (owner, host) = rig()
+        let t = 6000.0
+        let visible: @MainActor (NSView) -> Bool = { $0 === host }
+        HeroWatchdog.record(layer: host.metalLayer, at: t)
+        HeroWatchdog.check(now: t + 0.5, onScreen: visible)   // a normal tick
+        // The Mac slept (or main hung) for 40 s: the next tick comes late and no picture presented in between.
+        HeroWatchdog.check(now: t + 40, onScreen: visible)
+        HeroWatchdog.check(now: t + 40.5, onScreen: visible)
+        #expect(owner.recovered == 0, "a late tick restarts the grace period")
+        HeroWatchdog.check(now: t + 41.5, onScreen: visible)
+        HeroWatchdog.check(now: t + 42.5, onScreen: visible)
+        #expect(owner.recovered == 1, "still no frames a normal while after the wake: a real stall")
     }
 
     @Test func aFrameResetsTheClock() {

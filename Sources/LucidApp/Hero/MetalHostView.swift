@@ -237,6 +237,9 @@ class MetalHostView: NSView {
 }
 
 extension MetalHostView: HeroRecoverable {
+    /// Still draws once, and a link paused at rest (Calm) is waiting for something to change: neither is a stall.
+    var watchdogExpectsFrames: Bool { motion != .still && canRender && (link.map { !$0.isPaused } ?? true) }
+
     /// On screen, nothing presented for over a second: rebuild the display link and the drawable path, or start a link that is missing.
     func watchdogRecover() {
         guard motion != .still, canRender else { return }

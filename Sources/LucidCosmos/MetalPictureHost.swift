@@ -342,6 +342,9 @@ open class MetalPictureHost: NSView, HeroRecoverable {
 
     // MARK: HeroRecoverable
 
+    /// Still draws once, and a link paused at rest (Calm, nothing moving) waits for a change: neither is a stall.
+    public var watchdogExpectsFrames: Bool { motion != .still && canRender && (link.map { !$0.isPaused } ?? true) }
+
     /// The watchdog saw this picture on screen with nothing presented for over a second: rebuild its link and drawable path.
     public func watchdogRecover() {
         guard let l = link, !l.isPaused else { return }   // paused on purpose (at rest, Still): nothing to recover
