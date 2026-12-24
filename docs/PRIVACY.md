@@ -20,7 +20,7 @@ Everything stays on the Mac and is shown only in the app window:
 
 Lucid has no account, no analytics, no advertising and no tracking. Apart from problem reports and the speed test, it makes no network connections of its own.
 
-- **Speed test:** the Network page can measure your line with macOS's own `networkQuality` tool, which contacts Apple's test servers. Lucid sends nothing about you. A test runs by itself when you open the Network page and the last one is over an hour old, and once a day in the background (only on Wi-Fi or Ethernet, on power, off Low Power Mode and when the network is quiet). It never runs on a hotspot or in Low Data Mode, and only while Lucid is open. A test downloads as fast as your line allows for up to 10 seconds. Turn it off in Settings › Speed test, or with `defaults write io.github.bentzi259.lucid SpeedTestAuto -bool false`. The last 10 results stay on your Mac in `~/Library/Application Support/Lucid/speed-results.json`.
+- **Speed test:** the Network page can measure your line with macOS's own `networkQuality` tool, which contacts Apple's test servers. Lucid sends nothing about you. A test runs by itself when you open the Network page and the last one is over an hour old, and once a day in the background (only on Wi-Fi or Ethernet, on power, off Low Power Mode and when the network is quiet). It never runs on a hotspot or in Low Data Mode, and only while Lucid is open. A test downloads as fast as your line allows for up to 10 seconds. Turn it off in Settings › Network, or with `defaults write io.github.bentzi259.lucid SpeedTestAuto -bool false`. The last 10 results stay on your Mac in `~/Library/Application Support/Lucid/speed-results.json`.
 
 ## Problem reports
 

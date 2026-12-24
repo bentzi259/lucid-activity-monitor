@@ -113,7 +113,7 @@ No account, analytics or ads. Apart from optional problem reports and the speed 
 - **Problem reports** (if Lucid crashes, hangs or a sensor fails) hold fixed numbers and labels only: never process names, app names, paths, user names or anything you typed.
 - **You are asked once**, on first launch. Nothing is sent before you answer; "Don't send" keeps reports on your Mac.
 - **Turn it off:** Settings › Privacy › *Send problem reports automatically*, or `defaults write io.github.bentzi259.lucid ReportsEnabled -bool false`.
-- **Speed test:** the Network page can test your line. It contacts Apple's own `networkQuality` servers and sends nothing about you. It runs by itself when you open the Network page and the last test is over an hour old, and once a day in the background (on power, when the network is quiet). Never on a hotspot or in Low Data Mode. Turn it off in Settings › Speed test.
+- **Speed test:** the Network page can test your line. It contacts Apple's own `networkQuality` servers and sends nothing about you. It runs by itself when you open the Network page and the last test is over an hour old, and once a day in the background (on power, when the network is quiet). Never on a hotspot or in Low Data Mode. Turn it off in Settings › Network.
 - **Public only as counts:** a public GitHub issue is opened only when at least 3 installs on at least 2 days see the same problem. Development builds never send.
 
 Every field, retention and the relay: [docs/PRIVACY.md](docs/PRIVACY.md).

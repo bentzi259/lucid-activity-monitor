@@ -117,7 +117,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
 
         // Anonymous problem reports: crash-file scan, own events, and the one-click first-launch question (a sheet on the window).
         ReportsController.shared.start(window: shell.window, forceSheet: env["LUCID_SHOW_CONSENT"] == "1")
-        if env["LUCID_OPEN_SETTINGS"] == "1" { openSettings(nil) }   // test hook (diagnostics only)
+        if let o = env["LUCID_OPEN_SETTINGS"], !o.isEmpty { openSettings(tab: SettingsTab(rawValue: o)) }   // test hook (diagnostics only)
 
         if let q = env["LUCID_FILTER"] { shell.setSearch(q) }
         // Measurement hook: LUCID_ORDER=out@<s>,front@<s>... hides / shows the window (occlusion: the heroes pause, then release after 30 s).
@@ -324,10 +324,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
     @objc private func reportAProblem(_ sender: Any?) { ReportsController.shared.reportAProblem() }
     @objc private func copyDiagnostics(_ sender: Any?) { ReportsController.shared.copyDiagnostics() }
 
-    private var settingsWindow: IdentitySettingsWindow?
-    @objc private func openSettings(_ sender: Any?) {
-        if settingsWindow == nil { settingsWindow = IdentitySettingsWindow() }
-        settingsWindow?.show()
+    private var settingsWindow: SettingsWindow?
+    @objc private func openSettings(_ sender: Any?) { openSettings(tab: nil) }
+    private func openSettings(tab: SettingsTab?) {
+        if settingsWindow == nil { settingsWindow = SettingsWindow(helperHealth: { [weak self] in self?.shell?.helperHealth ?? .unknown }) }
+        settingsWindow?.show(tab: tab)
     }
 
     @objc private func setMotion(_ sender: NSMenuItem) {

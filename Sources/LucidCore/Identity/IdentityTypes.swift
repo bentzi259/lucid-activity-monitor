@@ -71,24 +71,24 @@ public protocol IdentityProvider: Sendable {
     func refresh(_ ctx: IdentityContext) async -> IdentityResult
 }
 
-/// The Settings switches ("Identity sources"). All on by default; nothing is sent anywhere.
+/// The Settings > Privacy switches ("Smarter process names"). All on by default; nothing is sent anywhere.
 public enum IdentitySource: String, CaseIterable, Sendable {
     case claude, git, docker, vscode
 
     public var title: String {
         switch self {
-        case .claude: return "Claude Code session titles"
-        case .git: return "Project, branch and script names"
-        case .docker: return "Docker containers"
-        case .vscode: return "VS Code roles"
+        case .claude: return "Coding session names (Claude Code)"
+        case .git: return "Project and script names"
+        case .docker: return "Docker container names"
+        case .vscode: return "VS Code helper roles"
         }
     }
     public var detail: String {
         switch self {
-        case .claude: return "Reads the title of each session from ~/.claude (the last part of its transcript file; message text is never read or shown)."
-        case .git: return "Reads the working folder's git files and the command line (secrets are hidden) to name node, python and java tools."
+        case .claude: return "Reads each session\u{2019}s title from ~/.claude. Message text is never read."
+        case .git: return "Reads the working folder\u{2019}s git files and the command line (secrets hidden) to name node, python and java tools."
         case .docker: return "Runs docker stats about every 20 s while a page shows the Docker VM. Never starts Docker."
-        case .vscode: return "Runs code --status when Memory, Apps or Processes opens and then every 5 minutes while it stays open, to say what each VS Code helper does."
+        case .vscode: return "Runs code --status when Memory, Apps or Processes opens, then every 5 minutes."
         }
     }
 }

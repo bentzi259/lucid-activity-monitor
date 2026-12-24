@@ -1,26 +1,14 @@
 import AppKit
 
-/// Settings > Speed test: the switch for the automatic daily test and what it does.
+/// Settings > Network: the switch for the automatic daily test and what it does.
 @MainActor
 final class SpeedSettingsSection: NSObject {
-    private let toggle: NSButton
-    let view: NSStackView
+    let toggle: NSButton
 
     override init() {
         toggle = NSButton(checkboxWithTitle: "Test speed automatically", target: nil, action: nil)
-        view = NSStackView()
         super.init()
         toggle.target = self; toggle.action = #selector(toggled)
-        view.orientation = .vertical
-        view.alignment = .leading
-        view.spacing = 8
-        let head = NSTextField(labelWithString: "Speed test")
-        head.font = NSFont.systemFont(ofSize: 15, weight: .semibold)
-        let note = NSTextField(wrappingLabelWithString: Self.explanation)
-        note.font = NSFont.systemFont(ofSize: 11)
-        note.textColor = .secondaryLabelColor
-        note.preferredMaxLayoutWidth = 476
-        for v in [head, toggle, note] { view.addArrangedSubview(v) }
         refresh()
     }
 

@@ -31,6 +31,8 @@ final class ShellController: NSObject, NSToolbarDelegate, NSMenuItemValidation, 
     private static let skip = ProcessInfo.processInfo.environment["LUCID_SKIP"] ?? ""
     private(set) var currentKind: ViewKind = .overview
     private var latest: Snapshot?
+    /// The helper's state in the newest sample (the Settings > Helper tab shows it).
+    var helperHealth: HelperHealth { latest?.system.helper ?? .unknown }
     private var selectedID: String?
     private var findings: [Finding] = []
     private var requestedUntil: Date?
