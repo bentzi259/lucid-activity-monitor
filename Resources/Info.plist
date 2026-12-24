@@ -9,8 +9,8 @@
 	<key>CFBundlePackageType</key><string>APPL</string>
 	<key>CFBundleIconFile</key><string>AppIcon</string>
 	<key>CFBundleIconName</key><string>AppIcon</string>
-	<key>CFBundleShortVersionString</key><string>0.9.0</string>
-	<key>CFBundleVersion</key><string>1</string>
+	<key>CFBundleShortVersionString</key><string>0.9.1</string>
+	<key>CFBundleVersion</key><string>2</string>
 	<key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
 	<key>NSHumanReadableCopyright</key><string>Copyright © 2026 bentzi259 and Lucid contributors. MIT License.</string>
 	<key>LSMinimumSystemVersion</key><string>26.0</string>
