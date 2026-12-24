@@ -79,8 +79,9 @@ final class StorageDiscView: MetalHostView {
             let v = calloutView(sc.kind)
             guard let txt = calloutText[sc.kind], sc.end - sc.start > 0.12, bounds.width > 520 else { v.isHidden = true; continue }
             let mid = (sc.start + sc.end) / 2 + spin
-            let r = StorageDiscMap.bandOut + 0.13
-            let p = Self.project(x: sin(mid) * r, z: -cos(mid) * r, R: R)
+            let r = StorageDiscMap.bandOut + 0.17   // clear of the rim
+            // On the near half the rim's side face hangs below the top surface: project at the slab's foot so the label sits outside it.
+            let p = Self.project(x: sin(mid) * r, z: -cos(mid) * r, R: R, y: cos(mid) < 0 ? 0 : StorageDiscMap.slabH)
             let col = NSColor(srgbRed: CGFloat(colors[StorageDiscMap.kinds.firstIndex(of: sc.kind) ?? 0].x), green: CGFloat(colors[StorageDiscMap.kinds.firstIndex(of: sc.kind) ?? 0].y), blue: CGFloat(colors[StorageDiscMap.kinds.firstIndex(of: sc.kind) ?? 0].z), alpha: 1)
             let a = v.setColor(light ? col.blended(withFraction: 0.45, of: .black) ?? col : col.blended(withFraction: 0.25, of: .white) ?? col)
             v.fit(changed: v.setText(txt) || a)

@@ -215,6 +215,8 @@ final class HelperTab: SettingsTabController {
     let button = NSButton(title: "", target: nil, action: nil)
     private(set) var state = HelperPanelState.make(.unknown, runsFromApplications: false, translocated: false)
     private var timer: Timer?
+    /// Last answer other than `.unknown`, kept so the tab opens on it instead of "Checking…".
+    private static var lastKnown: HelperHealth = .unknown
 
     init(health: @escaping () -> HelperHealth) {
         self.health = health
@@ -240,7 +242,9 @@ final class HelperTab: SettingsTabController {
     }
 
     override func refresh() {
-        state = HelperPanelState.make(health(), runsFromApplications: HelperInstaller.runsFromApplications(), translocated: HelperInstaller.isTranslocated())
+        var h = health()
+        if h == .unknown { h = Self.lastKnown } else { Self.lastKnown = h }
+        state = HelperPanelState.make(h, runsFromApplications: HelperInstaller.runsFromApplications(), translocated: HelperInstaller.isTranslocated())
         dot.attributedStringValue = NSAttributedString(string: "\u{25CF}", attributes: [.font: NSFont.systemFont(ofSize: 9), .foregroundColor: state.dot])
         status.stringValue = state.status
         detail.stringValue = state.detail ?? ""
