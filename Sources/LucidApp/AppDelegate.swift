@@ -155,7 +155,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
-    func applicationWillTerminate(_ notification: Notification) { BatteryModel.shared.save() }
+    func applicationWillTerminate(_ notification: Notification) { BatteryModel.shared.save(); TelemetryController.shared.flushAtQuit() }
 
     private func startSampling(_ sampler: Sampler) {
         let hooks = testHooks
@@ -327,6 +327,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
     private var settingsWindow: SettingsWindow?
     @objc private func openSettings(_ sender: Any?) { openSettings(tab: nil) }
     private func openSettings(tab: SettingsTab?) {
+        TelemetryController.shared.settingsOpened()
         if settingsWindow == nil { settingsWindow = SettingsWindow(helperHealth: { [weak self] in self?.shell?.helperHealth ?? .unknown }) }
         settingsWindow?.show(tab: tab)
     }

@@ -1,4 +1,6 @@
+import LucidShared
 import AppKit
+import LucidShared
 import LucidCore
 import LucidDesign
 import LucidHelperKit
@@ -290,6 +292,7 @@ final class SidebarStatusView: NSView {
             try HelperInstaller.register()
             HelperInstaller.openSystemSettings()
         } catch {
+            LucidLog.error(.helperRegisterFailed, in: .helper, "\(error)")
             // SMAppService answers "requires approval" as an error on first registration: that is the normal path.
             if HelperInstaller.statusText() == "requiresApproval" { HelperInstaller.openSystemSettings() }
             else { helperText.stringValue = "Could not enable the helper."; helperText.toolTip = "\(error)"; needsLayout = true }

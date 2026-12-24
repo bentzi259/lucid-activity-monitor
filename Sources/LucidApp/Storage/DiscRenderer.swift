@@ -1,3 +1,4 @@
+import LucidShared
 import AppKit
 import Metal
 import LucidDesign
@@ -20,7 +21,7 @@ final class StorageDiscRenderer {
             let src = StorageDiscShaders.source
             func pipe(_ vs: String, _ fs: String) throws -> MTLRenderPipelineState { try g.overPipeline(source: src, vertex: vs, fragment: fs) }
             disc = try pipe("d_vs", "d_fs"); dots = try pipe("p_vs", "p_fs")
-        } catch { print("storage disc shaders:", error); return nil }
+        } catch { print("storage disc shaders:", error); LucidLog.error(.shaderCompileFailed, in: .app, "\(error)"); return nil }
     }
 
     private func encode(_ u: [Float], particles: Bool, into target: MTLTexture, cb: MTLCommandBuffer) {

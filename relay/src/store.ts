@@ -21,6 +21,12 @@ export const LIMITS = {
   prefixPerHour: 10,
   prefixPerDay: 30,
   retentionDays: 30,
+  /** Usage statistics (/v1/events): same per-prefix idea, own counters. A client sends ~2 requests per hour at most; many Macs may share one network. */
+  eventRequestsPerHour: 40,
+  eventRequestsPerDay: 300,
+  /** D1 free plan: 100,000 rows written a day, and every event costs 3 (the row and 2 indexes). Past this budget the Worker answers 429 instead of failing. */
+  eventPointsPerDay: 25_000,
+  statsRequestsPerHour: 120,
 };
 
 export type IngestResult = "stored" | "duplicate" | "rate_limited";
@@ -85,8 +91,27 @@ export class ReportStore extends DurableObject<StoreEnv> {
     return run;
   }
 
-  private bump(key: string, day: string): number {
-    this.sql.exec(`INSERT INTO counters (k, day, n) VALUES (?, ?, 1) ON CONFLICT(k) DO UPDATE SET n = n + 1`, key, day);
+  /** Rate limits for a statistics request of `points` events: per network prefix (hashed, never the raw IP) and one global daily budget. */
+  async admitEvents(ip: string, points: number, nowMs: number): Promise<"ok" | "rate_limited"> {
+    const day = dayOf(nowMs);
+    await this.housekeeping(nowMs, day);
+    const salt = this.salt();
+    const dayHash = (await hmacHex(salt, `${day}|${networkPrefix(ip)}`)).slice(0, 24);
+    const hour = new Date(nowMs).toISOString().slice(0, 13);
+    if (this.bump(`evip:${dayHash}:${hour}`, day) > LIMITS.eventRequestsPerHour || this.bump(`evipd:${dayHash}`, day) > LIMITS.eventRequestsPerDay) return "rate_limited";
+    if (this.bump(`evpts:${day}`, day, points) > LIMITS.eventPointsPerDay) return "rate_limited";
+    return "ok";
+  }
+
+  async admitStats(ip: string, nowMs: number): Promise<"ok" | "rate_limited"> {
+    const day = dayOf(nowMs);
+    await this.housekeeping(nowMs, day);
+    const h = (await hmacHex(this.salt(), `${day}|${networkPrefix(ip)}`)).slice(0, 24);
+    return this.bump(`stip:${h}:${new Date(nowMs).toISOString().slice(0, 13)}`, day) > LIMITS.statsRequestsPerHour ? "rate_limited" : "ok";
+  }
+
+  private bump(key: string, day: string, by = 1): number {
+    this.sql.exec(`INSERT INTO counters (k, day, n) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET n = n + ?`, key, day, by, by);
     return this.sql.exec<{ n: number }>(`SELECT n FROM counters WHERE k = ?`, key).one().n;
   }
   private get(key: string): number {

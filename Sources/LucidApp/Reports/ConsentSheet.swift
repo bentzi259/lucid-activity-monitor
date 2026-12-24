@@ -26,20 +26,30 @@ final class ConsentSheet: NSObject {
     private static var current: ConsentSheet?
     private let panel: NSPanel
     private weak var parent: NSWindow?
-    private weak var controller: ReportsController?
+    private let onAnswer: (Bool) -> Void
+    private let example: @MainActor () async -> String
     private let stack = NSStackView()
-    private var example: NSScrollView?
+    private var exampleView: NSScrollView?
     private let exampleButton = NSButton()
     private var answerButtons: [NSButton] = []
 
+    static let title = "Share anonymous usage statistics and problem reports?"
     static let lines = [
-        "Sent: your Mac model, chip, macOS and Lucid version, and what failed. Fixed numbers and labels only.",
-        "Never sent: process or app names, file paths, your name, or anything you typed.",
-        "Reports appear on GitHub only as counts across several Macs. You can change this any time in Settings \u{203A} Privacy.",
+        "Usage statistics: your Mac model, chip, macOS and Lucid version, which pages and features are used, and a random install ID that counts each Mac once. Counts and labels only.",
+        "Problem reports: what failed, if Lucid crashes or a sensor stops answering. They appear on GitHub only as counts across several Macs.",
+        "Never sent: process or app names, file paths, your name, speed-test results or anything you typed. No account, and no IP address is stored.",
+        "Turn each one off any time in Settings \u{203A} Privacy, where you can also see exactly what is sent.",
     ]
+    /// The two answers. The first is the default button (Return); the second is Escape.
+    static let shareTitle = "Share anonymously"
+    static let dontShareTitle = "Don\u{2019}t share"
 
     static func present(on window: NSWindow, controller: ReportsController) {
-        let s = ConsentSheet(controller: controller, parent: window)
+        let s = ConsentSheet(parent: window, onAnswer: { controller.choose(share: $0) }, example: {
+            let usage = TelemetryController.shared.engine.exampleJSON()
+            let report = await controller.engine.exampleReport().json()
+            return "// Usage statistics (one request)\n" + usage + "\n\n// Problem report (only if something fails)\n" + report
+        })
         current = s
         window.beginSheet(s.panel) { _ in current = nil }
         // A key press meant for another app just as the sheet appears must not count as an answer: the buttons wake up after a moment.
@@ -47,17 +57,19 @@ final class ConsentSheet: NSObject {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { for b in s.answerButtons { b.isEnabled = true } }
     }
 
-    private init(controller: ReportsController, parent: NSWindow) {
-        self.controller = controller
+    /// `onAnswer(true)` = Share anonymously. The sheet never answers by itself: nothing is shared before a button is pressed.
+    init(parent: NSWindow?, onAnswer: @escaping (Bool) -> Void, example: @escaping @MainActor () async -> String) {
+        self.onAnswer = onAnswer
+        self.example = example
         self.parent = parent
         panel = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 480, height: 260), styleMask: [.titled], backing: .buffered, defer: false)
         super.init()
-        panel.title = "Problem reports"
+        panel.title = "Privacy"
         stack.orientation = .vertical
         stack.alignment = .leading
         stack.spacing = 10
         stack.edgeInsets = NSEdgeInsets(top: 20, left: 22, bottom: 18, right: 22)
-        let head = NSTextField(labelWithString: "Send anonymous problem reports?")
+        let head = NSTextField(wrappingLabelWithString: Self.title)
         head.font = NSFont.systemFont(ofSize: 15, weight: .semibold)
         stack.addArrangedSubview(head)
         for l in Self.lines {
@@ -70,9 +82,9 @@ final class ConsentSheet: NSObject {
         exampleButton.bezelStyle = .inline
         exampleButton.target = self; exampleButton.action = #selector(toggleExample)
         stack.addArrangedSubview(exampleButton)
-        let send = NSButton(title: "Send automatically", target: self, action: #selector(sendAuto))
+        let send = NSButton(title: Self.shareTitle, target: self, action: #selector(sendAuto))
         send.keyEquivalent = "\r"
-        let no = NSButton(title: "Don\u{2019}t send", target: self, action: #selector(dontSend))
+        let no = NSButton(title: Self.dontShareTitle, target: self, action: #selector(dontSend))
         no.keyEquivalent = "\u{1b}"
         answerButtons = [send, no]
         let spacer = NSView()
@@ -95,15 +107,15 @@ final class ConsentSheet: NSObject {
     }
 
     @objc private func toggleExample() {
-        if let e = example {
-            e.removeFromSuperview(); example = nil; exampleButton.title = "See an example"
+        if let e = exampleView {
+            e.removeFromSuperview(); exampleView = nil; exampleButton.title = "See an example"
         } else {
             exampleButton.title = "Hide example"
             Task { @MainActor in
-                let json = await controller?.engine.exampleReport().json() ?? "{}"
-                let v = makeJSONView(json)
+                let json = await example()
+                let v = makeJSONView(json, height: 260)
                 stack.insertArrangedSubview(v, at: Self.lines.count + 2)
-                example = v
+                exampleView = v
                 stack.superview?.layoutSubtreeIfNeeded()
                 panel.setContentSize(stack.superview!.fittingSize)
             }
@@ -112,11 +124,15 @@ final class ConsentSheet: NSObject {
         panel.setContentSize(stack.superview!.fittingSize)
     }
 
-    private func finish(_ c: ReportConsent) {
-        controller?.choose(c)
+    /// For tests: the answer buttons in order (Don't share, Share anonymously) and which one answers on Return.
+    var answerButtonInfo: [(title: String, isDefault: Bool, enabled: Bool)] { answerButtons.reversed().map { ($0.title, $0.keyEquivalent == "\r", $0.isEnabled) } }
+    func press(_ share: Bool) { finish(share) }
+
+    private func finish(_ share: Bool) {
+        onAnswer(share)
         parent?.endSheet(panel)
         panel.orderOut(nil)
     }
-    @objc private func sendAuto() { finish(.on) }
-    @objc private func dontSend() { finish(.off) }
+    @objc private func sendAuto() { finish(true) }
+    @objc private func dontSend() { finish(false) }
 }

@@ -6,7 +6,14 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased]
 
 ### Added
-- Speed test on the Network page: download, upload and responsiveness in plain words, with the previous result. Uses Apple's `networkQuality` and Apple's servers. Runs by itself when you open Network and the last test is over an hour old, and once a day in the background. Never on a hotspot or in Low Data Mode; off switch in Settings › Speed test.
+- Speed test on the Network page: download, upload and responsiveness in plain words, with the previous result. Uses Apple's `networkQuality` and Apple's servers. Runs by itself when you open Network and the last test is over an hour old, and once a day in the background. Never on a hotspot or in Low Data Mode; off switch in Settings › Network.
+- Optional anonymous **usage statistics** (Mac family, chip, macOS and Lucid version, pages and features used, performance buckets, error-code counts) next to the problem reports. One first-launch question ("Share anonymously" / "Don't share") covers both; each has its own switch in Settings › Privacy, which will also offer **Show what is sent** and **Reset install ID**. Fixed words and numbers only, a stable random install ID, capped at ~100 events a day, nothing sent before you answer. Stored in the EU. See [docs/PRIVACY.md](docs/PRIVACY.md).
+- Relay: `POST /v1/events` (D1, EU jurisdiction, 90-day retention), a private token-protected stats endpoint and a Grafana dashboard (`relay/DASHBOARD.md`).
+- `LucidLog`: one typed logging wrapper over `os.Logger` (subsystem `io.github.bentzi259.lucid`); failures route through it and only their codes are counted.
+- After a crash, Lucid offers once per crash to open a pre-filled GitHub issue.
+
+### Changed
+- "No analytics" in the README and privacy notes is replaced with the optional, visible statistics described above.
 
 ## [0.9.0] - Unreleased (beta)
 

@@ -1,3 +1,4 @@
+import LucidShared
 import AppKit
 import LucidCore
 import LucidInsight
@@ -63,6 +64,8 @@ enum RowActions {
         show(alert, window: window) { response in
             guard response == .alertFirstButtonReturn else { return }
             let result = execute(target, force: force)
+            TelemetryController.shared.feature(force ? .processForceQuit : .processQuit)
+            if case .failed = result { LucidLog.warning(.processActionFailed, in: .app, "\(force ? "force quit" : "quit")") }
             if case .done = result {} else {
                 let msg: String
                 switch result {

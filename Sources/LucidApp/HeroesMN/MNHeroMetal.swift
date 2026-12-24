@@ -1,3 +1,4 @@
+import LucidShared
 import AppKit
 import Metal
 import QuartzCore
@@ -21,7 +22,7 @@ final class MNHeroRenderer {
             let src = source
             func pipe(_ vs: String, _ fs: String) throws -> MTLRenderPipelineState { try g.overPipeline(source: src, vertex: vs, fragment: fs) }
             scene = try pipe("d_vs", "d_fs"); dots = try pipe("p_vs", "p_fs")
-        } catch { print("hero shaders:", error); return nil }
+        } catch { print("hero shaders:", error); LucidLog.error(.shaderCompileFailed, in: .app, "\(error)"); return nil }
     }
 
     private func encode(_ u: [Float], particles: Bool, into target: MTLTexture, cb: MTLCommandBuffer) {
