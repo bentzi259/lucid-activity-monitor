@@ -4,6 +4,7 @@ import ServiceManagement
 import LucidCore
 import LucidDesign
 import LucidHelperKit
+import LucidReports
 import LucidShared
 @testable import Lucid
 
@@ -145,6 +146,37 @@ private final class FakeLogin: LoginItemService {
         #expect(p.identityBoxes[.claude]?.state == .on)
         #expect(IdentitySource.allCases.map(\.title) == ["Coding session names (Claude Code)", "Project and script names", "Docker container names", "VS Code helper roles"])
         #expect(IdentitySource.allCases.map(\.rawValue) == ["claude", "git", "docker", "vscode"])
+    }
+
+    @Test func privacyTabHasUsageAndProblemReportSwitchesWithTheirOwnButtons() {
+        let saved = TelemetrySettings.current
+        defer { TelemetrySettings.current = saved }
+        let d = Self.suite()
+        TelemetrySettings.current = TelemetrySettings(defaults: d)
+        let p = PrivacyTab(); _ = p.view
+        let r = p.reports
+        #expect(r.usageToggle.title == "Usage statistics" && r.reportsToggle.title == "Problem reports")
+        #expect(r.usageToggle.state == .off && r.reportsToggle.state == .off)   // undecided shows off
+        #expect(r.showSent.title == "Show what is sent\u{2026}" && r.resetID.title == "Reset ID")
+        // each switch writes only its own answer
+        r.usageToggle.state = .on
+        _ = r.usageToggle.target?.perform(r.usageToggle.action, with: r.usageToggle)
+        #expect(TelemetrySettings.current.usageEnabled)
+        #expect(TelemetrySettings.current.usageConsent == .on && ReportsSettings(defaults: d).consent == .undecided)
+        r.reportsToggle.state = .on
+        _ = r.reportsToggle.target?.perform(r.reportsToggle.action, with: r.reportsToggle)
+        #expect(TelemetrySettings.current.problemReportsEnabled)
+        r.usageToggle.state = .off
+        _ = r.usageToggle.target?.perform(r.usageToggle.action, with: r.usageToggle)
+        #expect(!TelemetrySettings.current.usageEnabled && TelemetrySettings.current.problemReportsEnabled)
+        // Reset ID: a new random id
+        let before = TelemetrySettings.current.installID()
+        _ = r.resetID.target?.perform(r.resetID.action, with: r.resetID)
+        #expect(TelemetrySettings.current.installID() != before)
+        // the switches follow the stored answers when the tab refreshes
+        TelemetrySettings.current.usageEnabled = true; TelemetrySettings.current.problemReportsEnabled = false
+        p.refresh()
+        #expect(r.usageToggle.state == .on && r.reportsToggle.state == .off)
     }
 
     @Test func tabsFitTheirContent() {

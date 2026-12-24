@@ -290,11 +290,12 @@ final class SidebarStatusView: NSView {
         guard helper == .notRegistered else { HelperInstaller.openSystemSettings(); return }
         do {
             try HelperInstaller.register()
+            TelemetryController.shared.feature(.helperEnabled)
             HelperInstaller.openSystemSettings()
         } catch {
             LucidLog.error(.helperRegisterFailed, in: .helper, "\(error)")
             // SMAppService answers "requires approval" as an error on first registration: that is the normal path.
-            if HelperInstaller.statusText() == "requiresApproval" { HelperInstaller.openSystemSettings() }
+            if HelperInstaller.statusText() == "requiresApproval" { TelemetryController.shared.feature(.helperEnabled); HelperInstaller.openSystemSettings() }
             else { helperText.stringValue = "Could not enable the helper."; helperText.toolTip = "\(error)"; needsLayout = true }
         }
     }

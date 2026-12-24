@@ -89,7 +89,7 @@ final class TelemetryController {
 
     /// At quit: a short last send (the process ends soon after, so this waits at most 2 s).
     func flushAtQuit() {
-        guard !Diagnostics.enabled else { return }
+        guard !Diagnostics.enabled || ReportsSettings.localRelayOverride() != nil else { return }
         let sem = DispatchSemaphore(value: 0)
         Task.detached { [engine] in await engine.flush(); sem.signal() }
         _ = sem.wait(timeout: .now() + 2)

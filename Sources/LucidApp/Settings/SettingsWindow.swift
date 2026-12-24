@@ -2,6 +2,7 @@ import AppKit
 import LucidCore
 import LucidDesign
 import LucidHelperKit
+import LucidReports
 
 /// The tabs of the Settings window, in order. The raw value is also what LUCID_OPEN_SETTINGS=<tab> takes.
 enum SettingsTab: String, CaseIterable {
@@ -263,9 +264,10 @@ final class HelperTab: SettingsTabController {
         guard state.action == .enable else { HelperInstaller.openSystemSettings(); return }
         do {
             try HelperInstaller.register()
+            TelemetryController.shared.feature(.helperEnabled)
             HelperInstaller.openSystemSettings()
         } catch {
-            if HelperInstaller.statusText() == "requiresApproval" { HelperInstaller.openSystemSettings() }
+            if HelperInstaller.statusText() == "requiresApproval" { TelemetryController.shared.feature(.helperEnabled); HelperInstaller.openSystemSettings() }
             else { detail.stringValue = "Could not enable the helper."; detail.toolTip = "\(error)"; detail.isHidden = false }
         }
     }
@@ -282,7 +284,8 @@ final class PrivacyTab: SettingsTabController {
 
     override var items: [SettingsForm.Item] {
         var out: [SettingsForm.Item] = [
-            .row(.init("Problem reports", reports.toggle, note: reports.note)),
+            .row(.init("Usage statistics", reports.usageToggle, note: reports.usageNote)),
+            .row(.init("Problem reports", reports.reportsToggle, note: reports.reportsNote)),
             .row(.init(nil, reports.buttons)),
             .separator,
             .row(.init("Smarter process names", SettingsForm.note("Read on this Mac only. Never sent or saved."))),

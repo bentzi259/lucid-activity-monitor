@@ -26,7 +26,7 @@ public final class TelemetryEngine: @unchecked Sendable {
 
     public init(store: TelemetryStore = TelemetryStore(), settings: TelemetrySettings = .current, reports: ReportsSettings? = nil,
                 transport: ReportTransport = URLSessionTransport(userAgent: "Lucid"), sendingBuild: Bool = ReportsSettings.isSendingBuild(),
-                recording: Bool = !Diagnostics.enabled, context: @escaping @Sendable () -> MachineContext = { MachineContext.current() },
+                recording: Bool = !Diagnostics.enabled || ReportsSettings.localRelayOverride() != nil, context: @escaping @Sendable () -> MachineContext = { MachineContext.current() },
                 clock: @escaping @Sendable () -> Date = { Date() }) {
         self.store = store; self.settings = settings; self.reports = reports ?? ReportsSettings(defaults: settings.defaults); self.transport = transport
         self.sendingBuild = sendingBuild; self.recording = recording; self.context = context; self.clock = clock

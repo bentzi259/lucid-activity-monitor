@@ -130,6 +130,7 @@ final class SpeedTestController {
     func runNow(automatic: Bool = false) {
         guard state != .running else { return }
         state = .running
+        TelemetryController.shared.feature(automatic ? .speedTestAuto : .speedTestRun)
         if automatic { settings.lastAutoAttempt = Date() }
         task = Task { [weak self] in
             let r = await SpeedTestRunner.run(automatic: automatic)

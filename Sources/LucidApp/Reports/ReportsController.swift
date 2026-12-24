@@ -25,7 +25,8 @@ final class ReportsController {
         let defaults = diag ? (env["LUCID_REPORTS_SUITE"].flatMap { UserDefaults(suiteName: $0) } ?? .standard) : .standard
         let dir = diag ? (env["LUCID_REPORTS_DIR"].map { URL(fileURLWithPath: $0, isDirectory: true) } ?? ReportQueue.defaultDir) : ReportQueue.defaultDir
         settings = ReportsSettings(defaults: defaults)
-        engine = ReportsEngine(settings: settings, queue: ReportQueue(dir: dir), transport: URLSessionTransport(userAgent: "Lucid"))
+        let crashDir = diag ? (env["LUCID_CRASH_DIR"].map { URL(fileURLWithPath: $0, isDirectory: true) } ?? CrashScanner.defaultDir) : CrashScanner.defaultDir
+        engine = ReportsEngine(settings: settings, queue: ReportQueue(dir: dir), transport: URLSessionTransport(userAgent: "Lucid"), crashDir: crashDir)
     }
 
     /// After the window is on screen: expected sensors, the hero watchdog hook, the crash-file scan, a periodic send, and the consent sheet.

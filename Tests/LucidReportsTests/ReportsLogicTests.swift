@@ -293,4 +293,22 @@ let nowSec = 1_797_900_000
         let junk = MachineContext.from(c, version: "dev build!", build: nil)
         #expect(junk.appVersion == "0.0.0" && junk.build == 0)
     }
+
+    @Test func localRelayOverrideIsHonouredOnlyInDiagnosticsAndOnlyForThisMac() {
+        let ok = ["LUCID_RELAY_LOCAL": "http://127.0.0.1:8787"]
+        #expect(ReportsSettings.localRelayOverride(env: ok, diagnostics: true) == "http://127.0.0.1:8787")
+        #expect(ReportsSettings.localRelayOverride(env: ["LUCID_RELAY_LOCAL": "http://localhost:8787/"], diagnostics: true) == "http://localhost:8787")
+        // not in a normal run
+        #expect(ReportsSettings.localRelayOverride(env: ok, diagnostics: false) == nil)
+        // never another host, https, credentials, paths, look-alikes
+        for bad in ["http://example.com", "http://192.168.1.5:8787", "http://127.0.0.1.evil.com", "http://evil.com@127.0.0.1", "http://127.0.0.1@evil.com",
+                    "https://127.0.0.1:8787", "http://127.0.0.1:8787/x", "http://127.0.0.1:8787?a=1", "http://[::1]:8787", "http://0.0.0.0:8787", "ftp://127.0.0.1", "127.0.0.1:8787"] {
+            #expect(ReportsSettings.localRelayOverride(env: ["LUCID_RELAY_LOCAL": bad], diagnostics: true) == nil, "\(bad)")
+        }
+        // a normal build ignores it; a test run with it may send, one without may not
+        #expect(!ReportsSettings.isSendingBuild(diagnostics: false, debugBuild: false, bundlePath: "/x/Lucid.app", env: ok))
+        #expect(ReportsSettings.isSendingBuild(diagnostics: true, debugBuild: false, bundlePath: "/x/Lucid.app", env: ok))
+        #expect(!ReportsSettings.isSendingBuild(diagnostics: true, debugBuild: false, bundlePath: "/x/Lucid.app", env: [:]))
+        #expect(!ReportsSettings.isSendingBuild(diagnostics: true, debugBuild: false, bundlePath: "/x/Lucid.app", env: ["LUCID_RELAY_LOCAL": "http://example.com"]))
+    }
 }
