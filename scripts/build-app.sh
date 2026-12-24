@@ -35,6 +35,8 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Library/LaunchDaemons" "$APP/Contents/Resources"
 cp "$BIN/$APP_EXE" "$APP/Contents/MacOS/"
 cp "$BIN/LucidHelper" "$APP/$HELPER_BIN"
+# Drop debug-map entries: they hold absolute build paths (the builder's home folder) that must not ship.
+strip -S "$APP/Contents/MacOS/$APP_EXE" "$APP/$HELPER_BIN"
 codesign -f -o runtime -s "$SIGN_ID" -i "$HELPER_ID" "$APP/$HELPER_BIN"
 echo "helper: built $(shasum -a 256 "$APP/$HELPER_BIN" | cut -c1-16) (a changed helper needs approval in Login Items again)"
 cp "$INFO" "$APP/Contents/"

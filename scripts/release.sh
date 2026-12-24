@@ -9,6 +9,8 @@ VER=$(plutil -extract CFBundleShortVersionString raw Resources/Info.plist)
 OUT=${OUT:-build}
 CONFIG=release ./scripts/build-app.sh
 mkdir -p builds.noindex/release
+# Nothing that ships may name the builder's home folder (compilers embed build paths).
+if LC_ALL=C grep -rlaF "$HOME/" "builds.noindex/$OUT/Lucid.app"; then echo "ERROR: the files above contain $HOME"; exit 1; fi
 ZIP=builds.noindex/release/Lucid-$VER.zip
 rm -f "$ZIP" "$ZIP.sha256"
 ditto -c -k --keepParent "builds.noindex/$OUT/Lucid.app" "$ZIP"
