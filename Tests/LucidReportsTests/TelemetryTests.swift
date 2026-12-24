@@ -106,6 +106,9 @@ private func engine(usage: ReportConsent = .on, reports: ReportConsent = .on, re
     }
     @Test func modelFamilies() {
         #expect(Telemetry.family(ofModel: "MacBookPro18,3") == .macbookpro && Telemetry.family(ofModel: "Mac14,13") == .macstudio && Telemetry.family(ofModel: "Mac14,3") == .macmini)
+        #expect(Telemetry.family(ofModel: "Mac17,7", hasBattery: true, fanCount: 2) == .macbookpro)
+        #expect(Telemetry.family(ofModel: "Mac15,12", hasBattery: true, fanCount: 0) == .macbookair)
+        #expect(Telemetry.family(ofModel: "Mac16,99", hasBattery: false, fanCount: 1) == .other)
         #expect(Telemetry.family(ofModel: "VirtualMac2,1") == .vm && Telemetry.family(ofModel: nil) == .other && Telemetry.majorMinor("26.1.2") == "26.1")
     }
     @Test func buckets() {

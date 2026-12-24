@@ -58,7 +58,7 @@ public final class TelemetryEngine: @unchecked Sendable {
     }
     public func dailyDescription(helper: Telemetry.Helper, motion: Telemetry.Motion, picture: Telemetry.Picture, appearance: Telemetry.Appearance) -> Telemetry.Daily {
         let c = context()
-        return .init(family: Telemetry.family(ofModel: c.model), chip: c.chip, cpuP: c.cpuP, cpuE: c.cpuE, gpuCores: c.gpuCores, battery: c.hasBattery,
+        return .init(family: Telemetry.family(ofModel: c.model, hasBattery: c.hasBattery, fanCount: c.fanCount), chip: c.chip, cpuP: c.cpuP, cpuE: c.cpuE, gpuCores: c.gpuCores, battery: c.hasBattery,
                      helper: helper, motion: motion, picture: picture, appearance: appearance)
     }
     /// At most once a day, and only on a random share of days (`sampleRate`), so the volume stays small.

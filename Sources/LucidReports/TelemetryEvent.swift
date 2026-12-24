@@ -28,14 +28,16 @@ public enum Telemetry {
         }
     }
 
-    /// "MacBookPro18,3" -> macbookpro. Mac mini and Mac Studio share the plain "Mac" prefix, so those are told apart by a short list of known identifiers.
-    public static func family(ofModel id: String?) -> Family {
+    /// "MacBookPro18,3" -> macbookpro. Since 2023 every new Mac reports a plain "MacNN,N", so after a short list of known
+    /// desktops, a "Mac" with a battery is a MacBook: no fans means an Air, fans mean a Pro.
+    public static func family(ofModel id: String?, hasBattery: Bool = false, fanCount: Int = 0) -> Family {
         guard let id else { return .other }
         let studio: Set<String> = ["Mac13,1", "Mac13,2", "Mac14,13", "Mac14,14", "Mac15,14", "Mac16,9"]
         let mini: Set<String> = ["Mac14,3", "Mac14,12", "Mac16,10", "Mac16,11"]
         if studio.contains(id) { return .macstudio }
         if mini.contains(id) { return .macmini }
         for (p, f) in [("MacBookPro", Family.macbookpro), ("MacBookAir", .macbookair), ("Macmini", .macmini), ("iMac", .imac), ("MacPro", .macpro), ("VirtualMac", .vm)] where id.hasPrefix(p) { return f }
+        if id.hasPrefix("Mac"), hasBattery { return fanCount == 0 ? .macbookair : .macbookpro }
         return .other
     }
 
