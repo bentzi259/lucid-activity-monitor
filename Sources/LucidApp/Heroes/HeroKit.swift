@@ -1,3 +1,4 @@
+import LucidShared
 import AppKit
 import Metal
 import QuartzCore
@@ -74,7 +75,7 @@ final class ChipHeroRenderer {
         atlas = t; smp = s
         do {
             pipe = try g.overPipeline(source: source, vertex: "h_vs", fragment: "h_fs")
-        } catch { print("hero shaders (\(name)):", error); return nil }
+        } catch { print("hero shaders (\(name)):", error); LucidLog.error(.shaderCompileFailed, in: .app, "\(error)"); return nil }
     }
 
     /// Uploads the labels (only when they changed) and builds the mip levels.

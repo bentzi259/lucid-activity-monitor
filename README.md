@@ -31,7 +31,7 @@ The fan is loud. Activity Monitor says `mds_stores` is at 99%, or `kernel_task` 
 
 **Lucid tells you, in the app.** It groups processes under the app that owns them and explains each one: what it does, why it may be using CPU, memory, energy, disk or network, whether that is normal, and what happens if it stops. Then it draws your Mac (every core, the GPU, memory, disk) so you can see where the load is.
 
-**No account. No analytics. Nothing leaves your Mac unless you say yes** ([privacy](#privacy)). Beta (0.9): run it next to Activity Monitor for now.
+**No account. No ads. Anonymous usage statistics and problem reports are optional: you choose on first launch, can turn each off in Settings › Privacy, and can see exactly what is sent. Nothing leaves your Mac unless you say yes** ([privacy](#privacy)). Beta (0.9): run it next to Activity Monitor for now.
 
 ## Install
 
@@ -100,7 +100,7 @@ The sidebar has Overview, Apps, Processes, CPU, Memory, Energy, GPU, Storage, Ne
 | "Why is my Mac slow?" diagnosis | No | Yes, local rules |
 | Groups processes by app, git project or task | — | Yes |
 | Shows your Mac as a live picture | Graphs | CPU cores, GPU, memory, disk, network pages and three Overview pictures |
-| Account, analytics | None | None (optional anonymous problem reports, asked once) |
+| Account, ads | None | None (optional anonymous usage statistics and problem reports, asked once) |
 | Open source | No | Yes, MIT |
 | Runs on | Any Mac | Apple silicon, macOS 26 |
 
@@ -108,11 +108,12 @@ Also: **group by git project** (repo, worktrees, dev servers) so you can tell wh
 
 ## Privacy
 
-No account, analytics or ads. Apart from optional problem reports, Lucid makes no network connections of its own.
+No account, no ads. Anonymous usage statistics and problem reports are optional: you choose on first launch, can turn each off in Settings › Privacy, and can see exactly what is sent. Apart from those two, Lucid makes no network connections of its own.
 
 - **Problem reports** (if Lucid crashes, hangs or a sensor fails) hold fixed numbers and labels only: never process names, app names, paths, user names or anything you typed.
-- **You are asked once**, on first launch. Nothing is sent before you answer; "Don't send" keeps reports on your Mac.
-- **Turn it off:** Settings › Privacy › *Send problem reports automatically*, or `defaults write io.github.bentzi259.lucid ReportsEnabled -bool false`.
+- **Usage statistics** (which Mac model, chip and macOS, which pages and features are used) are fixed labels and counts, tied only to a random install ID you can reset. Full field list and caps: [docs/PRIVACY.md](docs/PRIVACY.md). They are stored in the EU.
+- **You are asked once**, on first launch, with one question for both. Nothing is sent before you answer; "Don't share" keeps everything on your Mac.
+- **Turn it off:** Settings › Privacy › *Usage statistics* and *Problem reports*, or `defaults write io.github.bentzi259.lucid UsageStatsEnabled -bool false` and `... ReportsEnabled -bool false`.
 - **Public only as counts:** a public GitHub issue is opened only when at least 3 installs on at least 2 days see the same problem. Development builds never send.
 
 Every field, retention and the relay: [docs/PRIVACY.md](docs/PRIVACY.md).

@@ -7,6 +7,8 @@ compatibility_date = "2025-09-01"
 GITHUB_REPO = "bentzi259/lucid-activity-monitor"
 # Set to "1" (dashboard or `wrangler deploy --var DISABLED:1`) to answer 410 to everything.
 DISABLED = "0"
+# All Durable Object state lives in the EU jurisdiction. The jurisdiction is part of the object id, so it must be set from the very first deploy.
+STORE_JURISDICTION = "eu"
 
 # Secrets (never in this file): GITHUB_APP_ID, GITHUB_APP_PRIVATE_KEY, IP_SALT
 #   npx wrangler secret put GITHUB_APP_ID
@@ -20,3 +22,18 @@ class_name = "ReportStore"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["ReportStore"]
+
+# Usage statistics (POST /v1/events) live in D1, jurisdiction "eu". Create the database FIRST with:
+#   npx wrangler d1 create lucid-events --jurisdiction eu
+# and paste its database_id below, then: npx wrangler d1 migrations apply lucid-events --remote
+[[d1_databases]]
+binding = "DB"
+database_name = "lucid-events"
+database_id = "REPLACE_WITH_DATABASE_ID"
+migrations_dir = "migrations"
+
+# Daily clean-up: statistics rows older than 90 days are deleted.
+[triggers]
+crons = ["17 3 * * *"]
+
+# Secret for the private dashboard endpoint (GET /v1/stats/<query>): npx wrangler secret put STATS_TOKEN

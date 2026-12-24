@@ -1,3 +1,4 @@
+import LucidShared
 import Foundation
 
 /// Where the diagnostic hooks may write files (LUCID_PERF_FILE, LUCID_SNAPSHOT, LUCID_SNAP_DIR): under the
@@ -40,6 +41,7 @@ public enum SafeOutput {
     /// `allowed`, with a one-line note on stderr when the path is refused.
     public static func checked(_ path: String, for what: String) -> String? {
         if let ok = allowed(path) { return ok }
+        LucidLog.warning(.safeOutputRefused, in: .app, "\(what)")
         FileHandle.standardError.write(Data("Lucid: \(what) must point into the temporary folder, ~/Library/Caches or ~/Library/Logs; ignored: \(path)\n".utf8))
         return nil
     }

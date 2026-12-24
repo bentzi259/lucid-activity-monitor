@@ -1,3 +1,4 @@
+import LucidShared
 import AppKit
 import Metal
 import CoreGraphics
@@ -41,7 +42,7 @@ public final class CosmosRenderer {
         guard let g = GPUContext.shared else { return nil }
         let d = g.device
         device = d; queue = g.queue
-        do { (library, libraryKey) = try g.library(source: CosmosShaders.source) } catch { return nil }
+        do { (library, libraryKey) = try g.library(source: CosmosShaders.source) } catch { LucidLog.error(.shaderCompileFailed, in: .cosmos, "\(error)"); return nil }
         func ds(_ c: MTLCompareFunction, _ w: Bool) -> MTLDepthStencilState {
             let x = MTLDepthStencilDescriptor(); x.depthCompareFunction = c; x.isDepthWriteEnabled = w
             return d.makeDepthStencilState(descriptor: x)!

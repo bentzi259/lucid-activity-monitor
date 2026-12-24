@@ -34,6 +34,32 @@ Lucid app ──POST /v1/report──▶ Worker ──▶ Durable Object (SQLite
 
 Cloudflare and GitHub see the sender's IP address in transit like any web service; the relay does not store it.
 
+## Usage statistics (`POST /v1/events`)
+
+A second endpoint takes batches of **usage events** (`daily`, `page`, `feature`, `perf`, `log`) with its own strict schema (`src/events.ts`, mirrored in `Sources/LucidReports/TelemetryEvent.swift`,
+a Swift test fails if the word lists differ). Bodies over 12 KB, more than 60 events, unknown fields or any value outside the fixed words are rejected. A request is either all identified events
+(`daily`/`page`/`feature`, with the install id) or all anonymous ones (`perf`/`log`, no id).
+
+- **Storage: Cloudflare D1, jurisdiction `eu`** (`migrations/0001_events.sql`, one row per event; the server's clock sets the day). The storage sits behind the small `EventSink` interface (`src/events.ts`, `src/d1sink.ts`), so switching it touches `sinkFor` in `src/index.ts` only.
+- **Rate limits:** the same hashed-network-prefix counters as reports (`LIMITS.eventRequestsPerHour/Day`) plus a global daily budget of 25,000 events (each costs 3 D1 rows written, the free plan allows 100,000 a day). Over budget: `429`.
+- **Retention:** a daily cron (`[triggers] crons`) deletes rows older than 90 days.
+- **Private read side:** `GET /v1/stats/<name>?from=YYYY-MM-DD&to=YYYY-MM-DD` runs one of a fixed list of named queries (`src/stats.ts`), never SQL from the request. It needs `Authorization: Bearer <STATS_TOKEN>`
+  (constant-time compare, rate-limited per network, `404` while the secret is unset). Grafana setup: [`DASHBOARD.md`](DASHBOARD.md).
+- `DISABLED=1` answers `410` here too.
+
+### EU jurisdiction (do this before the first deploy)
+
+Two things cannot be changed later, so create them in the EU from the start:
+
+```sh
+npx wrangler d1 create lucid-events --jurisdiction eu     # prints database_id: paste it into wrangler.toml
+npx wrangler d1 migrations apply lucid-events --remote
+```
+
+`--jurisdiction eu` is listed by `wrangler d1 create --help` (wrangler 4.86; checked locally, not against a live account). The report store (Durable Object) is addressed through `env.REPORT_STORE.jurisdiction("eu")`
+(`STORE_JURISDICTION = "eu"` in `wrangler.toml`); the jurisdiction is part of the object id, so a deploy that starts without it would create a different, non-EU object. Local tests set the variable to `""` because workerd cannot emulate jurisdictions.
+Cloudflare still sees each request's IP address in transit (it terminates TLS at its nearest edge, which may be outside the EU); only the stored data is EU-restricted.
+
 ## What the owner has to do (one time, about 15 minutes)
 
 Nothing here is done yet. Everything is free.
@@ -50,8 +76,11 @@ Nothing here is done yet. Everything is free.
    ```sh
    npm install
    npx wrangler login
+   npx wrangler d1 create lucid-events --jurisdiction eu        # paste database_id into wrangler.toml
+   npx wrangler d1 migrations apply lucid-events --remote
    npx wrangler secret put GITHUB_APP_ID           # paste the App ID
    npx wrangler secret put GITHUB_APP_PRIVATE_KEY  # paste the whole .pem (PKCS#1 or PKCS#8 both work)
+   npx wrangler secret put STATS_TOKEN             # for the private dashboard: `openssl rand -hex 32`
    npx wrangler secret put IP_SALT                 # any long random string, e.g. `openssl rand -hex 32` (without it a random salt is kept in the store)
    npx wrangler deploy
    ```

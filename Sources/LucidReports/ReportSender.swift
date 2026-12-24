@@ -1,4 +1,5 @@
 import Foundation
+import LucidShared
 
 public enum TransportResult: Equatable, Sendable { case status(Int), failure }
 
@@ -101,6 +102,7 @@ public struct ReportSender: Sendable {
             queue.remove(item); return .dropped
         default:    // 429, 5xx, other codes, no network
             st.failures += 1
+            LucidLog.warning(.reportSendFailed, in: .reports, "attempt \(st.failures)")
             st.nextAttempt = now.timeIntervalSince1970 + min(Self.backoffMax, Self.backoffBase * pow(2, Double(st.failures - 1)))
             save(st); return .retryLater
         }

@@ -209,6 +209,7 @@ final class ShellController: NSObject, NSToolbarDelegate, NSMenuItemValidation, 
 
     private func display(_ kind: ViewKind) {
         PerfLog.page(kind.rawValue)
+        TelemetryController.shared.page(kind)
         currentKind = kind
         WowCenter.shared.pageChanged()
         onViewChange?(kind)
@@ -306,6 +307,7 @@ final class ShellController: NSObject, NSToolbarDelegate, NSMenuItemValidation, 
     }
 
     @objc func diagnoseClicked(_ sender: Any?) {
+        TelemetryController.shared.feature(.diagnose)
         guard let s = latest else { return }
         findings = Diagnosis.run(s)
         requestedUntil = Date().addingTimeInterval(60)

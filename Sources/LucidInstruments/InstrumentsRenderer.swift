@@ -1,3 +1,4 @@
+import LucidShared
 import AppKit
 import Metal
 import os
@@ -38,7 +39,7 @@ public final class InstrumentsRenderer {
         guard let g = GPUContext.shared else { return nil }
         let d = g.device
         device = d; queue = g.queue
-        do { (library, libraryKey) = try g.library(source: InstrumentsShaders.source + InstrumentsDiskShader.source) } catch { Logger(subsystem: "app.lucid", category: "instruments").error("shader compile failed: \(String(describing: error), privacy: .public)"); return nil }
+        do { (library, libraryKey) = try g.library(source: InstrumentsShaders.source + InstrumentsDiskShader.source) } catch { LucidLog.error(.shaderCompileFailed, in: .instruments, "\(error)"); return nil }
         let bk = InstrumentsScene.bokeh
         guard let b = d.makeBuffer(bytes: bk, length: bk.count * 4, options: .storageModeShared) else { return nil }
         bokehBuffer = b

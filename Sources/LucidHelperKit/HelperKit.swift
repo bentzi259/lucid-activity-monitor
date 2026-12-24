@@ -268,6 +268,7 @@ public final class HelperClient: PrivilegedSource, HelperHealthReporting, Privil
                     locked { version = ping.components(separatedBy: "version=").last ?? ping }
                 }
             } catch {
+                LucidLog.warning(.helperXPCError, in: .helper, "\(error)")
                 invalidate()   // also releases the resumed connection: a hung helper must not leak one per attempt
                 recordFailure()
             }

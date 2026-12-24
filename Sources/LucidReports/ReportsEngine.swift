@@ -1,5 +1,6 @@
 import Foundation
 import LucidCore
+import LucidShared
 
 /// Ties it together: records a problem into the queue, scans the app's own crash files, sends what is allowed.
 /// Everything that can leave the Mac goes through `ReportSender`, which refuses before consent, when off, for the placeholder relay and in dev builds.
@@ -11,6 +12,7 @@ public actor ReportsEngine {
     private var cached: MachineContext?
     private let crashDir: URL
     private let clock: @Sendable () -> Date
+    private var findings: [CrashFinding] = []
 
     public init(settings: ReportsSettings = ReportsSettings(), queue: ReportQueue = ReportQueue(), transport: ReportTransport = URLSessionTransport(),
                 sendingBuild: Bool = ReportsSettings.isSendingBuild(), crashDir: URL = CrashScanner.defaultDir,
@@ -42,11 +44,16 @@ public actor ReportsEngine {
             if let b = p.build { c.build = b }
             let r = c.report(kind: .crash, signature: ReportSignature.make(kind: .crash, frames: p.frames, seed: p.exceptionSeed), frames: p.frames,
                              installId: settings.installID(), timestamp: p.timestamp ?? Int(f.modified.timeIntervalSince1970))
+            findings.append(CrashFinding(signature: r.signature, frames: p.frames, appVersion: c.appVersion, build: c.build, timestamp: r.timestamp,
+                                         exception: CrashFinding.cleanException(p.exceptionSeed)))
             if queue.enqueue(r, now: now) { made += 1 }
         }
         settings.lastScan = now
         return made
     }
+
+    /// The crashes `scanCrashes` found since the last call (for the "Report on GitHub" question).
+    public func takeCrashFindings() -> [CrashFinding] { defer { findings = [] }; return findings }
 
     @discardableResult
     public func flush() async -> [ReportSender.Outcome] {

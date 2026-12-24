@@ -1,3 +1,4 @@
+import LucidShared
 import AppKit
 import Metal
 import os
@@ -36,7 +37,7 @@ public final class VitalsRenderer {
         guard let g = GPUContext.shared else { return nil }
         let d = g.device
         device = d; queue = g.queue
-        do { (library, libraryKey) = try g.library(source: VitalsShaders.source) } catch { Logger(subsystem: "app.lucid", category: "vitals").error("shader compile failed: \(String(describing: error), privacy: .public)"); return nil }
+        do { (library, libraryKey) = try g.library(source: VitalsShaders.source) } catch { LucidLog.error(.shaderCompileFailed, in: .vitals, "\(error)"); return nil }
     }
 
     func pipe(_ vs: String, _ fs: String, format: MTLPixelFormat = .rgba16Float, add: Bool) -> MTLRenderPipelineState {

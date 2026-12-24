@@ -1,4 +1,6 @@
+import LucidShared
 import AppKit
+import LucidShared
 import QuartzCore
 
 /// A Metal picture host that can rebuild its frame path (display link and drawable size) when it stopped presenting.
@@ -67,6 +69,7 @@ public enum HeroWatchdog {
             guard let host, let owner = host.superview as? HeroRecoverable else { continue }
             lock.lock(); entries[k]?.last = now; _recoveries += 1; lock.unlock()   // at most once per stall window
             PerfLog.note("watchdog: \(type(of: owner)) presented nothing for \(Int((now - last) * 1000)) ms, recovering")
+            LucidLog.warning(.watchdogRebuild, in: .app, "\(type(of: owner)) stalled")
             onRecovery?()
             owner.watchdogRecover()
         }
