@@ -108,11 +108,12 @@ Also: **group by git project** (repo, worktrees, dev servers) so you can tell wh
 
 ## Privacy
 
-No account, analytics or ads. Apart from optional problem reports, Lucid makes no network connections of its own.
+No account, analytics or ads. Apart from optional problem reports and the speed test, Lucid makes no network connections of its own.
 
 - **Problem reports** (if Lucid crashes, hangs or a sensor fails) hold fixed numbers and labels only: never process names, app names, paths, user names or anything you typed.
 - **You are asked once**, on first launch. Nothing is sent before you answer; "Don't send" keeps reports on your Mac.
 - **Turn it off:** Settings › Privacy › *Send problem reports automatically*, or `defaults write io.github.bentzi259.lucid ReportsEnabled -bool false`.
+- **Speed test:** the Network page can test your line. It contacts Apple's own `networkQuality` servers and sends nothing about you. It runs automatically at most once a day, only on Wi-Fi or Ethernet, on power and when the network is quiet, while Lucid is open. Turn it off in Settings › Speed test.
 - **Public only as counts:** a public GitHub issue is opened only when at least 3 installs on at least 2 days see the same problem. Development builds never send.
 
 Every field, retention and the relay: [docs/PRIVACY.md](docs/PRIVACY.md).

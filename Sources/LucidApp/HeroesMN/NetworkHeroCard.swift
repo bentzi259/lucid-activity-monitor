@@ -51,7 +51,7 @@ struct NetworkHeroCard: View {
         let rows: [(slot: Int, name: String, rate: Double, path: String?)] = i.apps.enumerated().map { ($0.offset, $0.element.name, $0.element.down + $0.element.up, $0.element.path) }
             + ((i.elseDown + i.elseUp) > 0 ? [(NetworkHeroMap.elseSlot, "Everything else", i.elseDown + i.elseUp, nil)] : [])
         let down = Fmt.rate(i.down ?? 0).split(separator: " ").map(String.init)
-        let centre = VStack(alignment: .leading, spacing: 0) {
+        let text = VStack(alignment: .leading, spacing: 0) {
             if l.kind == .none {
                 Text("Not connected").font(.system(size: wide ? 46 : 38, weight: .light)).foregroundStyle(.ink(0.9))
                 Text("No default route: this Mac has no network path out.").font(.system(size: 14)).foregroundStyle(.ink(0.75)).lineLimit(2).padding(.top, 2)
@@ -65,6 +65,11 @@ struct NetworkHeroCard: View {
                 Text(Self.upLine(i)).font(.system(size: 11, design: .monospaced)).foregroundStyle(.ink(0.5)).padding(.top, 4)
             }
         }.allowsHitTesting(false)
+        // wide: the speed block floats at the scene's bottom right (the left column is full once the 60 s trend shows); narrow: it goes beside the text
+        let centre = HStack(alignment: .top, spacing: 16) {
+            text
+            if !wide && l.kind != .none { Spacer(minLength: 0); SpeedCard(model: SpeedTestController.shared, compact: true).frame(width: 250) }
+        }
         let scene = NetworkScene(input: i, hover: model.hover).frame(maxWidth: .infinity)
         let legend = VStack(alignment: .leading, spacing: 0) {
             ForEach(rows, id: \.slot) { r in
@@ -84,8 +89,15 @@ struct NetworkHeroCard: View {
                 Color.clear.frame(height: 8)
                 HStack(spacing: 7) { Circle().fill(HeroTone.good).frame(width: 8, height: 8); Text("Wired link").font(.system(size: 12.5, weight: .medium)).foregroundStyle(.ink(0.92)); Spacer() }
             }
-        }.frame(maxWidth: .infinity, alignment: .leading)
-        HeroBody(wide: wide, sceneHeight: sceneH, spark: HeroSparks.network, summary: l.kind == .none ? "Network: not connected." : "Network: \(l.kind == .wifi ? "Wi-Fi" : "wired"), \(Fmt.rate(i.down ?? 0)) down, \(Fmt.rate(i.up ?? 0)) up. " + rows.prefix(4).map { "\($0.name) \(Fmt.rate($0.rate))" }.joined(separator: ", ")) { centre } scene: { scene } legend: { if wide { legend } }   // narrow: the legend is left out, the table below says the same
+                    }.frame(maxWidth: .infinity, alignment: .leading)
+        HeroBody(wide: wide, sceneHeight: sceneH, spark: HeroSparks.network, summary: l.kind == .none ? "Network: not connected." : "Network: \(l.kind == .wifi ? "Wi-Fi" : "wired"), \(Fmt.rate(i.down ?? 0)) down, \(Fmt.rate(i.up ?? 0)) up. " + rows.prefix(4).map { "\($0.name) \(Fmt.rate($0.rate))" }.joined(separator: ", ")) { centre } scene: { scene } legend: { if wide { legend } }
+        .overlay(alignment: .bottomTrailing) {
+            if wide && l.kind != .none {
+                SpeedCard(model: SpeedTestController.shared).padding(10).frame(width: 262)
+                    .background(RoundedRectangle(cornerRadius: 10).fill(.ultraThinMaterial))
+                    .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color.ink(0.10), lineWidth: 1))
+            }
+        }   // narrow: the legend is left out, the table below says the same
     }
     static func upLine(_ i: NetworkHeroInput) -> String {
         // the link rate and the signal are written on the picture (the beam and the laptop), not repeated here

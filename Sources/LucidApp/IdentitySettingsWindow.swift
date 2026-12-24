@@ -8,6 +8,7 @@ final class IdentitySettingsWindow: NSObject {
     private let window: NSWindow
     private var boxes: [IdentitySource: NSButton] = [:]
     private let motion = MotionSettingsSection()
+    private let speed = SpeedSettingsSection()
     private let privacy = PrivacySettingsSection()
 
     override init() {
@@ -48,6 +49,7 @@ final class IdentitySettingsWindow: NSObject {
         stack.addArrangedSubview(rule)
         rule.widthAnchor.constraint(equalToConstant: 476).isActive = true
         stack.addArrangedSubview(motion.view)
+        stack.addArrangedSubview(speed.view)
         stack.addArrangedSubview(privacy.view)
         let holder = NSView()
         holder.addSubview(stack)
@@ -65,6 +67,7 @@ final class IdentitySettingsWindow: NSObject {
     func show() {
         for (s, b) in boxes { b.state = IdentitySettings.isOn(s) ? .on : .off }
         motion.refresh()
+        speed.refresh()
         privacy.refresh()
         window.center()
         window.makeKeyAndOrderFront(nil)

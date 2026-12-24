@@ -160,6 +160,7 @@ struct MNHeroShotTests {
             v.set(input, animated: false); if let h = hover { v.setHovered(h) }; v.shotAdvance(seconds: steps); return v.shotWithLabels()
         }
         defer { NetworkScene.shotProvider = nil }
+        SpeedTestController.shared.useSampleResults()   // the Speed card shows numbers in the shots
         let m = NetworkHeroModel(); m.input = input; m.hover.index = hover
         return card(NetworkHeroCard(model: m, wide: wide, sceneH: sh), dark: dark, size: CGSize(width: width, height: wide ? 510 : 520))
     }

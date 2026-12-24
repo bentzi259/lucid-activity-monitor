@@ -18,7 +18,9 @@ Everything stays on the Mac and is shown only in the app window:
   The helper is read-only and answers only the Lucid app; see [SECURITY.md](../SECURITY.md).
 - Optionally, on-device Apple Intelligence to explain what a process does. That runs on your Mac and nothing is sent.
 
-Lucid has no account, no analytics, no advertising and no tracking. Apart from problem reports, it makes no network connections of its own.
+Lucid has no account, no analytics, no advertising and no tracking. Apart from problem reports and the speed test, it makes no network connections of its own.
+
+- **Speed test:** the Network page can measure your line with macOS's own `networkQuality` tool, which contacts Apple's test servers. Lucid sends nothing about you. A test runs automatically at most once a day, only on Wi-Fi or Ethernet, on power, off Low Power Mode, on an unmetered connection and when the network is quiet, and only while Lucid is open. A test downloads as fast as your line allows for up to 10 seconds. Turn it off in Settings › Speed test, or with `defaults write io.github.bentzi259.lucid SpeedTestAuto -bool false`. The last 10 results stay on your Mac in `~/Library/Application Support/Lucid/speed-results.json`.
 
 ## Problem reports
 
