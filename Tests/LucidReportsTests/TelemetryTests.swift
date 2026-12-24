@@ -201,7 +201,7 @@ private func engine(usage: ReportConsent = .on, reports: ReportConsent = .on, re
 @Suite struct TelemetrySendTests {
     @Test func placeholderRelaySendsNothing() async {
         let t = FakeTransport()
-        let (e, _, _, _) = engine(relay: nil, transport: t)   // default relay = placeholder
+        let (e, _, _, _) = engine(relay: ReportsSettings.placeholderRelay, transport: t)
         e.page(.cpu)
         #expect(await e.flush() == .notAllowed("relay not set up"))
         #expect(t.bodies.isEmpty)

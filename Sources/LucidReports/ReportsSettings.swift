@@ -13,7 +13,7 @@ public struct ReportsSettings: @unchecked Sendable {
 
     /// Where Lucid's relay will live. A clearly marked placeholder until the maintainer deploys it: while it is the placeholder, nothing is ever sent.
     public static let placeholderRelay = "https://lucid-relay.example.workers.dev"
-    public static let defaultRelay = placeholderRelay
+    public static let defaultRelay = "https://lucid-relay.bentzi259.workers.dev"
 
     public let defaults: UserDefaults
     public init(defaults: UserDefaults = .standard) { self.defaults = defaults }

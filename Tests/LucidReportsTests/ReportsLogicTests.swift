@@ -62,17 +62,17 @@ let nowSec = 1_797_900_000
     }
     @Test func placeholderRelayNeverSends() async {
         let t = FakeTransport(); let dir = tempDir()
-        let (s, q, st) = sender(consent: .on, relay: nil, transport: t, dir: dir)
+        let (s, q, st) = sender(consent: .on, relay: ReportsSettings.placeholderRelay, transport: t, dir: dir)
         #expect(st.isPlaceholderRelay)
-        #expect(ReportsSettings.defaultRelay == "https://lucid-relay.example.workers.dev")
+        #expect(ReportsSettings.defaultRelay == "https://lucid-relay.bentzi259.workers.dev")
         q.enqueue(report(ts: nowSec), now: now)
         #expect(await s.sendNext(now: now) == .notAllowed("relay not set up"))
         #expect(t.bodies.isEmpty)
     }
-    @Test func placeholderStaysPlaceholderWithBadOverride() {
+    @Test func badOverrideFallsBackToTheBuiltInRelay() {
         let st = ReportsSettings(defaults: suite())
         st.defaults.set("http://insecure.example", forKey: ReportsSettings.relayURLKey)   // not https: ignored
-        #expect(st.isPlaceholderRelay)
+        #expect(st.relayBase == ReportsSettings.defaultRelay && !st.isPlaceholderRelay)
     }
     @Test func devBuildNeverSends() async {
         let t = FakeTransport(); let dir = tempDir()
